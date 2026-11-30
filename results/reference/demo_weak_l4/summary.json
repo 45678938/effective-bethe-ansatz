@@ -1,0 +1,87 @@
+{
+  "config": {
+    "model": "weak",
+    "length": 4,
+    "strength": 0.1,
+    "delta": 1.0,
+    "ansatz": "xxx",
+    "magnons": 2,
+    "level": 0,
+    "attempts": 3,
+    "maxiter": 300,
+    "seed": 42,
+    "ftol": 1e-12,
+    "gtol": 1e-08
+  },
+  "package_version": "0.1.0",
+  "environment": {
+    "python": "3.13.9",
+    "platform": "Windows",
+    "numpy": "2.3.5",
+    "scipy": "1.16.3",
+    "torch": "2.13.0+cpu",
+    "device": "cpu",
+    "dtype": "complex128"
+  },
+  "sector": {
+    "type": "fixed_magnon_number",
+    "value": 2,
+    "dimension": 6
+  },
+  "reference": "ED eigenspace at requested index within the accessible symmetry sector",
+  "target_energy": -7.599999999999971,
+  "target_degeneracy": 1,
+  "energy": -7.6,
+  "energy_error": -2.842170943040401e-14,
+  "energy_variance": 0.0,
+  "eigenspace_fidelity": 0.9999999999999998,
+  "lower_eigenspace_weight": 0.0,
+  "deflation": "none",
+  "penalty": 0.0,
+  "best_attempt": 0,
+  "optimizer_success": true,
+  "elapsed_seconds": 0.38830520000192337,
+  "entropy_nats": [
+    0.6931471805599452,
+    0.8369882110271991,
+    0.6931471805599452
+  ],
+  "ed_reference_entropy_nats": [
+    0.6931471805599452,
+    0.8369882167858372,
+    0.6931471805599452
+  ],
+  "entropy_note": "ED curve uses one eigenvector; it is not basis-invariant at degeneracy.",
+  "attempts": [
+    {
+      "attempt": 0,
+      "optimizer_success": true,
+      "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+      "iterations": 15,
+      "evaluations": 23,
+      "energy": -7.6,
+      "objective": -7.6,
+      "lower_eigenspace_weight": 0.0
+    },
+    {
+      "attempt": 1,
+      "optimizer_success": true,
+      "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+      "iterations": 13,
+      "evaluations": 18,
+      "energy": -7.59999999999998,
+      "objective": -7.59999999999998,
+      "lower_eigenspace_weight": 0.0
+    },
+    {
+      "attempt": 2,
+      "optimizer_success": true,
+      "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+      "iterations": 10,
+      "evaluations": 13,
+      "energy": -7.599999999999997,
+      "objective": -7.599999999999997,
+      "lower_eigenspace_weight": 0.0
+    }
+  ]
+}

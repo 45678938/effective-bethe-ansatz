@@ -1,0 +1,6395 @@
+[
+  {
+    "id": "nb01",
+    "group": "strongly broken paramaters",
+    "name": "Untitled.ipynb",
+    "sha256": "98b210f9f58646712d4d76fe5ffba4f82b94ae682630bbb804a651c9aec544e2",
+    "code_sha256": "6276bd42c5b1a998a17b4759ec79c7d6a503f74fd9370c2d81d74c3c5cc3f202",
+    "cells": 2,
+    "lines": 417,
+    "imports": [
+      "numpy",
+      "scipy",
+      "scipy.linalg",
+      "scipy.optimize",
+      "time",
+      "torch",
+      "warnings"
+    ],
+    "functions": [
+      [
+        "pauli_site",
+        "x, i, L"
+      ],
+      [
+        "pauli_int",
+        "spin, site, L"
+      ],
+      [
+        "xxx_hamiltonian_sparse",
+        "L, delta=1"
+      ],
+      [
+        "build_full_hamiltonian_sparse",
+        "L, delta=1, Q=np.pi, h=0.5"
+      ],
+      [
+        "local_ops",
+        "dtype=torch.complex64, device=\"cpu\""
+      ],
+      [
+        "precompute_perms",
+        "L: int"
+      ],
+      [
+        "apply_one_site",
+        "op2, site, vec, L, perms, inv_perms"
+      ],
+      [
+        "B_action",
+        "u, psi, L, I2, Sx, Sy, Sz, perms, inv_perms, alpha, beta, gamma"
+      ],
+      [
+        "vacuum_state",
+        "L, dtype=torch.complex128, device=\"cpu\""
+      ],
+      [
+        "exact_diagonalization",
+        "H, num_states=5"
+      ],
+      [
+        "pytorch_loss_func",
+        "params, H_tensor, L, I2, Sx, Sy, Sz, perms, inv_perms, num_layers=3"
+      ]
+    ],
+    "assignments": [
+      "L11V11 = u * V11 + (ii / 2) * gamma * ZV11",
+      "L11V12 = u * V12 + (ii / 2) * gamma * ZV12",
+      "L22V21 = u * V21 - (ii / 2) * gamma * ZV21",
+      "L22V22 = u * V22 - (ii / 2) * gamma * ZV22",
+      "L12V21 = (ii / 2) * (alpha * XV21 - ii * beta * YV21)",
+      "L12V22 = (ii / 2) * (alpha * XV22 - ii * beta * YV22)",
+      "L21V11 = (ii / 2) * (alpha * XV11 + ii * beta * YV11)",
+      "L21V12 = (ii / 2) * (alpha * XV12 + ii * beta * YV12)",
+      "N11 = L11V11 + L12V21",
+      "N12 = L11V12 + L12V22",
+      "N21 = L21V11 + L22V21",
+      "N22 = L21V12 + L22V22",
+      "params_per_layer = 2",
+      "gamma = torch.complex(params[total_u_params + 4], params[total_u_params + 5])",
+      "params = torch.tensor(params_numpy, dtype=torch.float64, requires_grad=True)",
+      "num_attempts=5, maxiter=6000, device=\"cpu\"):",
+      "params_per_layer = 2",
+      "lambda p: loss_func_wrapper(p)[0],",
+      "method='L-BFGS-B',",
+      "gamma_tensor = torch.complex(",
+      "L = 10",
+      "delta = 1.0",
+      "num_layers = 4",
+      "num_attempts = 20",
+      "L=L,",
+      "delta=delta,",
+      "num_layers=num_layers,",
+      "num_attempts=num_attempts,",
+      "gamma = best_params[total_u_params+4] + 1j * best_params[total_u_params+5]",
+      "params_per_layer = 2"
+    ],
+    "errors": [],
+    "project_path": "notebooks/original/strong_breaking_extended/Untitled.ipynb",
+    "main_settings": [
+      "L = 10",
+      "delta = 1.0",
+      "Q = np.pi",
+      "h = 2.5",
+      "num_layers = 4",
+      "num_attempts = 20",
+      "device = 'cuda' if torch.cuda.is_available() else 'cpu'",
+      "start_time = time.time()",
+      "best_energy, best_params, best_psi, exact_states, best_fidelity = optimize_ground_state(L=L, delta=delta, Q=Q, h=h, num_layers=num_layers, num_attempts=num_attempts, maxiter=5000, device=device)",
+      "end_time = time.time()",
+      "elapsed_time = end_time - start_time"
+    ]
+  },
+  {
+    "id": "nb02",
+    "group": "strongly broken paramaters",
+    "name": "Untitled1.ipynb",
+    "sha256": "901d65623c7342f9883ada7278db02568e5ef7907a73cdeb2b04d874488f298e",
+    "code_sha256": "861dc946cd83bd900b74e9910df4f89591e436becae4b6bdf42d91a420d03f6d",
+    "cells": 2,
+    "lines": 430,
+    "imports": [
+      "numpy",
+      "scipy",
+      "scipy.linalg",
+      "scipy.optimize",
+      "time",
+      "torch",
+      "warnings"
+    ],
+    "functions": [
+      [
+        "pauli_site",
+        "x, i, L"
+      ],
+      [
+        "pauli_int",
+        "spin, site, L"
+      ],
+      [
+        "xxx_hamiltonian_sparse",
+        "L, delta=1"
+      ],
+      [
+        "build_full_hamiltonian_sparse",
+        "L, delta=1, Q=np.pi, h=0.5"
+      ],
+      [
+        "local_ops",
+        "dtype=torch.complex64, device=\"cpu\""
+      ],
+      [
+        "precompute_perms",
+        "L: int"
+      ],
+      [
+        "apply_one_site",
+        "op2, site, vec, L, perms, inv_perms"
+      ],
+      [
+        "B_action",
+        "u, psi, L, I2, Sx, Sy, Sz, perms, inv_perms, alpha, beta, gamma"
+      ],
+      [
+        "vacuum_state",
+        "L, dtype=torch.complex128, device=\"cpu\""
+      ],
+      [
+        "exact_diagonalization",
+        "H, num_states=5"
+      ],
+      [
+        "pytorch_loss_func",
+        "params, H_tensor, L, I2, Sx, Sy, Sz, perms, inv_perms, num_layers=3"
+      ]
+    ],
+    "assignments": [
+      "L11V11 = u * V11 + (ii / 2) * gamma * ZV11",
+      "L11V12 = u * V12 + (ii / 2) * gamma * ZV12",
+      "L22V21 = u * V21 - (ii / 2) * gamma * ZV21",
+      "L22V22 = u * V22 - (ii / 2) * gamma * ZV22",
+      "L12V21 = (ii / 2) * (alpha * XV21 - ii * beta * YV21)",
+      "L12V22 = (ii / 2) * (alpha * XV22 - ii * beta * YV22)",
+      "L21V11 = (ii / 2) * (alpha * XV11 + ii * beta * YV11)",
+      "L21V12 = (ii / 2) * (alpha * XV12 + ii * beta * YV12)",
+      "N11 = L11V11 + L12V21",
+      "N12 = L11V12 + L12V22",
+      "N21 = L21V11 + L22V21",
+      "N22 = L21V12 + L22V22",
+      "params_per_layer = 2",
+      "gamma = torch.complex(params[total_u_params + 4], params[total_u_params + 5])",
+      "params = torch.tensor(params_numpy, dtype=torch.float64, requires_grad=True)",
+      "num_attempts=5, maxiter=6000, device=\"cpu\"):",
+      "params_per_layer = 2",
+      "lambda p: loss_func_wrapper(p)[0],",
+      "method='BFGS',",
+      "gamma_tensor = torch.complex(",
+      "gamma_val = final_params[total_u_params+4] + 1j*final_params[total_u_params+5]",
+      "L = 8",
+      "delta = 1.0",
+      "num_layers = 4",
+      "num_attempts = 10",
+      "L=L,",
+      "delta=delta,",
+      "num_layers=num_layers,",
+      "num_attempts=num_attempts,",
+      "gamma = best_params[total_u_params+4] + 1j * best_params[total_u_params+5]",
+      "params_per_layer = 2"
+    ],
+    "errors": [],
+    "project_path": "notebooks/original/strong_breaking_extended/Untitled1.ipynb",
+    "main_settings": [
+      "L = 8",
+      "delta = 1.0",
+      "Q = np.pi",
+      "h = 0.5",
+      "num_layers = 4",
+      "num_attempts = 10",
+      "device = 'cuda' if torch.cuda.is_available() else 'cpu'",
+      "start_time = time.time()",
+      "best_energy, best_params, best_psi, exact_states, best_fidelity = optimize_ground_state(L=L, delta=delta, Q=Q, h=h, num_layers=num_layers, num_attempts=num_attempts, maxiter=5000, device=device)",
+      "end_time = time.time()",
+      "elapsed_time = end_time - start_time"
+    ]
+  },
+  {
+    "id": "nb03",
+    "group": "strongly broken paramaters",
+    "name": "Untitled2.ipynb",
+    "sha256": "45235467e8c406dfb1062b5d29f98ba62e7dc1ffee37269f79775976f477e8e9",
+    "code_sha256": "5e3dbd83984ebb1c63627096546459352511cceb2a67cf8db8b1d8b0099d385d",
+    "cells": 2,
+    "lines": 399,
+    "imports": [
+      "numpy",
+      "scipy",
+      "scipy.linalg",
+      "scipy.optimize",
+      "time",
+      "torch",
+      "warnings"
+    ],
+    "functions": [
+      [
+        "pauli_site",
+        "x, i, L"
+      ],
+      [
+        "pauli_int",
+        "spin, site, L"
+      ],
+      [
+        "xxx_hamiltonian_sparse",
+        "L, delta=1"
+      ],
+      [
+        "build_full_hamiltonian_sparse",
+        "L, delta=1, Q=np.pi, h=0.5"
+      ],
+      [
+        "local_ops",
+        "dtype=torch.complex64, device=\"cpu\""
+      ],
+      [
+        "precompute_perms",
+        "L: int"
+      ],
+      [
+        "apply_one_site",
+        "op2, site, vec, L, perms, inv_perms"
+      ],
+      [
+        "B_action",
+        "u, psi, L, I2, Sx, Sy, Sz, perms, inv_perms, alpha, beta, gamma"
+      ],
+      [
+        "vacuum_state",
+        "L, dtype=torch.complex128, device=\"cpu\""
+      ],
+      [
+        "exact_diagonalization",
+        "H, num_states=5"
+      ],
+      [
+        "pytorch_loss_func",
+        "params, H_tensor, L, I2, Sx, Sy, Sz, perms, inv_perms, num_layers=3"
+      ]
+    ],
+    "assignments": [
+      "L11V11 = u * V11 + (ii / 2) * gamma * ZV11",
+      "L11V12 = u * V12 + (ii / 2) * gamma * ZV12",
+      "L22V21 = u * V21 - (ii / 2) * gamma * ZV21",
+      "L22V22 = u * V22 - (ii / 2) * gamma * ZV22",
+      "L12V21 = (ii / 2) * (alpha * XV21 - ii * beta * YV21)",
+      "L12V22 = (ii / 2) * (alpha * XV22 - ii * beta * YV22)",
+      "L21V11 = (ii / 2) * (alpha * XV11 + ii * beta * YV11)",
+      "L21V12 = (ii / 2) * (alpha * XV12 + ii * beta * YV12)",
+      "N11 = L11V11 + L12V21",
+      "N12 = L11V12 + L12V22",
+      "N21 = L21V11 + L22V21",
+      "N22 = L21V12 + L22V22",
+      "params_per_layer = 2",
+      "gamma = torch.complex(params[total_u_params + 4], params[total_u_params + 5])",
+      "params = torch.tensor(params_numpy, dtype=torch.float64, requires_grad=True)",
+      "num_attempts=5, maxiter=6000, device=\"cpu\"):",
+      "params_per_layer = 2",
+      "lambda p: loss_func_wrapper(p)[0],",
+      "method='BFGS',",
+      "gamma_tensor = torch.complex(",
+      "gamma_val = final_params[total_u_params+4] + 1j*final_params[total_u_params+5]",
+      "L = 4",
+      "delta = 1.0",
+      "num_layers = 2",
+      "num_attempts = 20",
+      "L=L,",
+      "delta=delta,",
+      "num_layers=num_layers,",
+      "num_attempts=num_attempts,",
+      "gamma = best_params[total_u_params+4] + 1j * best_params[total_u_params+5]",
+      "params_per_layer = 2"
+    ],
+    "errors": [],
+    "project_path": "notebooks/original/strong_breaking_extended/Untitled2.ipynb",
+    "main_settings": [
+      "L = 4",
+      "delta = 1.0",
+      "Q = np.pi",
+      "h = 0.2",
+      "num_layers = 2",
+      "num_attempts = 20",
+      "device = 'cuda' if torch.cuda.is_available() else 'cpu'",
+      "start_time = time.time()",
+      "best_energy, best_params, best_psi, exact_states, best_fidelity = optimize_ground_state(L=L, delta=delta, Q=Q, h=h, num_layers=num_layers, num_attempts=num_attempts, maxiter=5000, device=device)",
+      "end_time = time.time()",
+      "elapsed_time = end_time - start_time"
+    ]
+  },
+  {
+    "id": "nb04",
+    "group": "strongly broken paramaters",
+    "name": "基态.ipynb",
+    "sha256": "929b6a883c945f972803cc2115b76cffb5d0d2c5adaa63d0641a3912824b49c0",
+    "code_sha256": "69327c0a2ad33c56531369d53ee3c3886d443e7596985302b4002b9ed935a421",
+    "cells": 2,
+    "lines": 432,
+    "imports": [
+      "numpy",
+      "scipy",
+      "scipy.linalg",
+      "scipy.optimize",
+      "time",
+      "torch",
+      "warnings"
+    ],
+    "functions": [
+      [
+        "pauli_site",
+        "x, i, L"
+      ],
+      [
+        "pauli_int",
+        "spin, site, L"
+      ],
+      [
+        "xxx_hamiltonian_sparse",
+        "L, delta=1"
+      ],
+      [
+        "build_full_hamiltonian_sparse",
+        "L, delta=1, Q=np.pi, h=0.5"
+      ],
+      [
+        "local_ops",
+        "dtype=torch.complex64, device=\"cpu\""
+      ],
+      [
+        "precompute_perms",
+        "L: int"
+      ],
+      [
+        "apply_one_site",
+        "op2, site, vec, L, perms, inv_perms"
+      ],
+      [
+        "B_action",
+        "u, psi, L, I2, Sx, Sy, Sz, perms, inv_perms, alpha, beta, gamma"
+      ],
+      [
+        "vacuum_state",
+        "L, dtype=torch.complex128, device=\"cpu\""
+      ],
+      [
+        "exact_diagonalization",
+        "H, num_states=5"
+      ],
+      [
+        "pytorch_loss_func",
+        "params, H_tensor, L, I2, Sx, Sy, Sz, perms, inv_perms, num_layers=3"
+      ]
+    ],
+    "assignments": [
+      "L11V11 = u * V11 + (ii / 2) * gamma * ZV11",
+      "L11V12 = u * V12 + (ii / 2) * gamma * ZV12",
+      "L22V21 = u * V21 - (ii / 2) * gamma * ZV21",
+      "L22V22 = u * V22 - (ii / 2) * gamma * ZV22",
+      "L12V21 = (ii / 2) * (alpha * XV21 - ii * beta * YV21)",
+      "L12V22 = (ii / 2) * (alpha * XV22 - ii * beta * YV22)",
+      "L21V11 = (ii / 2) * (alpha * XV11 + ii * beta * YV11)",
+      "L21V12 = (ii / 2) * (alpha * XV12 + ii * beta * YV12)",
+      "N11 = L11V11 + L12V21",
+      "N12 = L11V12 + L12V22",
+      "N21 = L21V11 + L22V21",
+      "N22 = L21V12 + L22V22",
+      "params_per_layer = 2",
+      "gamma = torch.complex(params[total_u_params + 4], params[total_u_params + 5])",
+      "params = torch.tensor(params_numpy, dtype=torch.float64, requires_grad=True)",
+      "num_attempts=5, maxiter=6000, device=\"cpu\"):",
+      "params_per_layer = 2",
+      "lambda p: loss_func_wrapper(p)[0],",
+      "method='L-BFGS-B',",
+      "gamma_tensor = torch.complex(",
+      "gamma_val = final_params[total_u_params+4] + 1j * final_params[total_u_params+5]",
+      "L = 8",
+      "delta = 1.0",
+      "num_layers = 4",
+      "num_attempts = 30",
+      "L=L,",
+      "delta=delta,",
+      "num_layers=num_layers,",
+      "num_attempts=num_attempts,",
+      "gamma = best_params[total_u_params+4] + 1j * best_params[total_u_params+5]",
+      "params_per_layer = 2"
+    ],
+    "errors": [],
+    "project_path": "notebooks/original/strong_breaking_extended/基态.ipynb",
+    "main_settings": [
+      "L = 8",
+      "delta = 1.0",
+      "Q = np.pi",
+      "h = 0.3",
+      "num_layers = 4",
+      "num_attempts = 30",
+      "device = 'cuda' if torch.cuda.is_available() else 'cpu'",
+      "start_time = time.time()",
+      "best_energy, best_params, best_psi, exact_states, best_fidelity = optimize_ground_state(L=L, delta=delta, Q=Q, h=h, num_layers=num_layers, num_attempts=num_attempts, maxiter=6000, device=device)",
+      "end_time = time.time()",
+      "elapsed_time = end_time - start_time"
+    ]
+  },
+  {
+    "id": "nb05",
+    "group": "strongly broken paramaters",
+    "name": "基态0-1.ipynb",
+    "sha256": "36e0b51e75be46b08cc923b0c47ec771f2050ca0885844d627b1fda443e88254",
+    "code_sha256": "dd22da3ea55ded545cb288634a37fb5d89c898101c2739ef7f16adebb1e71ad4",
+    "cells": 2,
+    "lines": 430,
+    "imports": [
+      "numpy",
+      "scipy",
+      "scipy.linalg",
+      "scipy.optimize",
+      "time",
+      "torch",
+      "warnings"
+    ],
+    "functions": [
+      [
+        "pauli_site",
+        "x, i, L"
+      ],
+      [
+        "pauli_int",
+        "spin, site, L"
+      ],
+      [
+        "xxx_hamiltonian_sparse",
+        "L, delta=1"
+      ],
+      [
+        "build_full_hamiltonian_sparse",
+        "L, delta=1, Q=np.pi, h=0.5"
+      ],
+      [
+        "local_ops",
+        "dtype=torch.complex64, device=\"cpu\""
+      ],
+      [
+        "precompute_perms",
+        "L: int"
+      ],
+      [
+        "apply_one_site",
+        "op2, site, vec, L, perms, inv_perms"
+      ],
+      [
+        "B_action",
+        "u, psi, L, I2, Sx, Sy, Sz, perms, inv_perms, alpha, beta, gamma"
+      ],
+      [
+        "vacuum_state",
+        "L, dtype=torch.complex128, device=\"cpu\""
+      ],
+      [
+        "exact_diagonalization",
+        "H, num_states=5"
+      ],
+      [
+        "pytorch_loss_func",
+        "params, H_tensor, L, I2, Sx, Sy, Sz, perms, inv_perms, num_layers=3"
+      ]
+    ],
+    "assignments": [
+      "L11V11 = u * V11 + (ii / 2) * gamma * ZV11",
+      "L11V12 = u * V12 + (ii / 2) * gamma * ZV12",
+      "L22V21 = u * V21 - (ii / 2) * gamma * ZV21",
+      "L22V22 = u * V22 - (ii / 2) * gamma * ZV22",
+      "L12V21 = (ii / 2) * (alpha * XV21 - ii * beta * YV21)",
+      "L12V22 = (ii / 2) * (alpha * XV22 - ii * beta * YV22)",
+      "L21V11 = (ii / 2) * (alpha * XV11 + ii * beta * YV11)",
+      "L21V12 = (ii / 2) * (alpha * XV12 + ii * beta * YV12)",
+      "N11 = L11V11 + L12V21",
+      "N12 = L11V12 + L12V22",
+      "N21 = L21V11 + L22V21",
+      "N22 = L21V12 + L22V22",
+      "params_per_layer = 2",
+      "gamma = torch.complex(params[total_u_params + 4], params[total_u_params + 5])",
+      "params = torch.tensor(params_numpy, dtype=torch.float64, requires_grad=True)",
+      "num_attempts=5, maxiter=6000, device=\"cpu\"):",
+      "params_per_layer = 2",
+      "lambda p: loss_func_wrapper(p)[0],",
+      "method='L-BFGS-B',",
+      "gamma_tensor = torch.complex(",
+      "gamma_val = final_params[total_u_params+4] + 1j*final_params[total_u_params+5]",
+      "L = 4",
+      "delta = 1.0",
+      "num_layers = 2",
+      "num_attempts = 10",
+      "L=L,",
+      "delta=delta,",
+      "num_layers=num_layers,",
+      "num_attempts=num_attempts,",
+      "gamma = best_params[total_u_params+4] + 1j * best_params[total_u_params+5]",
+      "params_per_layer = 2"
+    ],
+    "errors": [],
+    "project_path": "notebooks/original/strong_breaking_extended/基态0-1.ipynb",
+    "main_settings": [
+      "L = 4",
+      "delta = 1.0",
+      "Q = np.pi",
+      "h = 0.2",
+      "num_layers = 2",
+      "num_attempts = 10",
+      "device = 'cuda' if torch.cuda.is_available() else 'cpu'",
+      "start_time = time.time()",
+      "best_energy, best_params, best_psi, exact_states, best_fidelity = optimize_ground_state(L=L, delta=delta, Q=Q, h=h, num_layers=num_layers, num_attempts=num_attempts, maxiter=5000, device=device)",
+      "end_time = time.time()",
+      "elapsed_time = end_time - start_time"
+    ]
+  },
+  {
+    "id": "nb06",
+    "group": "strongly broken paramaters",
+    "name": "基态1.ipynb",
+    "sha256": "9284908a6f6b5c9949c5c7c91efca087cd1bd240c27bcd6682a30184a227ca9f",
+    "code_sha256": "21aa2b2e834079309f9c6bd47afab8721c0305aa97f3d90c40840b970d7564b6",
+    "cells": 2,
+    "lines": 399,
+    "imports": [
+      "numpy",
+      "scipy",
+      "scipy.linalg",
+      "scipy.optimize",
+      "time",
+      "torch",
+      "warnings"
+    ],
+    "functions": [
+      [
+        "pauli_site",
+        "x, i, L"
+      ],
+      [
+        "pauli_int",
+        "spin, site, L"
+      ],
+      [
+        "xxx_hamiltonian_sparse",
+        "L, delta=1"
+      ],
+      [
+        "build_full_hamiltonian_sparse",
+        "L, delta=1, Q=np.pi, h=0.5"
+      ],
+      [
+        "local_ops",
+        "dtype=torch.complex64, device=\"cpu\""
+      ],
+      [
+        "precompute_perms",
+        "L: int"
+      ],
+      [
+        "apply_one_site",
+        "op2, site, vec, L, perms, inv_perms"
+      ],
+      [
+        "B_action",
+        "u, psi, L, I2, Sx, Sy, Sz, perms, inv_perms, alpha, beta, gamma"
+      ],
+      [
+        "vacuum_state",
+        "L, dtype=torch.complex128, device=\"cpu\""
+      ],
+      [
+        "exact_diagonalization",
+        "H, num_states=5"
+      ],
+      [
+        "pytorch_loss_func",
+        "params, H_tensor, L, I2, Sx, Sy, Sz, perms, inv_perms, num_layers=3"
+      ]
+    ],
+    "assignments": [
+      "L11V11 = u * V11 + (ii / 2) * gamma * ZV11",
+      "L11V12 = u * V12 + (ii / 2) * gamma * ZV12",
+      "L22V21 = u * V21 - (ii / 2) * gamma * ZV21",
+      "L22V22 = u * V22 - (ii / 2) * gamma * ZV22",
+      "L12V21 = (ii / 2) * (alpha * XV21 - ii * beta * YV21)",
+      "L12V22 = (ii / 2) * (alpha * XV22 - ii * beta * YV22)",
+      "L21V11 = (ii / 2) * (alpha * XV11 + ii * beta * YV11)",
+      "L21V12 = (ii / 2) * (alpha * XV12 + ii * beta * YV12)",
+      "N11 = L11V11 + L12V21",
+      "N12 = L11V12 + L12V22",
+      "N21 = L21V11 + L22V21",
+      "N22 = L21V12 + L22V22",
+      "params_per_layer = 2",
+      "gamma = torch.complex(params[total_u_params + 4], params[total_u_params + 5])",
+      "params = torch.tensor(params_numpy, dtype=torch.float64, requires_grad=True)",
+      "num_attempts=5, maxiter=6000, device=\"cpu\"):",
+      "params_per_layer = 2",
+      "lambda p: loss_func_wrapper(p)[0],",
+      "method='L-BFGS-B',",
+      "gamma_tensor = torch.complex(",
+      "gamma_val = final_params[total_u_params+4] + 1j*final_params[total_u_params+5]",
+      "L = 4",
+      "delta = 1.0",
+      "num_layers = 2",
+      "num_attempts = 20",
+      "L=L,",
+      "delta=delta,",
+      "num_layers=num_layers,",
+      "num_attempts=num_attempts,",
+      "gamma = best_params[total_u_params+4] + 1j * best_params[total_u_params+5]",
+      "params_per_layer = 2"
+    ],
+    "errors": [],
+    "project_path": "notebooks/original/strong_breaking_extended/基态1.ipynb",
+    "main_settings": [
+      "L = 4",
+      "delta = 1.0",
+      "Q = np.pi",
+      "h = 0.2",
+      "num_layers = 2",
+      "num_attempts = 20",
+      "device = 'cuda' if torch.cuda.is_available() else 'cpu'",
+      "start_time = time.time()",
+      "best_energy, best_params, best_psi, exact_states, best_fidelity = optimize_ground_state(L=L, delta=delta, Q=Q, h=h, num_layers=num_layers, num_attempts=num_attempts, maxiter=5000, device=device)",
+      "end_time = time.time()",
+      "elapsed_time = end_time - start_time"
+    ]
+  },
+  {
+    "id": "nb07",
+    "group": "strongly broken paramaters",
+    "name": "激发态-Copy1.ipynb",
+    "sha256": "5605033a06260d84f68e990b36b07f37622d8c3012b66fb0f575ce7b5aadf02c",
+    "code_sha256": "4c8ddcd1a8baec796b610b74485d3c348dbc9c6ff0e2cc51adb1edce59806dfa",
+    "cells": 2,
+    "lines": 434,
+    "imports": [
+      "numpy",
+      "scipy",
+      "scipy.linalg",
+      "scipy.optimize",
+      "time",
+      "torch",
+      "warnings"
+    ],
+    "functions": [
+      [
+        "pauli_site",
+        "x, i, L"
+      ],
+      [
+        "pauli_int",
+        "spin, site, L"
+      ],
+      [
+        "xxx_hamiltonian_sparse",
+        "L, delta=1"
+      ],
+      [
+        "build_full_hamiltonian_sparse",
+        "L, delta=1, Q=np.pi, h=0.5"
+      ],
+      [
+        "local_ops",
+        "dtype=torch.complex64, device=\"cpu\""
+      ],
+      [
+        "precompute_perms",
+        "L: int"
+      ],
+      [
+        "apply_one_site",
+        "op2, site, vec, L, perms, inv_perms"
+      ],
+      [
+        "B_action",
+        "u, psi, L, I2, Sx, Sy, Sz, perms, inv_perms, alpha, beta, gamma"
+      ],
+      [
+        "vacuum_state",
+        "L, dtype=torch.complex128, device=\"cpu\""
+      ],
+      [
+        "exact_diagonalization",
+        "H, num_states=5"
+      ],
+      [
+        "pytorch_loss_func",
+        "params, H_tensor, L, I2, Sx, Sy, Sz, perms, inv_perms, num_layers=3"
+      ]
+    ],
+    "assignments": [
+      "L11V11 = u * V11 + (ii / 2) * gamma * ZV11",
+      "L11V12 = u * V12 + (ii / 2) * gamma * ZV12",
+      "L22V21 = u * V21 - (ii / 2) * gamma * ZV21",
+      "L22V22 = u * V22 - (ii / 2) * gamma * ZV22",
+      "L12V21 = (ii / 2) * (alpha * XV21 - ii * beta * YV21)",
+      "L12V22 = (ii / 2) * (alpha * XV22 - ii * beta * YV22)",
+      "L21V11 = (ii / 2) * (alpha * XV11 + ii * beta * YV11)",
+      "L21V12 = (ii / 2) * (alpha * XV12 + ii * beta * YV12)",
+      "N11 = L11V11 + L12V21",
+      "N12 = L11V12 + L12V22",
+      "N21 = L21V11 + L22V21",
+      "N22 = L21V12 + L22V22",
+      "params_per_layer = 2",
+      "gamma = torch.complex(params[total_u_params + 4], params[total_u_params + 5])",
+      "params = torch.tensor(params_numpy, dtype=torch.float64, requires_grad=True)",
+      "num_attempts=5, maxiter=6000, device=\"cpu\"):",
+      "params_per_layer = 2",
+      "lambda p: loss_func_wrapper(p)[0],",
+      "method='L-BFGS-B',",
+      "gamma_tensor = torch.complex(",
+      "gamma_val = final_params[total_u_params+4] + 1j*final_params[total_u_params+5]",
+      "L = 6",
+      "delta = 1.0",
+      "num_layers = 2",
+      "num_attempts = 30",
+      "L=L,",
+      "delta=delta,",
+      "num_layers=num_layers,",
+      "num_attempts=num_attempts,",
+      "gamma = best_params[total_u_params+4] + 1j * best_params[total_u_params+5]",
+      "params_per_layer = 2"
+    ],
+    "errors": [],
+    "project_path": "notebooks/original/strong_breaking_extended/激发态-Copy1.ipynb",
+    "main_settings": [
+      "L = 6",
+      "delta = 1.0",
+      "Q = np.pi",
+      "h = 62.5",
+      "num_layers = 2",
+      "num_attempts = 30",
+      "device = 'cuda' if torch.cuda.is_available() else 'cpu'",
+      "start_time = time.time()",
+      "best_energy, best_params, best_psi, exact_states, best_fidelity = optimize_ground_state(L=L, delta=delta, Q=Q, h=h, num_layers=num_layers, num_attempts=num_attempts, maxiter=500, device=device)",
+      "end_time = time.time()",
+      "elapsed_time = end_time - start_time"
+    ]
+  },
+  {
+    "id": "nb08",
+    "group": "strongly broken paramaters",
+    "name": "激发态.ipynb",
+    "sha256": "efa3f8402ecc206fc95fa3f3323d6d9c58957218ee256f1f4ad0b2c606823e74",
+    "code_sha256": "8fc58c5d58bd96e37642a1ec2f77eb8ac9f1d3f19b0ee2960994de2f6b478e48",
+    "cells": 2,
+    "lines": 402,
+    "imports": [
+      "numpy",
+      "scipy",
+      "scipy.linalg",
+      "scipy.optimize",
+      "time",
+      "torch",
+      "warnings"
+    ],
+    "functions": [
+      [
+        "pauli_site",
+        "x, i, L"
+      ],
+      [
+        "pauli_int",
+        "spin, site, L"
+      ],
+      [
+        "xxx_hamiltonian_sparse",
+        "L, delta=1"
+      ],
+      [
+        "build_full_hamiltonian_sparse",
+        "L, delta=1, Q=np.pi, h=0.5"
+      ],
+      [
+        "local_ops",
+        "dtype=torch.complex64, device=\"cpu\""
+      ],
+      [
+        "precompute_perms",
+        "L: int"
+      ],
+      [
+        "apply_one_site",
+        "op2, site, vec, L, perms, inv_perms"
+      ],
+      [
+        "B_action",
+        "u, psi, L, I2, Sx, Sy, Sz, perms, inv_perms, alpha, beta, gamma"
+      ],
+      [
+        "vacuum_state",
+        "L, dtype=torch.complex128, device=\"cpu\""
+      ],
+      [
+        "exact_diagonalization",
+        "H, num_states=5"
+      ],
+      [
+        "pytorch_loss_func",
+        "params, H_tensor, L, I2, Sx, Sy, Sz, perms, inv_perms, num_layers=3"
+      ]
+    ],
+    "assignments": [
+      "L11V11 = u * V11 + (ii / 2) * gamma * ZV11",
+      "L11V12 = u * V12 + (ii / 2) * gamma * ZV12",
+      "L22V21 = u * V21 - (ii / 2) * gamma * ZV21",
+      "L22V22 = u * V22 - (ii / 2) * gamma * ZV22",
+      "L12V21 = (ii / 2) * (alpha * XV21 - ii * beta * YV21)",
+      "L12V22 = (ii / 2) * (alpha * XV22 - ii * beta * YV22)",
+      "L21V11 = (ii / 2) * (alpha * XV11 + ii * beta * YV11)",
+      "L21V12 = (ii / 2) * (alpha * XV12 + ii * beta * YV12)",
+      "N11 = L11V11 + L12V21",
+      "N12 = L11V12 + L12V22",
+      "N21 = L21V11 + L22V21",
+      "N22 = L21V12 + L22V22",
+      "params_per_layer = 2",
+      "gamma = torch.complex(params[total_u_params + 4], params[total_u_params + 5])",
+      "params = torch.tensor(params_numpy, dtype=torch.float64, requires_grad=True)",
+      "num_attempts=5, maxiter=6000, device=\"cpu\"):",
+      "params_per_layer = 2",
+      "lambda p: loss_func_wrapper(p)[0],",
+      "method='L-BFGS-B',",
+      "gamma_tensor = torch.complex(",
+      "gamma_val = final_params[total_u_params+4] + 1j*final_params[total_u_params+5]",
+      "L = 4",
+      "delta = 1.0",
+      "num_layers = 1",
+      "num_attempts = 20",
+      "L=L,",
+      "delta=delta,",
+      "num_layers=num_layers,",
+      "num_attempts=num_attempts,",
+      "gamma = best_params[total_u_params+4] + 1j * best_params[total_u_params+5]",
+      "params_per_layer = 2"
+    ],
+    "errors": [],
+    "project_path": "notebooks/original/strong_breaking_extended/激发态.ipynb",
+    "main_settings": [
+      "L = 4",
+      "delta = 1.0",
+      "Q = np.pi",
+      "h = 0.4",
+      "num_layers = 1",
+      "num_attempts = 20",
+      "device = 'cuda' if torch.cuda.is_available() else 'cpu'",
+      "start_time = time.time()",
+      "best_energy, best_params, best_psi, exact_states, best_fidelity = optimize_ground_state(L=L, delta=delta, Q=Q, h=h, num_layers=num_layers, num_attempts=num_attempts, maxiter=5000, device=device)",
+      "end_time = time.time()",
+      "elapsed_time = end_time - start_time"
+    ]
+  },
+  {
+    "id": "nb09",
+    "group": "strongly broken paramaters",
+    "name": "激发态新.ipynb",
+    "sha256": "0c7b6de8be488dd40b663c49ebc5752839577d38040a0321ee67160bad5e0a75",
+    "code_sha256": "3e5a2a362be850c9ac7cbb5884811fd4c17750ecb1ad9f8bf514e2a93354b7bf",
+    "cells": 2,
+    "lines": 425,
+    "imports": [
+      "numpy",
+      "scipy",
+      "scipy.linalg",
+      "scipy.optimize",
+      "time",
+      "torch",
+      "warnings"
+    ],
+    "functions": [
+      [
+        "pauli_site",
+        "x, i, L"
+      ],
+      [
+        "pauli_int",
+        "spin, site, L"
+      ],
+      [
+        "xxx_hamiltonian_sparse",
+        "L, delta=1"
+      ],
+      [
+        "build_full_hamiltonian_sparse",
+        "L, delta=1, Q=np.pi, h=0.5"
+      ],
+      [
+        "local_ops",
+        "dtype=torch.complex64, device=\"cpu\""
+      ],
+      [
+        "precompute_perms",
+        "L: int"
+      ],
+      [
+        "apply_one_site",
+        "op2, site, vec, L, perms, inv_perms"
+      ],
+      [
+        "B_action",
+        "u, psi, L, I2, Sx, Sy, Sz, perms, inv_perms, alpha, beta, gamma"
+      ],
+      [
+        "vacuum_state",
+        "L, dtype=torch.complex128, device=\"cpu\""
+      ],
+      [
+        "exact_diagonalization",
+        "H, num_states=5"
+      ],
+      [
+        "pytorch_loss_func",
+        "params, H_tensor, L, I2, Sx, Sy, Sz, perms, inv_perms, num_layers=3"
+      ]
+    ],
+    "assignments": [
+      "L11V11 = u * V11 + (ii / 2) * gamma * ZV11",
+      "L11V12 = u * V12 + (ii / 2) * gamma * ZV12",
+      "L22V21 = u * V21 - (ii / 2) * gamma * ZV21",
+      "L22V22 = u * V22 - (ii / 2) * gamma * ZV22",
+      "L12V21 = (ii / 2) * (alpha * XV21 - ii * beta * YV21)",
+      "L12V22 = (ii / 2) * (alpha * XV22 - ii * beta * YV22)",
+      "L21V11 = (ii / 2) * (alpha * XV11 + ii * beta * YV11)",
+      "L21V12 = (ii / 2) * (alpha * XV12 + ii * beta * YV12)",
+      "N11 = L11V11 + L12V21",
+      "N12 = L11V12 + L12V22",
+      "N21 = L21V11 + L22V21",
+      "N22 = L21V12 + L22V22",
+      "params_per_layer = 2",
+      "gamma = torch.complex(params[total_u_params + 4], params[total_u_params + 5])",
+      "params = torch.tensor(params_numpy, dtype=torch.float64, requires_grad=True)",
+      "num_attempts=5, maxiter=6000, device=\"cpu\"):",
+      "params_per_layer = 2",
+      "lambda p: loss_func_wrapper(p)[0],",
+      "method='L-BFGS-B',",
+      "gamma_tensor = torch.complex(",
+      "L = 4",
+      "delta = 1.0",
+      "num_layers = 1",
+      "num_attempts = 20",
+      "L=L,",
+      "delta=delta,",
+      "num_layers=num_layers,",
+      "num_attempts=num_attempts,",
+      "gamma = best_params[total_u_params+4] + 1j * best_params[total_u_params+5]",
+      "params_per_layer = 2"
+    ],
+    "errors": [],
+    "project_path": "notebooks/original/strong_breaking_extended/激发态新.ipynb",
+    "main_settings": [
+      "L = 4",
+      "delta = 1.0",
+      "Q = np.pi",
+      "h = 0.4",
+      "num_layers = 1",
+      "num_attempts = 20",
+      "device = 'cuda' if torch.cuda.is_available() else 'cpu'",
+      "start_time = time.time()",
+      "best_energy, best_params, best_psi, exact_states, best_fidelity = optimize_ground_state(L=L, delta=delta, Q=Q, h=h, num_layers=num_layers, num_attempts=num_attempts, maxiter=5000, device=device)",
+      "end_time = time.time()",
+      "elapsed_time = end_time - start_time"
+    ]
+  },
+  {
+    "id": "nb10",
+    "group": "strongly broken",
+    "name": "Untitled.ipynb",
+    "sha256": "9aa00c619a74fbc697d62a98a1022ada314eb38cc033e50a34769008d10562f3",
+    "code_sha256": "3fac4f57d7970fbef9a906739e0b0c8763a8639f290da3610479054769ef723f",
+    "cells": 2,
+    "lines": 357,
+    "imports": [
+      "numpy",
+      "scipy",
+      "scipy.linalg",
+      "scipy.optimize",
+      "time",
+      "torch",
+      "warnings"
+    ],
+    "functions": [
+      [
+        "pauli_site",
+        "x, i, L"
+      ],
+      [
+        "pauli_int",
+        "spin, site, L"
+      ],
+      [
+        "xxx_hamiltonian_sparse",
+        "L, delta=1"
+      ],
+      [
+        "build_full_hamiltonian_sparse",
+        "L, delta=1, Q=np.pi, h=0.5"
+      ],
+      [
+        "local_ops",
+        "dtype=torch.complex64, device=\"cpu\""
+      ],
+      [
+        "precompute_perms",
+        "L: int"
+      ],
+      [
+        "apply_one_site",
+        "op2, site, vec, L, perms, inv_perms"
+      ],
+      [
+        "B_action",
+        "u, psi, L, I2, Sz, Sp, Sm, perms, inv_perms"
+      ],
+      [
+        "vacuum_state",
+        "L, dtype=torch.complex64, device=\"cpu\""
+      ],
+      [
+        "bethe_state_multilayer",
+        "params_list, L, I2, Sz, Sp, Sm, perms, inv_perms, normalize=True"
+      ],
+      [
+        "exact_diagonalization",
+        "H, num_states=3"
+      ],
+      [
+        "pytorch_loss_func",
+        "params, H_tensor, L, I2, Sz, Sp, Sm, perms, inv_perms, num_layers=3"
+      ],
+      [
+        "torch_wrapper_loss",
+        "params_numpy, H_tensor, L, I2, Sz, Sp, Sm, perms, inv_perms, num_layers"
+      ]
+    ],
+    "assignments": [
+      "L11V11 = u * V11 + ii * SzV11",
+      "L11V12 = u * V12 + ii * SzV12",
+      "L22V21 = u * V21 - ii * SzV21",
+      "L22V22 = u * V22 - ii * SzV22",
+      "L12V21 = ii * SmV21",
+      "L12V22 = ii * SmV22",
+      "L21V11 = ii * SpV11",
+      "L21V12 = ii * SpV12",
+      "N11 = L11V11 + L12V21",
+      "N12 = L11V12 + L12V22",
+      "N21 = L21V11 + L22V21",
+      "N22 = L21V12 + L22V22",
+      "params_per_layer = 2",
+      "params_list = []",
+      "params_list.append([re_part, im_part])",
+      "params = torch.tensor(params_numpy, dtype=torch.float64, requires_grad=True)",
+      "num_attempts=5, maxiter=6000, device=\"cpu\"):",
+      "params_per_layer = 2",
+      "lambda p: loss_func_wrapper(p)[0],",
+      "method='BFGS',                     # 从 L-BFGS-B 改为 BFGS",
+      "params_list = []",
+      "params_list.append([re_part, im_part])",
+      "L = 8",
+      "delta = 1.0",
+      "num_layers = L//2",
+      "num_attempts = 20",
+      "L=L,",
+      "delta=delta,",
+      "num_layers=num_layers,",
+      "num_attempts=num_attempts,",
+      "params_per_layer = 2"
+    ],
+    "errors": [],
+    "project_path": "notebooks/original/strong_breaking/Untitled.ipynb",
+    "main_settings": [
+      "L = 8",
+      "delta = 1.0",
+      "Q = np.pi",
+      "h = 0.6",
+      "num_layers = L // 2",
+      "num_attempts = 20",
+      "device = 'cuda' if torch.cuda.is_available() else 'cpu'",
+      "start_time = time.time()",
+      "best_energy, best_params, best_psi, exact_states, best_fidelity = optimize_ground_state(L=L, delta=delta, Q=Q, h=h, num_layers=num_layers, num_attempts=num_attempts, maxiter=5000, device=device)",
+      "end_time = time.time()",
+      "elapsed_time = end_time - start_time"
+    ]
+  },
+  {
+    "id": "nb11",
+    "group": "strongly broken",
+    "name": "Untitled1.ipynb",
+    "sha256": "8237c8012523bd9694c072cb198dd23b9d8371fbac8e784d035d130737b02875",
+    "code_sha256": "eadc9a25d14b2ab44ab486d5fe82fe1e3057de961b2312442225c97debe9e7a9",
+    "cells": 2,
+    "lines": 361,
+    "imports": [
+      "numpy",
+      "scipy",
+      "scipy.linalg",
+      "scipy.optimize",
+      "time",
+      "torch",
+      "warnings"
+    ],
+    "functions": [
+      [
+        "pauli_site",
+        "x, i, L"
+      ],
+      [
+        "pauli_int",
+        "spin, site, L"
+      ],
+      [
+        "xxx_hamiltonian_sparse",
+        "L, delta=1"
+      ],
+      [
+        "build_full_hamiltonian_sparse",
+        "L, delta=1, Q=np.pi, h=0.5"
+      ],
+      [
+        "local_ops",
+        "dtype=torch.complex64, device=\"cpu\""
+      ],
+      [
+        "precompute_perms",
+        "L: int"
+      ],
+      [
+        "apply_one_site",
+        "op2, site, vec, L, perms, inv_perms"
+      ],
+      [
+        "B_action",
+        "u, psi, L, I2, Sz, Sp, Sm, perms, inv_perms"
+      ],
+      [
+        "vacuum_state",
+        "L, dtype=torch.complex64, device=\"cpu\""
+      ],
+      [
+        "bethe_state_multilayer",
+        "params_list, L, I2, Sz, Sp, Sm, perms, inv_perms, normalize=True"
+      ],
+      [
+        "exact_diagonalization",
+        "H, num_states=3"
+      ],
+      [
+        "pytorch_loss_func",
+        "params, H_tensor, L, I2, Sz, Sp, Sm, perms, inv_perms, num_layers=3"
+      ],
+      [
+        "torch_wrapper_loss",
+        "params_numpy, H_tensor, L, I2, Sz, Sp, Sm, perms, inv_perms, num_layers"
+      ]
+    ],
+    "assignments": [
+      "L11V11 = u * V11 + ii * SzV11",
+      "L11V12 = u * V12 + ii * SzV12",
+      "L22V21 = u * V21 - ii * SzV21",
+      "L22V22 = u * V22 - ii * SzV22",
+      "L12V21 = ii * SmV21",
+      "L12V22 = ii * SmV22",
+      "L21V11 = ii * SpV11",
+      "L21V12 = ii * SpV12",
+      "N11 = L11V11 + L12V21",
+      "N12 = L11V12 + L12V22",
+      "N21 = L21V11 + L22V21",
+      "N22 = L21V12 + L22V22",
+      "params_per_layer = 2",
+      "params_list = []",
+      "params_list.append([re_part, im_part])",
+      "params = torch.tensor(params_numpy, dtype=torch.float64, requires_grad=True)",
+      "num_attempts=5, maxiter=6000, device=\"cpu\"):",
+      "params_per_layer = 2",
+      "lambda p: loss_func_wrapper(p)[0],",
+      "method='BFGS',                     # 从 L-BFGS-B 改为 BFGS",
+      "params_list = []",
+      "params_list.append([re_part, im_part])",
+      "L = 8",
+      "delta = 1.0",
+      "num_layers = L//2 -1",
+      "num_attempts = 10",
+      "L=L,",
+      "delta=delta,",
+      "num_layers=num_layers,",
+      "num_attempts=num_attempts,",
+      "params_per_layer = 2"
+    ],
+    "errors": [],
+    "project_path": "notebooks/original/strong_breaking/Untitled1.ipynb",
+    "main_settings": [
+      "L = 8",
+      "delta = 1.0",
+      "Q = np.pi",
+      "h = 0.7",
+      "num_layers = L // 2 - 1",
+      "num_attempts = 10",
+      "device = 'cuda' if torch.cuda.is_available() else 'cpu'",
+      "start_time = time.time()",
+      "best_energy, best_params, best_psi, exact_states, best_fidelity = optimize_ground_state(L=L, delta=delta, Q=Q, h=h, num_layers=num_layers, num_attempts=num_attempts, maxiter=5000, device=device)",
+      "end_time = time.time()",
+      "elapsed_time = end_time - start_time"
+    ]
+  },
+  {
+    "id": "nb12",
+    "group": "strongly broken",
+    "name": "基态.ipynb",
+    "sha256": "1c915793f9cb8c2451b1b8f423f88c3ca13d6604b46f3a12d367f8f4da32f010",
+    "code_sha256": "694d78d5a6a5c9a4f5f1b2dff28dccc69607910442e3c415cdc32eeddd6322eb",
+    "cells": 2,
+    "lines": 355,
+    "imports": [
+      "numpy",
+      "scipy",
+      "scipy.linalg",
+      "scipy.optimize",
+      "time",
+      "torch",
+      "warnings"
+    ],
+    "functions": [
+      [
+        "pauli_site",
+        "x, i, L"
+      ],
+      [
+        "pauli_int",
+        "spin, site, L"
+      ],
+      [
+        "xxx_hamiltonian_sparse",
+        "L, delta=1"
+      ],
+      [
+        "build_full_hamiltonian_sparse",
+        "L, delta=1, Q=np.pi, h=0.5"
+      ],
+      [
+        "local_ops",
+        "dtype=torch.complex64, device=\"cpu\""
+      ],
+      [
+        "precompute_perms",
+        "L: int"
+      ],
+      [
+        "apply_one_site",
+        "op2, site, vec, L, perms, inv_perms"
+      ],
+      [
+        "B_action",
+        "u, psi, L, I2, Sz, Sp, Sm, perms, inv_perms"
+      ],
+      [
+        "vacuum_state",
+        "L, dtype=torch.complex64, device=\"cpu\""
+      ],
+      [
+        "bethe_state_multilayer",
+        "params_list, L, I2, Sz, Sp, Sm, perms, inv_perms, normalize=True"
+      ],
+      [
+        "exact_diagonalization",
+        "H, num_states=3"
+      ],
+      [
+        "pytorch_loss_func",
+        "params, H_tensor, L, I2, Sz, Sp, Sm, perms, inv_perms, num_layers=3"
+      ],
+      [
+        "torch_wrapper_loss",
+        "params_numpy, H_tensor, L, I2, Sz, Sp, Sm, perms, inv_perms, num_layers"
+      ]
+    ],
+    "assignments": [
+      "L11V11 = u * V11 + ii * SzV11",
+      "L11V12 = u * V12 + ii * SzV12",
+      "L22V21 = u * V21 - ii * SzV21",
+      "L22V22 = u * V22 - ii * SzV22",
+      "L12V21 = ii * SmV21",
+      "L12V22 = ii * SmV22",
+      "L21V11 = ii * SpV11",
+      "L21V12 = ii * SpV12",
+      "N11 = L11V11 + L12V21",
+      "N12 = L11V12 + L12V22",
+      "N21 = L21V11 + L22V21",
+      "N22 = L21V12 + L22V22",
+      "params_per_layer = 2",
+      "params_list = []",
+      "params_list.append([re_part, im_part])",
+      "params = torch.tensor(params_numpy, dtype=torch.float64, requires_grad=True)",
+      "num_attempts=5, maxiter=6000, device=\"cpu\"):",
+      "params_per_layer = 2",
+      "lambda p: loss_func_wrapper(p)[0],",
+      "method='L-BFGS-B',",
+      "params_list = []",
+      "params_list.append([re_part, im_part])",
+      "L = 4",
+      "delta = 1.0",
+      "num_layers = L//2",
+      "num_attempts = 10",
+      "L=L,",
+      "delta=delta,",
+      "num_layers=num_layers,",
+      "num_attempts=num_attempts,",
+      "params_per_layer = 2"
+    ],
+    "errors": [],
+    "project_path": "notebooks/original/strong_breaking/基态.ipynb",
+    "main_settings": [
+      "L = 4",
+      "delta = 1.0",
+      "Q = np.pi",
+      "h = 0.85",
+      "num_layers = L // 2",
+      "num_attempts = 10",
+      "device = 'cuda' if torch.cuda.is_available() else 'cpu'",
+      "start_time = time.time()",
+      "best_energy, best_params, best_psi, exact_states, best_fidelity = optimize_ground_state(L=L, delta=delta, Q=Q, h=h, num_layers=num_layers, num_attempts=num_attempts, maxiter=5000, device=device)",
+      "end_time = time.time()",
+      "elapsed_time = end_time - start_time"
+    ]
+  },
+  {
+    "id": "nb13",
+    "group": "strongly broken",
+    "name": "激发态.ipynb",
+    "sha256": "dc675c4ab5e7efb689a9b445a90471b1e16f864bd01e4f6129ad25c3051ba632",
+    "code_sha256": "b41190cf05b555e6548ca0a57bca59dac31bc7c7b0a40071ea6f4543c61bd6fe",
+    "cells": 2,
+    "lines": 359,
+    "imports": [
+      "numpy",
+      "scipy",
+      "scipy.linalg",
+      "scipy.optimize",
+      "time",
+      "torch",
+      "warnings"
+    ],
+    "functions": [
+      [
+        "pauli_site",
+        "x, i, L"
+      ],
+      [
+        "pauli_int",
+        "spin, site, L"
+      ],
+      [
+        "xxx_hamiltonian_sparse",
+        "L, delta=1"
+      ],
+      [
+        "build_full_hamiltonian_sparse",
+        "L, delta=1, Q=np.pi, h=0.5"
+      ],
+      [
+        "local_ops",
+        "dtype=torch.complex64, device=\"cpu\""
+      ],
+      [
+        "precompute_perms",
+        "L: int"
+      ],
+      [
+        "apply_one_site",
+        "op2, site, vec, L, perms, inv_perms"
+      ],
+      [
+        "B_action",
+        "u, psi, L, I2, Sz, Sp, Sm, perms, inv_perms"
+      ],
+      [
+        "vacuum_state",
+        "L, dtype=torch.complex64, device=\"cpu\""
+      ],
+      [
+        "bethe_state_multilayer",
+        "params_list, L, I2, Sz, Sp, Sm, perms, inv_perms, normalize=True"
+      ],
+      [
+        "exact_diagonalization",
+        "H, num_states=3"
+      ],
+      [
+        "pytorch_loss_func",
+        "params, H_tensor, L, I2, Sz, Sp, Sm, perms, inv_perms, num_layers=3"
+      ],
+      [
+        "torch_wrapper_loss",
+        "params_numpy, H_tensor, L, I2, Sz, Sp, Sm, perms, inv_perms, num_layers"
+      ]
+    ],
+    "assignments": [
+      "L11V11 = u * V11 + ii * SzV11",
+      "L11V12 = u * V12 + ii * SzV12",
+      "L22V21 = u * V21 - ii * SzV21",
+      "L22V22 = u * V22 - ii * SzV22",
+      "L12V21 = ii * SmV21",
+      "L12V22 = ii * SmV22",
+      "L21V11 = ii * SpV11",
+      "L21V12 = ii * SpV12",
+      "N11 = L11V11 + L12V21",
+      "N12 = L11V12 + L12V22",
+      "N21 = L21V11 + L22V21",
+      "N22 = L21V12 + L22V22",
+      "params_per_layer = 2",
+      "params_list = []",
+      "params_list.append([re_part, im_part])",
+      "params = torch.tensor(params_numpy, dtype=torch.float64, requires_grad=True)",
+      "num_attempts=5, maxiter=6000, device=\"cpu\"):",
+      "params_per_layer = 2",
+      "lambda p: loss_func_wrapper(p)[0],",
+      "method='L-BFGS-B',",
+      "params_list = []",
+      "params_list.append([re_part, im_part])",
+      "L = 4",
+      "delta = 1.0",
+      "num_layers = L//2 -1",
+      "num_attempts = 10",
+      "L=L,",
+      "delta=delta,",
+      "num_layers=num_layers,",
+      "num_attempts=num_attempts,",
+      "params_per_layer = 2"
+    ],
+    "errors": [],
+    "project_path": "notebooks/original/strong_breaking/激发态.ipynb",
+    "main_settings": [
+      "L = 4",
+      "delta = 1.0",
+      "Q = np.pi",
+      "h = 0.85",
+      "num_layers = L // 2 - 1",
+      "num_attempts = 10",
+      "device = 'cuda' if torch.cuda.is_available() else 'cpu'",
+      "start_time = time.time()",
+      "best_energy, best_params, best_psi, exact_states, best_fidelity = optimize_ground_state(L=L, delta=delta, Q=Q, h=h, num_layers=num_layers, num_attempts=num_attempts, maxiter=5000, device=device)",
+      "end_time = time.time()",
+      "elapsed_time = end_time - start_time"
+    ]
+  },
+  {
+    "id": "nb14",
+    "group": "θstrongly",
+    "name": "excited.ipynb",
+    "sha256": "a9ab03b2787e6e4c5bf49fe30f176cf7be7924fc4251dec1f2b93c1ddac313b0",
+    "code_sha256": "6645c8161322d9c48c87746826274ec0e218f36569eb44aa6c59e7c60ac529a8",
+    "cells": 1,
+    "lines": 436,
+    "imports": [
+      "numpy",
+      "scipy",
+      "scipy.linalg",
+      "scipy.optimize",
+      "time",
+      "torch",
+      "warnings"
+    ],
+    "functions": [
+      [
+        "pauli_site",
+        "x, i, L"
+      ],
+      [
+        "pauli_int",
+        "spin, site, L"
+      ],
+      [
+        "build_hamiltonian",
+        "L, delta=1.0, Q=np.pi, h=0.5"
+      ],
+      [
+        "local_ops",
+        "dtype=torch.complex64, device=\"cpu\""
+      ],
+      [
+        "precompute_perms",
+        "L: int"
+      ],
+      [
+        "apply_one_site",
+        "op2, site, vec, L, perms, inv_perms"
+      ],
+      [
+        "B_action",
+        "u, psi, L, I2, Sx, Sy, Sz, perms, inv_perms, alpha, beta, gamma, theta=None"
+      ],
+      [
+        "vacuum_state",
+        "L, dtype=torch.complex128, device=\"cpu\""
+      ],
+      [
+        "exact_diagonalization",
+        "H, num_states=4"
+      ],
+      [
+        "pytorch_loss_func",
+        "params, H_tensor, L, I2, Sx, Sy, Sz, perms, inv_perms, num_layers=3"
+      ]
+    ],
+    "assignments": [
+      "L11V11 = u_eff * V11 + (ii / 2) * gamma * ZV11",
+      "L11V12 = u_eff * V12 + (ii / 2) * gamma * ZV12",
+      "L22V21 = u_eff * V21 - (ii / 2) * gamma * ZV21",
+      "L22V22 = u_eff * V22 - (ii / 2) * gamma * ZV22",
+      "L12V21 = (ii / 2) * (alpha * XV21 - ii * beta * YV21)",
+      "L12V22 = (ii / 2) * (alpha * XV22 - ii * beta * YV22)",
+      "L21V11 = (ii / 2) * (alpha * XV11 + ii * beta * YV11)",
+      "L21V12 = (ii / 2) * (alpha * XV12 + ii * beta * YV12)",
+      "N11 = L11V11 + L12V21",
+      "N12 = L11V12 + L12V22",
+      "N21 = L21V11 + L22V21",
+      "N22 = L21V12 + L22V22",
+      "params_per_layer = 2",
+      "theta = torch.zeros(L, dtype=torch.complex128, device=params.device)",
+      "theta[site] = torch.complex(re, im)",
+      "params[total_u_params + total_theta_params + 1])",
+      "params[total_u_params + total_theta_params + 3])",
+      "gamma = torch.complex(params[total_u_params + total_theta_params + 4],",
+      "params[total_u_params + total_theta_params + 5])",
+      "params = torch.tensor(params_numpy, dtype=torch.float64, requires_grad=True)",
+      "num_attempts=5, maxiter=6000, device=\"cpu\"):",
+      "params_per_layer = 2",
+      "lambda p: loss_func_wrapper(p)[0],",
+      "method='L-BFGS-B',",
+      "theta_tensor = torch.zeros(L, dtype=torch.complex128, device=device)",
+      "theta_tensor[site] = torch.complex(torch.tensor(re, dtype=torch.float64),",
+      "gamma_tensor = torch.complex(",
+      "theta_tensor, normalize=True)",
+      "theta_val = re + 1j * im",
+      "gamma = final_params[total_u_params + total_theta_params+4] + 1j * final_params[total_u_params + total_theta_params+5]",
+      "L = 10",
+      "delta = 1.0",
+      "num_layers = L//2-1",
+      "num_attempts = 15",
+      "L=L,",
+      "delta=delta,",
+      "num_layers=num_layers,",
+      "num_attempts=num_attempts,",
+      "theta = re + 1j * im",
+      "gamma = best_params[total_u_params + total_theta_params+4] + 1j * best_params[total_u_params + total_theta_params+5]",
+      "params_per_layer = 2"
+    ],
+    "errors": [],
+    "project_path": "notebooks/original/strong_breaking_inhomogeneous/excited.ipynb",
+    "main_settings": [
+      "L = 10",
+      "delta = 1.0",
+      "Q = np.pi",
+      "h = 0.5",
+      "num_layers = L // 2 - 1",
+      "num_attempts = 15",
+      "device = 'cuda' if torch.cuda.is_available() else 'cpu'",
+      "start_time = time.time()",
+      "best_energy, best_params, best_psi, exact_states, best_fidelity = optimize_ground_state(L=L, delta=delta, Q=Q, h=h, num_layers=num_layers, num_attempts=num_attempts, maxiter=5000, device=device)",
+      "end_time = time.time()",
+      "elapsed_time = end_time - start_time"
+    ]
+  },
+  {
+    "id": "nb15",
+    "group": "θstrongly",
+    "name": "GROUND.ipynb",
+    "sha256": "f12f0b61a7655e6dd07f84fdcd8c7ebb8d5dbada2d0b834280c18b59c3f341b3",
+    "code_sha256": "ff6d0676485cde471183fdf39a87e05236a3c8e2802c094834cd8ba91e6ac1fe",
+    "cells": 2,
+    "lines": 438,
+    "imports": [
+      "numpy",
+      "scipy",
+      "scipy.linalg",
+      "scipy.optimize",
+      "time",
+      "torch",
+      "warnings"
+    ],
+    "functions": [
+      [
+        "pauli_site",
+        "x, i, L"
+      ],
+      [
+        "pauli_int",
+        "spin, site, L"
+      ],
+      [
+        "xxx_hamiltonian_sparse",
+        "L, delta=1"
+      ],
+      [
+        "build_full_hamiltonian_sparse",
+        "L, delta=1, Q=np.pi, h=0.5"
+      ],
+      [
+        "local_ops",
+        "dtype=torch.complex64, device=\"cpu\""
+      ],
+      [
+        "precompute_perms",
+        "L: int"
+      ],
+      [
+        "apply_one_site",
+        "op2, site, vec, L, perms, inv_perms"
+      ],
+      [
+        "B_action",
+        "u, psi, L, I2, Sx, Sy, Sz, perms, inv_perms, alpha, beta, gamma, theta=None"
+      ],
+      [
+        "vacuum_state",
+        "L, dtype=torch.complex128, device=\"cpu\""
+      ],
+      [
+        "exact_diagonalization",
+        "H, num_states=3"
+      ],
+      [
+        "pytorch_loss_func",
+        "params, H_tensor, L, I2, Sx, Sy, Sz, perms, inv_perms, num_layers=3"
+      ]
+    ],
+    "assignments": [
+      "L11V11 = u_eff * V11 + (ii / 2) * gamma * ZV11",
+      "L11V12 = u_eff * V12 + (ii / 2) * gamma * ZV12",
+      "L22V21 = u_eff * V21 - (ii / 2) * gamma * ZV21",
+      "L22V22 = u_eff * V22 - (ii / 2) * gamma * ZV22",
+      "L12V21 = (ii / 2) * (alpha * XV21 - ii * beta * YV21)",
+      "L12V22 = (ii / 2) * (alpha * XV22 - ii * beta * YV22)",
+      "L21V11 = (ii / 2) * (alpha * XV11 + ii * beta * YV11)",
+      "L21V12 = (ii / 2) * (alpha * XV12 + ii * beta * YV12)",
+      "N11 = L11V11 + L12V21",
+      "N12 = L11V12 + L12V22",
+      "N21 = L21V11 + L22V21",
+      "N22 = L21V12 + L22V22",
+      "params_per_layer = 2",
+      "theta = torch.zeros(L, dtype=torch.complex128, device=params.device)",
+      "theta[site] = torch.complex(re, im)",
+      "params[total_u_params + total_theta_params + 1])",
+      "params[total_u_params + total_theta_params + 3])",
+      "gamma = torch.complex(params[total_u_params + total_theta_params + 4],",
+      "params[total_u_params + total_theta_params + 5])",
+      "params = torch.tensor(params_numpy, dtype=torch.float64, requires_grad=True)",
+      "num_attempts=5, maxiter=6000, device=\"cpu\"):",
+      "params_per_layer = 2",
+      "lambda p: loss_func_wrapper(p)[0],",
+      "method='L-BFGS-B',",
+      "theta_tensor = torch.zeros(L, dtype=torch.complex128, device=device)",
+      "theta_tensor[site] = torch.complex(torch.tensor(re, dtype=torch.float64),",
+      "gamma_tensor = torch.complex(",
+      "theta_tensor, normalize=True)",
+      "theta_val = re + 1j * im",
+      "gamma = final_params[total_u_params + total_theta_params+4] + 1j * final_params[total_u_params + total_theta_params+5]",
+      "L = 6",
+      "delta = 1.0",
+      "num_layers = L//2",
+      "num_attempts = 15",
+      "L=L,",
+      "delta=delta,",
+      "num_layers=num_layers,",
+      "num_attempts=num_attempts,",
+      "theta = re + 1j * im",
+      "gamma = best_params[total_u_params + total_theta_params+4] + 1j * best_params[total_u_params + total_theta_params+5]",
+      "params_per_layer = 2"
+    ],
+    "errors": [],
+    "project_path": "notebooks/original/strong_breaking_inhomogeneous/GROUND.ipynb",
+    "main_settings": [
+      "L = 6",
+      "delta = 1.0",
+      "Q = np.pi",
+      "h = 12.5",
+      "num_layers = L // 2",
+      "num_attempts = 15",
+      "device = 'cuda' if torch.cuda.is_available() else 'cpu'",
+      "start_time = time.time()",
+      "best_energy, best_params, best_psi, exact_states, best_fidelity = optimize_ground_state(L=L, delta=delta, Q=Q, h=h, num_layers=num_layers, num_attempts=num_attempts, maxiter=5000, device=device)",
+      "end_time = time.time()",
+      "elapsed_time = end_time - start_time"
+    ]
+  },
+  {
+    "id": "nb16",
+    "group": "weakly broken",
+    "name": "BIGλ显示参数.ipynb",
+    "sha256": "8163944ba4faa95baa7a2798baf8c0de837cd9ed2c04862ed3c96709f0352fe7",
+    "code_sha256": "a24e703992c6ff488bb2841dfee31975afdd2da144c79530b336cc8a25b3aa02",
+    "cells": 2,
+    "lines": 375,
+    "imports": [
+      "numpy",
+      "scipy",
+      "scipy.linalg",
+      "scipy.optimize",
+      "time",
+      "torch",
+      "warnings"
+    ],
+    "functions": [
+      [
+        "pauli_site",
+        "x, i, L"
+      ],
+      [
+        "pauli_int",
+        "spin, site, L"
+      ],
+      [
+        "xxz_hamiltonian",
+        "L, delta=1"
+      ],
+      [
+        "next_nearest_neighbor_interaction",
+        "L"
+      ],
+      [
+        "build_full_hamiltonian",
+        "L, delta=1, lambda_val=0.3"
+      ],
+      [
+        "local_ops",
+        "dtype=torch.complex64, device=\"cpu\""
+      ],
+      [
+        "precompute_perms",
+        "L: int"
+      ],
+      [
+        "apply_one_site",
+        "op2, site, vec, L, perms, inv_perms"
+      ],
+      [
+        "B_action",
+        "u, psi, L, I2, Sz, Sp, Sm, perms, inv_perms"
+      ],
+      [
+        "vacuum_state",
+        "L, dtype=torch.complex64, device=\"cpu\""
+      ],
+      [
+        "bethe_state_multilayer",
+        "params_list, L, I2, Sz, Sp, Sm, perms, inv_perms, normalize=True"
+      ],
+      [
+        "exact_diagonalization",
+        "H, num_states=3"
+      ],
+      [
+        "pytorch_loss_func",
+        "params, H_tensor, L, I2, Sz, Sp, Sm, perms, inv_perms, num_layers=3"
+      ],
+      [
+        "torch_wrapper_loss",
+        "params_numpy, H_tensor, L, I2, Sz, Sp, Sm, perms, inv_perms, num_layers"
+      ]
+    ],
+    "assignments": [
+      "L11V11 = u * V11 + ii * SzV11",
+      "L11V12 = u * V12 + ii * SzV12",
+      "L22V21 = u * V21 - ii * SzV21",
+      "L22V22 = u * V22 - ii * SzV22",
+      "L12V21 = ii * SmV21",
+      "L12V22 = ii * SmV22",
+      "L21V11 = ii * SpV11",
+      "L21V12 = ii * SpV12",
+      "N11 = L11V11 + L12V21",
+      "N12 = L11V12 + L12V22",
+      "N21 = L21V11 + L22V21",
+      "N22 = L21V12 + L22V22",
+      "params_per_layer = 2",
+      "params_list = []",
+      "params_list.append([re_part, im_part])",
+      "params = torch.tensor(params_numpy, dtype=torch.float64, requires_grad=True)",
+      "num_attempts=5, maxiter=6000, device=\"cpu\"):",
+      "params_per_layer = 2",
+      "lambda p: loss_func_wrapper(p)[0],",
+      "method='L-BFGS-B',",
+      "params_list = []",
+      "params_list.append([re_part, im_part])",
+      "L = 4",
+      "delta = 1.0",
+      "lambda_val = 0.1",
+      "num_layers = L//2",
+      "num_attempts = 10",
+      "L=L,",
+      "delta=delta,",
+      "lambda_val=lambda_val,",
+      "num_layers=num_layers,",
+      "num_attempts=num_attempts,",
+      "params_per_layer = 2"
+    ],
+    "errors": [],
+    "project_path": "notebooks/original/weak_breaking/BIGλ显示参数.ipynb",
+    "main_settings": [
+      "L = 4",
+      "delta = 1.0",
+      "lambda_val = 0.1",
+      "num_layers = L // 2",
+      "num_attempts = 10",
+      "device = 'cuda' if torch.cuda.is_available() else 'cpu'",
+      "start_time = time.time()",
+      "best_energy, best_params, best_psi, exact_states, best_fidelity = optimize_ground_state(L=L, delta=delta, lambda_val=lambda_val, num_layers=num_layers, num_attempts=num_attempts, maxiter=10000, device=device)",
+      "end_time = time.time()",
+      "elapsed_time = end_time - start_time"
+    ]
+  },
+  {
+    "id": "nb17",
+    "group": "weakly broken",
+    "name": "excited1_state.ipynb",
+    "sha256": "debccf8138e979f030e7e1095b892a3937c4c61101d00e36b64d127ac662cdea",
+    "code_sha256": "4f8ebee35dfbb1f8c8f7eea1394e15edd1461cd7c4bbc7965611ab731f35c9b5",
+    "cells": 3,
+    "lines": 380,
+    "imports": [
+      "numpy",
+      "scipy",
+      "scipy.linalg",
+      "scipy.optimize",
+      "time",
+      "torch",
+      "warnings"
+    ],
+    "functions": [
+      [
+        "pauli_site",
+        "x, i, L"
+      ],
+      [
+        "pauli_int",
+        "spin, site, L"
+      ],
+      [
+        "xxz_hamiltonian",
+        "L, delta=1"
+      ],
+      [
+        "next_nearest_neighbor_interaction",
+        "L"
+      ],
+      [
+        "build_full_hamiltonian",
+        "L, delta=1, lambda_val=0.3"
+      ],
+      [
+        "local_ops",
+        "dtype=torch.complex64, device=\"cpu\""
+      ],
+      [
+        "precompute_perms",
+        "L: int"
+      ],
+      [
+        "apply_one_site",
+        "op2, site, vec, L, perms, inv_perms"
+      ],
+      [
+        "B_action",
+        "u, psi, L, I2, Sz, Sp, Sm, perms, inv_perms"
+      ],
+      [
+        "vacuum_state",
+        "L, dtype=torch.complex64, device=\"cpu\""
+      ],
+      [
+        "bethe_state_multilayer",
+        "params_list, L, I2, Sz, Sp, Sm, perms, inv_perms, normalize=True"
+      ],
+      [
+        "exact_diagonalization",
+        "H, num_states=3"
+      ]
+    ],
+    "assignments": [
+      "L11V11 = u * V11 + ii * SzV11",
+      "L11V12 = u * V12 + ii * SzV12",
+      "L22V21 = u * V21 - ii * SzV21",
+      "L22V22 = u * V22 - ii * SzV22",
+      "L12V21 = ii * SmV21",
+      "L12V22 = ii * SmV22",
+      "L21V11 = ii * SpV11",
+      "L21V12 = ii * SpV12",
+      "N11 = L11V11 + L12V21",
+      "N12 = L11V12 + L12V22",
+      "N21 = L21V11 + L22V21",
+      "N22 = L21V12 + L22V22",
+      "num_layers=3, beta_penalty=100.0):",
+      "params_per_layer = 2",
+      "params_list = []",
+      "params_list.append([re_part, im_part])",
+      "num_layers, beta_penalty):",
+      "params = torch.tensor(params_numpy, dtype=torch.float64, requires_grad=True)",
+      "num_layers, beta_penalty)",
+      "num_attempts=5, maxiter=6000, device=\"cpu\"):",
+      "params_per_layer = 2",
+      "num_layers, beta_penalty)",
+      "lambda p: loss_func_wrapper(p)[0],",
+      "method='L-BFGS-B',",
+      "params_list = []",
+      "params_list.append([re_part, im_part])",
+      "L = 8",
+      "delta = 1.0",
+      "lambda_val = 0.65",
+      "num_layers = L//2",
+      "num_attempts = 15",
+      "L=L,",
+      "delta=delta,",
+      "lambda_val=lambda_val,",
+      "num_layers=num_layers,",
+      "num_attempts=num_attempts,",
+      "params_per_layer = 2"
+    ],
+    "errors": [],
+    "project_path": "notebooks/original/weak_breaking/excited1_state.ipynb",
+    "main_settings": [
+      "L = 8",
+      "delta = 1.0",
+      "lambda_val = 0.65",
+      "num_layers = L // 2",
+      "num_attempts = 15",
+      "device = 'cuda' if torch.cuda.is_available() else 'cpu'",
+      "start_time = time.time()",
+      "best_energy, best_params, best_psi, exact_states, best_fidelity = optimize_excited_state_fast(L=L, delta=delta, lambda_val=lambda_val, num_layers=num_layers, num_attempts=num_attempts, maxiter=20000, device=device)",
+      "end_time = time.time()",
+      "elapsed_time = end_time - start_time"
+    ]
+  },
+  {
+    "id": "nb18",
+    "group": "weakly broken",
+    "name": "ground_state.ipynb",
+    "sha256": "326dc0b68d8c5102b21d2d5ab4455100a59594cb5fdba17278e9cead7ef22ecf",
+    "code_sha256": "715dcbda934ec164d83fffe408d902eebf97c389e4be0d3e17b935054ac0bceb",
+    "cells": 2,
+    "lines": 362,
+    "imports": [
+      "numpy",
+      "scipy",
+      "scipy.linalg",
+      "scipy.optimize",
+      "time",
+      "torch",
+      "warnings"
+    ],
+    "functions": [
+      [
+        "pauli_site",
+        "x, i, L"
+      ],
+      [
+        "pauli_int",
+        "spin, site, L"
+      ],
+      [
+        "xxz_hamiltonian",
+        "L, delta=1"
+      ],
+      [
+        "next_nearest_neighbor_interaction",
+        "L"
+      ],
+      [
+        "build_full_hamiltonian",
+        "L, delta=1, lambda_val=0.3"
+      ],
+      [
+        "local_ops",
+        "dtype=torch.complex64, device=\"cpu\""
+      ],
+      [
+        "precompute_perms",
+        "L: int"
+      ],
+      [
+        "apply_one_site",
+        "op2, site, vec, L, perms, inv_perms"
+      ],
+      [
+        "B_action",
+        "u, psi, L, I2, Sz, Sp, Sm, perms, inv_perms"
+      ],
+      [
+        "vacuum_state",
+        "L, dtype=torch.complex64, device=\"cpu\""
+      ],
+      [
+        "bethe_state_multilayer",
+        "params_list, L, I2, Sz, Sp, Sm, perms, inv_perms, normalize=True"
+      ],
+      [
+        "exact_diagonalization",
+        "H, num_states=3"
+      ],
+      [
+        "pytorch_loss_func",
+        "params, H_tensor, L, I2, Sz, Sp, Sm, perms, inv_perms, num_layers=3"
+      ],
+      [
+        "torch_wrapper_loss",
+        "params_numpy, H_tensor, L, I2, Sz, Sp, Sm, perms, inv_perms, num_layers"
+      ]
+    ],
+    "assignments": [
+      "L11V11 = u * V11 + ii * SzV11",
+      "L11V12 = u * V12 + ii * SzV12",
+      "L22V21 = u * V21 - ii * SzV21",
+      "L22V22 = u * V22 - ii * SzV22",
+      "L12V21 = ii * SmV21",
+      "L12V22 = ii * SmV22",
+      "L21V11 = ii * SpV11",
+      "L21V12 = ii * SpV12",
+      "N11 = L11V11 + L12V21",
+      "N12 = L11V12 + L12V22",
+      "N21 = L21V11 + L22V21",
+      "N22 = L21V12 + L22V22",
+      "params_per_layer = 2",
+      "params_list = []",
+      "params_list.append([re_part, im_part])",
+      "params = torch.tensor(params_numpy, dtype=torch.float64, requires_grad=True)",
+      "num_attempts=5, maxiter=6000, device=\"cpu\"):",
+      "params_per_layer = 2",
+      "lambda p: loss_func_wrapper(p)[0],",
+      "method='L-BFGS-B',",
+      "params_list = []",
+      "params_list.append([re_part, im_part])",
+      "L = 6",
+      "delta = 1.0",
+      "lambda_val = 0.1",
+      "num_layers = 3",
+      "num_attempts = 20",
+      "L=L,",
+      "delta=delta,",
+      "lambda_val=lambda_val,",
+      "num_layers=num_layers,",
+      "num_attempts=num_attempts,",
+      "params_per_layer = 2"
+    ],
+    "errors": [],
+    "project_path": "notebooks/original/weak_breaking/ground_state.ipynb",
+    "main_settings": [
+      "L = 6",
+      "delta = 1.0",
+      "lambda_val = 0.1",
+      "num_layers = 3",
+      "num_attempts = 20",
+      "device = 'cuda' if torch.cuda.is_available() else 'cpu'",
+      "start_time = time.time()",
+      "best_energy, best_params, best_psi, exact_states, best_fidelity = optimize_ground_state(L=L, delta=delta, lambda_val=lambda_val, num_layers=num_layers, num_attempts=num_attempts, maxiter=5000, device=device)",
+      "end_time = time.time()",
+      "elapsed_time = end_time - start_time"
+    ]
+  },
+  {
+    "id": "nb19",
+    "group": "weakly broken",
+    "name": "Untitled.ipynb",
+    "sha256": "a09da9a6f95b5f8726d287cf0faef0762e16b064427d55a61ff0ed707e6a3dbb",
+    "code_sha256": "f16d5a30b84a9cebd2714bef59be5992dc3eb0d94cfc9016eca229eaca34608c",
+    "cells": 2,
+    "lines": 407,
+    "imports": [
+      "numpy",
+      "scipy",
+      "scipy.optimize",
+      "scipy.sparse.linalg",
+      "time",
+      "torch",
+      "warnings"
+    ],
+    "functions": [
+      [
+        "pauli_site",
+        "x, i, L"
+      ],
+      [
+        "pauli_int",
+        "spin, site, L"
+      ],
+      [
+        "xxz_hamiltonian",
+        "L, delta=1"
+      ],
+      [
+        "next_nearest_neighbor_interaction",
+        "L"
+      ],
+      [
+        "build_full_hamiltonian",
+        "L, delta=1, lambda_val=0.3"
+      ],
+      [
+        "local_ops",
+        "dtype=torch.complex64, device=\"cpu\""
+      ],
+      [
+        "precompute_perms",
+        "L: int"
+      ],
+      [
+        "apply_one_site",
+        "op2, site, vec, L, perms, inv_perms"
+      ],
+      [
+        "B_action",
+        "u, psi, L, I2, Sz, Sp, Sm, perms, inv_perms"
+      ],
+      [
+        "vacuum_state",
+        "L, dtype=torch.complex64, device=\"cpu\""
+      ],
+      [
+        "bethe_state_multilayer",
+        "params_list, L, I2, Sz, Sp, Sm, perms, inv_perms, normalize=True"
+      ],
+      [
+        "exact_diagonalization",
+        "H, num_states=3"
+      ],
+      [
+        "pytorch_loss_func",
+        "params, H_sparse, L, I2, Sz, Sp, Sm, perms, inv_perms, num_layers=3"
+      ],
+      [
+        "torch_wrapper_loss",
+        "params_numpy, H_sparse, L, I2, Sz, Sp, Sm, perms, inv_perms, num_layers"
+      ]
+    ],
+    "assignments": [
+      "L11V11 = u * V11 + ii * SzV11",
+      "L11V12 = u * V12 + ii * SzV12",
+      "L22V21 = u * V21 - ii * SzV21",
+      "L22V22 = u * V22 - ii * SzV22",
+      "L12V21 = ii * SmV21",
+      "L12V22 = ii * SmV22",
+      "L21V11 = ii * SpV11",
+      "L21V12 = ii * SpV12",
+      "N11 = L11V11 + L12V21",
+      "N12 = L11V12 + L12V22",
+      "N21 = L21V11 + L22V21",
+      "N22 = L21V12 + L22V22",
+      "params_per_layer = 2",
+      "params_list = []",
+      "params_list.append([re_part, im_part])",
+      "params = torch.tensor(params_numpy, dtype=torch.float64, requires_grad=True)",
+      "num_attempts=5, maxiter=6000, device=\"cpu\"):",
+      "params_per_layer = 2",
+      "lambda p: loss_func_wrapper(p)[0],",
+      "method='L-BFGS-B',",
+      "params_list = []",
+      "params_list.append([re_part, im_part])",
+      "L = 16",
+      "delta = 1.0",
+      "lambda_val = 0.1",
+      "num_layers = L//2-1",
+      "num_attempts = 30",
+      "L=L,",
+      "delta=delta,",
+      "lambda_val=lambda_val,",
+      "num_layers=num_layers,",
+      "num_attempts=num_attempts,",
+      "params_per_layer = 2"
+    ],
+    "errors": [],
+    "project_path": "notebooks/original/weak_breaking/Untitled.ipynb",
+    "main_settings": [
+      "L = 16",
+      "delta = 1.0",
+      "lambda_val = 0.1",
+      "num_layers = L // 2 - 1",
+      "num_attempts = 30",
+      "device = 'cuda' if torch.cuda.is_available() else 'cpu'",
+      "start_time = time.time()",
+      "best_energy, best_params, best_psi, exact_states, best_fidelity = optimize_ground_state(L=L, delta=delta, lambda_val=lambda_val, num_layers=num_layers, num_attempts=num_attempts, maxiter=10000, device=device)",
+      "end_time = time.time()",
+      "elapsed_time = end_time - start_time"
+    ]
+  },
+  {
+    "id": "nb20",
+    "group": "weakly broken",
+    "name": "Untitled1.ipynb",
+    "sha256": "2304793c8aecce91ee30a8fc094a935c4ef7c46ef2f878f094ee8b3c940a109f",
+    "code_sha256": "e6d0207eb0af97b16a9ac98c7d9e4d6548feca4dd1580a1b834ac490bec455ab",
+    "cells": 1,
+    "lines": 417,
+    "imports": [
+      "numpy",
+      "scipy",
+      "scipy.sparse.linalg",
+      "warnings"
+    ],
+    "functions": [
+      [
+        "pauli_site",
+        "x, i, L"
+      ],
+      [
+        "build_nearest_neighbor_hamiltonian",
+        "L, delta=1.0"
+      ],
+      [
+        "build_next_nearest_neighbor_hamiltonian",
+        "L"
+      ],
+      [
+        "build_full_hamiltonian",
+        "L, delta=1.0, lambda_val=0.3"
+      ],
+      [
+        "get_exact_eigenstates_sparse",
+        "H, num_states=10"
+      ],
+      [
+        "print_energy_spectrum",
+        "eigenstates, L, delta, lambda_val"
+      ],
+      [
+        "visualize_energy_spectrum",
+        "eigenstates, L, delta, lambda_val"
+      ],
+      [
+        "analyze_symmetry",
+        "eigenstates, L"
+      ],
+      [
+        "compute_fidelity_sum",
+        "state, eigenstates"
+      ]
+    ],
+    "assignments": [
+      "num_bins = min(20, len(energies))",
+      "L = 16",
+      "delta = 1.0",
+      "lambda_val = 0.1",
+      "num_states = 10"
+    ],
+    "errors": [],
+    "project_path": "notebooks/original/weak_breaking/Untitled1.ipynb",
+    "main_settings": [
+      "L = 16",
+      "delta = 1.0",
+      "lambda_val = 0.1",
+      "num_states = 10",
+      "start_time = time.time()",
+      "H = build_full_hamiltonian(L, delta=delta, lambda_val=lambda_val)",
+      "build_time = time.time() - start_time",
+      "start_time = time.time()",
+      "eigenstates = get_exact_eigenstates_sparse(H, num_states=num_states)",
+      "diag_time = time.time() - start_time"
+    ]
+  },
+  {
+    "id": "nb21",
+    "group": "weakly broken",
+    "name": "Untitled2.ipynb",
+    "sha256": "2a804f6f1cf0cb67edfdb2e32b75b0a8f59ee166394906c71f0118c106e33150",
+    "code_sha256": "102103b64bcc32536b94a94e8021c14616ea3ba62d08ba149e6d199b074f1e7c",
+    "cells": 1,
+    "lines": 431,
+    "imports": [
+      "numpy",
+      "scipy",
+      "scipy.linalg",
+      "scipy.optimize",
+      "time",
+      "torch",
+      "warnings"
+    ],
+    "functions": [
+      [
+        "pauli_site",
+        "x, i, L"
+      ],
+      [
+        "pauli_int",
+        "spin, site, L"
+      ],
+      [
+        "xxz_hamiltonian",
+        "L, delta=1"
+      ],
+      [
+        "next_nearest_neighbor_interaction",
+        "L"
+      ],
+      [
+        "build_full_hamiltonian",
+        "L, delta=1, lambda_val=0.3"
+      ],
+      [
+        "local_ops",
+        "dtype=torch.complex64, device=\"cpu\""
+      ],
+      [
+        "precompute_perms",
+        "L: int"
+      ],
+      [
+        "apply_one_site",
+        "op2, site, vec, L, perms, inv_perms"
+      ],
+      [
+        "B_action",
+        "u, psi, L, I2, Sz, Sp, Sm, perms, inv_perms"
+      ],
+      [
+        "vacuum_state",
+        "L, dtype=torch.complex64, device=\"cpu\""
+      ],
+      [
+        "bethe_state_multilayer",
+        "params_list, L, I2, Sz, Sp, Sm, perms, inv_perms, normalize=True"
+      ],
+      [
+        "exact_diagonalization",
+        "H, num_states=3"
+      ],
+      [
+        "pytorch_loss_ground",
+        "params, H_tensor, L, I2, Sz, Sp, Sm, perms, inv_perms, num_layers"
+      ],
+      [
+        "torch_wrapper_loss_ground",
+        "params_numpy, H_tensor, L, I2, Sz, Sp, Sm, perms, inv_perms, num_layers"
+      ]
+    ],
+    "assignments": [
+      "L11V11 = u * V11 + ii * SzV11",
+      "L11V12 = u * V12 + ii * SzV12",
+      "L22V21 = u * V21 - ii * SzV21",
+      "L22V22 = u * V22 - ii * SzV22",
+      "L12V21 = ii * SmV21",
+      "L12V22 = ii * SmV22",
+      "L21V11 = ii * SpV11",
+      "L21V12 = ii * SpV12",
+      "N11 = L11V11 + L12V21",
+      "N12 = L11V12 + L12V22",
+      "N21 = L21V11 + L22V21",
+      "N22 = L21V12 + L22V22",
+      "params_per_layer = 2",
+      "params_list = []",
+      "params_list.append([re_part, im_part])",
+      "params = torch.tensor(params_numpy, dtype=torch.float64, requires_grad=True)",
+      "num_attempts=5, maxiter=6000, device=\"cpu\"):",
+      "params_per_layer = 2",
+      "lambda p: loss_func_wrapper(p)[0],",
+      "method='L-BFGS-B',",
+      "params_list = []",
+      "params_list.append([re_part, im_part])",
+      "num_layers, beta_penalty):",
+      "params_per_layer = 2",
+      "params_list = []",
+      "params_list.append([re_part, im_part])",
+      "params = torch.tensor(params_numpy, dtype=torch.float64, requires_grad=True)",
+      "num_attempts=5, maxiter=6000, device=\"cpu\"):",
+      "L, delta, lambda_val, num_layers, num_attempts, maxiter, device)",
+      "params_per_layer = 2",
+      "num_layers, beta_penalty)",
+      "lambda p: loss_func_wrapper(p)[0],",
+      "method='L-BFGS-B',",
+      "params_list = []",
+      "params_list.append([re_part, im_part])",
+      "L = 8",
+      "delta = 1.0",
+      "lambda_val = 0.65",
+      "num_layers = L // 2",
+      "num_attempts = 15",
+      "L=L,",
+      "delta=delta,",
+      "lambda_val=lambda_val,",
+      "num_layers=num_layers,",
+      "num_attempts=num_attempts,",
+      "params_per_layer = 2"
+    ],
+    "errors": [],
+    "project_path": "notebooks/original/weak_breaking/Untitled2.ipynb",
+    "main_settings": [
+      "L = 8",
+      "delta = 1.0",
+      "lambda_val = 0.65",
+      "num_layers = L // 2",
+      "num_attempts = 15",
+      "device = 'cuda' if torch.cuda.is_available() else 'cpu'",
+      "start_time = time.time()",
+      "best_energy, best_params, best_psi, exact_states, best_fidelity = optimize_excited_state_fast(L=L, delta=delta, lambda_val=lambda_val, num_layers=num_layers, num_attempts=num_attempts, maxiter=20000, device=device)",
+      "end_time = time.time()",
+      "elapsed_time = end_time - start_time"
+    ]
+  },
+  {
+    "id": "nb22",
+    "group": "weakly broken",
+    "name": "加惩罚项找基态.ipynb",
+    "sha256": "99e899cd75a4f6f8075de4c31ecdd5e0de3ab12f1c57252d552b648d2f147ace",
+    "code_sha256": "6ed87a60012447e2d99e7569abd463c90a0be1a8e04be403a62b4d24f1938ee0",
+    "cells": 2,
+    "lines": 417,
+    "imports": [
+      "numpy",
+      "scipy",
+      "scipy.linalg",
+      "scipy.optimize",
+      "time",
+      "torch",
+      "warnings"
+    ],
+    "functions": [
+      [
+        "pauli_site",
+        "x, i, L"
+      ],
+      [
+        "pauli_int",
+        "spin, site, L"
+      ],
+      [
+        "xxz_hamiltonian",
+        "L, delta=1"
+      ],
+      [
+        "next_nearest_neighbor_interaction",
+        "L"
+      ],
+      [
+        "build_full_hamiltonian",
+        "L, delta=1, lambda_val=0.3"
+      ],
+      [
+        "local_ops",
+        "dtype=torch.complex64, device=\"cpu\""
+      ],
+      [
+        "precompute_perms",
+        "L: int"
+      ],
+      [
+        "apply_one_site",
+        "op2, site, vec, L, perms, inv_perms"
+      ],
+      [
+        "B_action",
+        "u, psi, L, I2, Sz, Sp, Sm, perms, inv_perms"
+      ],
+      [
+        "vacuum_state",
+        "L, dtype=torch.complex64, device=\"cpu\""
+      ],
+      [
+        "bethe_state_multilayer",
+        "params_list, L, I2, Sz, Sp, Sm, perms, inv_perms, normalize=True"
+      ],
+      [
+        "exact_diagonalization",
+        "H, num_states=3"
+      ]
+    ],
+    "assignments": [
+      "L11V11 = u * V11 + ii * SzV11",
+      "L11V12 = u * V12 + ii * SzV12",
+      "L22V21 = u * V21 - ii * SzV21",
+      "L22V22 = u * V22 - ii * SzV22",
+      "L12V21 = ii * SmV21",
+      "L12V22 = ii * SmV22",
+      "L21V11 = ii * SpV11",
+      "L21V12 = ii * SpV12",
+      "N11 = L11V11 + L12V21",
+      "N12 = L11V12 + L12V22",
+      "N21 = L21V11 + L22V21",
+      "N22 = L21V12 + L22V22",
+      "L, I2, Sz, Sp, Sm, perms, inv_perms, num_layers=3):",
+      "params: 1D tensor of real parameters (each layer has two reals)",
+      "params_per_layer = 2",
+      "params_list = []",
+      "params_list.append([re_part, im_part])",
+      "L, I2, Sz, Sp, Sm, perms, inv_perms, num_layers):",
+      "params = torch.tensor(params_numpy, dtype=torch.float64, requires_grad=True)",
+      "L, I2, Sz, Sp, Sm, perms, inv_perms, num_layers)",
+      "num_attempts=5, maxiter=6000, device=\"cpu\",",
+      "params_per_layer = 2",
+      "L, I2, Sz, Sp, Sm, perms, inv_perms, num_layers)",
+      "lambda p: loss_func_wrapper(p)[0],",
+      "method='L-BFGS-B',",
+      "params_list = []",
+      "params_list.append([re_part, im_part])",
+      "L = 10",
+      "delta = 1.0",
+      "lambda_val = 0.7",
+      "num_layers = 5",
+      "num_attempts = 10",
+      "L=L,",
+      "delta=delta,",
+      "lambda_val=lambda_val,",
+      "num_layers=num_layers,",
+      "num_attempts=num_attempts,",
+      "params_per_layer = 2"
+    ],
+    "errors": [],
+    "project_path": "notebooks/original/weak_breaking/加惩罚项找基态.ipynb",
+    "main_settings": [
+      "L = 10",
+      "delta = 1.0",
+      "lambda_val = 0.7",
+      "num_layers = 5",
+      "num_attempts = 10",
+      "penalty_coeff = 1.0",
+      "device = 'cuda' if torch.cuda.is_available() else 'cpu'",
+      "start_time = time.time()",
+      "best_energy, best_params, best_psi, exact_states, best_fidelity = optimize_ground_state(L=L, delta=delta, lambda_val=lambda_val, num_layers=num_layers, num_attempts=num_attempts, maxiter=5000, device=device, penalty_coeff=penalty_coeff)",
+      "end_time = time.time()",
+      "elapsed_time = end_time - start_time"
+    ]
+  },
+  {
+    "id": "nb23",
+    "group": "weakly broken",
+    "name": "结合代码.ipynb",
+    "sha256": "91ddae3bde7232c929ca662afbf3e0380f2854732755543742b4a51c0117c0af",
+    "code_sha256": "9c806de7b8115e968e552e87e2c5d26b605cccfffee5a47cc72f89221cecc1d7",
+    "cells": 2,
+    "lines": 378,
+    "imports": [
+      "numpy",
+      "scipy",
+      "scipy.linalg",
+      "scipy.optimize",
+      "time",
+      "torch",
+      "warnings"
+    ],
+    "functions": [
+      [
+        "pauli_site",
+        "x, i, L"
+      ],
+      [
+        "pauli_int",
+        "spin, site, L"
+      ],
+      [
+        "xxz_hamiltonian",
+        "L, delta=1"
+      ],
+      [
+        "next_nearest_neighbor_interaction",
+        "L"
+      ],
+      [
+        "build_full_hamiltonian",
+        "L, delta=1, lambda_val=0.3"
+      ],
+      [
+        "local_ops",
+        "dtype=torch.complex64, device=\"cpu\""
+      ],
+      [
+        "precompute_perms",
+        "L: int"
+      ],
+      [
+        "apply_one_site",
+        "op2, site, vec, L, perms, inv_perms"
+      ],
+      [
+        "B_action",
+        "u, psi, L, I2, Sz, Sp, Sm, perms, inv_perms"
+      ],
+      [
+        "vacuum_state",
+        "L, dtype=torch.complex64, device=\"cpu\""
+      ],
+      [
+        "bethe_state_multilayer",
+        "params_list, L, I2, Sz, Sp, Sm, perms, inv_perms, normalize=True"
+      ],
+      [
+        "exact_diagonalization",
+        "H, num_states=3"
+      ]
+    ],
+    "assignments": [
+      "L11V11 = u * V11 + ii * SzV11",
+      "L11V12 = u * V12 + ii * SzV12",
+      "L22V21 = u * V21 - ii * SzV21",
+      "L22V22 = u * V22 - ii * SzV22",
+      "L12V21 = ii * SmV21",
+      "L12V22 = ii * SmV22",
+      "L21V11 = ii * SpV11",
+      "L21V12 = ii * SpV12",
+      "N11 = L11V11 + L12V21",
+      "N12 = L11V12 + L12V22",
+      "N21 = L21V11 + L22V21",
+      "N22 = L21V12 + L22V22",
+      "num_layers=3, beta_penalty=100.0):",
+      "params_per_layer = 2",
+      "params_list = []",
+      "params_list.append([re_part, im_part])",
+      "num_layers, beta_penalty):",
+      "params = torch.tensor(params_numpy, dtype=torch.float64, requires_grad=True)",
+      "num_layers, beta_penalty)",
+      "num_attempts=5, maxiter=6000, device=\"cpu\"):",
+      "params_per_layer = 2",
+      "num_layers, beta_penalty)",
+      "lambda p: loss_func_wrapper(p)[0],",
+      "method='L-BFGS-B',",
+      "params_list = []",
+      "params_list.append([re_part, im_part])",
+      "L = 6",
+      "delta = 1.0",
+      "lambda_val = 0.05",
+      "num_layers = 5",
+      "num_attempts = 15",
+      "L=L,",
+      "delta=delta,",
+      "lambda_val=lambda_val,",
+      "num_layers=num_layers,",
+      "num_attempts=num_attempts,",
+      "params_per_layer = 2"
+    ],
+    "errors": [],
+    "project_path": "notebooks/original/weak_breaking/结合代码.ipynb",
+    "main_settings": [
+      "L = 6",
+      "delta = 1.0",
+      "lambda_val = 0.05",
+      "num_layers = 5",
+      "num_attempts = 15",
+      "device = 'cuda' if torch.cuda.is_available() else 'cpu'",
+      "start_time = time.time()",
+      "best_energy, best_params, best_psi, exact_states, best_fidelity = optimize_excited_state_fast(L=L, delta=delta, lambda_val=lambda_val, num_layers=num_layers, num_attempts=num_attempts, maxiter=5000, device=device)",
+      "end_time = time.time()",
+      "elapsed_time = end_time - start_time"
+    ]
+  },
+  {
+    "id": "nb24",
+    "group": "weakly broken",
+    "name": "结合代码基态λ0.5.ipynb",
+    "sha256": "c4b34ad879d163130eac51eb608803d64b270fb1eac888b1837dd6d92d53a74c",
+    "code_sha256": "ed8889f6e5cadbc3010755b03360e21e0970c911fd0c7240d725bea61b48eb58",
+    "cells": 2,
+    "lines": 365,
+    "imports": [
+      "numpy",
+      "scipy",
+      "scipy.linalg",
+      "scipy.optimize",
+      "time",
+      "torch",
+      "warnings"
+    ],
+    "functions": [
+      [
+        "pauli_site",
+        "x, i, L"
+      ],
+      [
+        "pauli_int",
+        "spin, site, L"
+      ],
+      [
+        "xxz_hamiltonian",
+        "L, delta=1"
+      ],
+      [
+        "next_nearest_neighbor_interaction",
+        "L"
+      ],
+      [
+        "build_full_hamiltonian",
+        "L, delta=1, lambda_val=0.3"
+      ],
+      [
+        "local_ops",
+        "dtype=torch.complex64, device=\"cpu\""
+      ],
+      [
+        "precompute_perms",
+        "L: int"
+      ],
+      [
+        "apply_one_site",
+        "op2, site, vec, L, perms, inv_perms"
+      ],
+      [
+        "B_action",
+        "u, psi, L, I2, Sz, Sp, Sm, perms, inv_perms"
+      ],
+      [
+        "vacuum_state",
+        "L, dtype=torch.complex64, device=\"cpu\""
+      ],
+      [
+        "bethe_state_multilayer",
+        "params_list, L, I2, Sz, Sp, Sm, perms, inv_perms, normalize=True"
+      ],
+      [
+        "exact_diagonalization",
+        "H, num_states=3"
+      ],
+      [
+        "pytorch_loss_func",
+        "params, H_tensor, L, I2, Sz, Sp, Sm, perms, inv_perms, num_layers=3"
+      ],
+      [
+        "torch_wrapper_loss",
+        "params_numpy, H_tensor, L, I2, Sz, Sp, Sm, perms, inv_perms, num_layers"
+      ]
+    ],
+    "assignments": [
+      "L11V11 = u * V11 + ii * SzV11",
+      "L11V12 = u * V12 + ii * SzV12",
+      "L22V21 = u * V21 - ii * SzV21",
+      "L22V22 = u * V22 - ii * SzV22",
+      "L12V21 = ii * SmV21",
+      "L12V22 = ii * SmV22",
+      "L21V11 = ii * SpV11",
+      "L21V12 = ii * SpV12",
+      "N11 = L11V11 + L12V21",
+      "N12 = L11V12 + L12V22",
+      "N21 = L21V11 + L22V21",
+      "N22 = L21V12 + L22V22",
+      "params_per_layer = 2",
+      "params_list = []",
+      "params_list.append([re_part, im_part])",
+      "params = torch.tensor(params_numpy, dtype=torch.float64, requires_grad=True)",
+      "num_attempts=5, maxiter=6000, device=\"cpu\"):",
+      "params_per_layer = 2",
+      "lambda p: loss_func_wrapper(p)[0],",
+      "method='L-BFGS-B',",
+      "params_list = []",
+      "params_list.append([re_part, im_part])",
+      "L = 6",
+      "delta = 1.0",
+      "lambda_val = 0.5",
+      "num_layers = 3",
+      "num_attempts = 25",
+      "L=L,",
+      "delta=delta,",
+      "lambda_val=lambda_val,",
+      "num_layers=num_layers,",
+      "num_attempts=num_attempts,",
+      "params_per_layer = 2"
+    ],
+    "errors": [],
+    "project_path": "notebooks/original/weak_breaking/结合代码基态λ0.5.ipynb",
+    "main_settings": [
+      "L = 6",
+      "delta = 1.0",
+      "lambda_val = 0.5",
+      "num_layers = 3",
+      "num_attempts = 25",
+      "device = 'cuda' if torch.cuda.is_available() else 'cpu'",
+      "start_time = time.time()",
+      "best_energy, best_params, best_psi, exact_states, best_fidelity = optimize_ground_state(L=L, delta=delta, lambda_val=lambda_val, num_layers=num_layers, num_attempts=num_attempts, maxiter=5000, device=device)",
+      "end_time = time.time()",
+      "elapsed_time = end_time - start_time"
+    ]
+  },
+  {
+    "id": "nb25",
+    "group": "weakly broken",
+    "name": "结合代码小值激发态.ipynb",
+    "sha256": "50d36a7bbefe31b1fa0fc5b3bae5c79647cb8fdf606024406dcc55d8d4d26610",
+    "code_sha256": "5fe186cafbfa727b807878e36050326cc9dda026624ca87b580fef3e3994e0dd",
+    "cells": 2,
+    "lines": 392,
+    "imports": [
+      "numpy",
+      "scipy",
+      "scipy.linalg",
+      "scipy.optimize",
+      "time",
+      "torch",
+      "warnings"
+    ],
+    "functions": [
+      [
+        "pauli_site",
+        "x, i, L"
+      ],
+      [
+        "pauli_int",
+        "spin, site, L"
+      ],
+      [
+        "xxz_hamiltonian",
+        "L, delta=1"
+      ],
+      [
+        "next_nearest_neighbor_interaction",
+        "L"
+      ],
+      [
+        "build_full_hamiltonian",
+        "L, delta=1, lambda_val=0.3"
+      ],
+      [
+        "local_ops",
+        "dtype=torch.complex64, device=\"cpu\""
+      ],
+      [
+        "precompute_perms",
+        "L: int"
+      ],
+      [
+        "apply_one_site",
+        "op2, site, vec, L, perms, inv_perms"
+      ],
+      [
+        "B_action",
+        "u, psi, L, I2, Sz, Sp, Sm, perms, inv_perms"
+      ],
+      [
+        "vacuum_state",
+        "L, dtype=torch.complex64, device=\"cpu\""
+      ],
+      [
+        "bethe_state_multilayer",
+        "params_list, L, I2, Sz, Sp, Sm, perms, inv_perms, normalize=True"
+      ],
+      [
+        "exact_diagonalization",
+        "H, num_states=5"
+      ]
+    ],
+    "assignments": [
+      "L11V11 = u * V11 + ii * SzV11",
+      "L11V12 = u * V12 + ii * SzV12",
+      "L22V21 = u * V21 - ii * SzV21",
+      "L22V22 = u * V22 - ii * SzV22",
+      "L12V21 = ii * SmV21",
+      "L12V22 = ii * SmV22",
+      "L21V11 = ii * SpV11",
+      "L21V12 = ii * SpV12",
+      "N11 = L11V11 + L12V21",
+      "N12 = L11V12 + L12V22",
+      "N21 = L21V11 + L22V21",
+      "N22 = L21V12 + L22V22",
+      "num_layers=3, beta_penalty=100.0):",
+      "params_per_layer = 2",
+      "params_list = []",
+      "params_list.append([re_part, im_part])",
+      "num_layers, beta_penalty):",
+      "params = torch.tensor(params_numpy, dtype=torch.float64, requires_grad=True)",
+      "num_layers, beta_penalty)",
+      "num_attempts=5, maxiter=6000, device=\"cpu\"):",
+      "params_per_layer = 2",
+      "num_layers, beta_penalty)",
+      "lambda p: loss_func_wrapper(p)[0],",
+      "method='L-BFGS-B',",
+      "params_list = []",
+      "params_list.append([re_part, im_part])",
+      "L = 4",
+      "delta = 1.0",
+      "lambda_val = 0.05",
+      "num_layers = L//2 - 1",
+      "num_attempts = 10",
+      "L=L,",
+      "delta=delta,",
+      "lambda_val=lambda_val,",
+      "num_layers=num_layers,",
+      "num_attempts=num_attempts,",
+      "params_per_layer = 2"
+    ],
+    "errors": [],
+    "project_path": "notebooks/original/weak_breaking/结合代码小值激发态.ipynb",
+    "main_settings": [
+      "L = 4",
+      "delta = 1.0",
+      "lambda_val = 0.05",
+      "num_layers = L // 2 - 1",
+      "num_attempts = 10",
+      "device = 'cuda' if torch.cuda.is_available() else 'cpu'",
+      "start_time = time.time()",
+      "best_energy, best_params, best_psi, exact_states, best_fidelity = optimize_excited_state_fast(L=L, delta=delta, lambda_val=lambda_val, num_layers=num_layers, num_attempts=num_attempts, maxiter=5000, device=device)",
+      "end_time = time.time()",
+      "elapsed_time = end_time - start_time"
+    ]
+  },
+  {
+    "id": "nb26",
+    "group": "weakly broken",
+    "name": "结合代码激发态λ0.1.ipynb",
+    "sha256": "756188c71492cb2204274303f7acf79929e2fadd46505f566a8ac1dedc64c62b",
+    "code_sha256": "20f26e7bd091af92997651462995bbb7fd7394b48c71b2a515d498eb1a2e6da7",
+    "cells": 2,
+    "lines": 375,
+    "imports": [
+      "numpy",
+      "scipy",
+      "scipy.linalg",
+      "scipy.optimize",
+      "time",
+      "torch",
+      "warnings"
+    ],
+    "functions": [
+      [
+        "pauli_site",
+        "x, i, L"
+      ],
+      [
+        "pauli_int",
+        "spin, site, L"
+      ],
+      [
+        "xxz_hamiltonian",
+        "L, delta=1"
+      ],
+      [
+        "next_nearest_neighbor_interaction",
+        "L"
+      ],
+      [
+        "build_full_hamiltonian",
+        "L, delta=1, lambda_val=0.3"
+      ],
+      [
+        "local_ops",
+        "dtype=torch.complex64, device=\"cpu\""
+      ],
+      [
+        "precompute_perms",
+        "L: int"
+      ],
+      [
+        "apply_one_site",
+        "op2, site, vec, L, perms, inv_perms"
+      ],
+      [
+        "B_action",
+        "u, psi, L, I2, Sz, Sp, Sm, perms, inv_perms"
+      ],
+      [
+        "vacuum_state",
+        "L, dtype=torch.complex64, device=\"cpu\""
+      ],
+      [
+        "bethe_state_multilayer",
+        "params_list, L, I2, Sz, Sp, Sm, perms, inv_perms, normalize=True"
+      ],
+      [
+        "exact_diagonalization",
+        "H, num_states=4"
+      ],
+      [
+        "pytorch_loss_func",
+        "params, H_tensor, L, I2, Sz, Sp, Sm, perms, inv_perms, num_layers=3"
+      ],
+      [
+        "torch_wrapper_loss",
+        "params_numpy, H_tensor, L, I2, Sz, Sp, Sm, perms, inv_perms, num_layers"
+      ]
+    ],
+    "assignments": [
+      "L11V11 = u * V11 + ii * SzV11",
+      "L11V12 = u * V12 + ii * SzV12",
+      "L22V21 = u * V21 - ii * SzV21",
+      "L22V22 = u * V22 - ii * SzV22",
+      "L12V21 = ii * SmV21",
+      "L12V22 = ii * SmV22",
+      "L21V11 = ii * SpV11",
+      "L21V12 = ii * SpV12",
+      "N11 = L11V11 + L12V21",
+      "N12 = L11V12 + L12V22",
+      "N21 = L21V11 + L22V21",
+      "N22 = L21V12 + L22V22",
+      "params_per_layer = 2",
+      "params_list = []",
+      "params_list.append([re_part, im_part])",
+      "params = torch.tensor(params_numpy, dtype=torch.float64, requires_grad=True)",
+      "num_attempts=5, maxiter=6000, device=\"cpu\"):",
+      "params_per_layer = 2",
+      "lambda p: loss_func_wrapper(p)[0],",
+      "method='L-BFGS-B',",
+      "params_list = []",
+      "params_list.append([re_part, im_part])",
+      "L = 8",
+      "delta = 1.0",
+      "lambda_val = 0.1",
+      "num_layers = L//2-1",
+      "num_attempts = 15",
+      "L=L,",
+      "delta=delta,",
+      "lambda_val=lambda_val,",
+      "num_layers=num_layers,",
+      "num_attempts=num_attempts,",
+      "params_per_layer = 2"
+    ],
+    "errors": [],
+    "project_path": "notebooks/original/weak_breaking/结合代码激发态λ0.1.ipynb",
+    "main_settings": [
+      "L = 8",
+      "delta = 1.0",
+      "lambda_val = 0.1",
+      "num_layers = L // 2 - 1",
+      "num_attempts = 15",
+      "device = 'cuda' if torch.cuda.is_available() else 'cpu'",
+      "start_time = time.time()",
+      "best_energy, best_params, best_psi, exact_states, best_fidelity = optimize_ground_state(L=L, delta=delta, lambda_val=lambda_val, num_layers=num_layers, num_attempts=num_attempts, maxiter=5000, device=device)",
+      "end_time = time.time()",
+      "elapsed_time = end_time - start_time"
+    ]
+  },
+  {
+    "id": "nb27",
+    "group": "weakly broken",
+    "name": "结合代码激发态λ0.5.ipynb",
+    "sha256": "99fc1a8ea81d265a769d219fb81bda73571fc5a9b4b4db316358b8c7cc9a6cdd",
+    "code_sha256": "1dd02da44d9f4f2e2ebb2d7fac84a7a11dd6344aee7b064b0757bede134ebbf0",
+    "cells": 2,
+    "lines": 370,
+    "imports": [
+      "numpy",
+      "scipy",
+      "scipy.linalg",
+      "scipy.optimize",
+      "time",
+      "torch",
+      "warnings"
+    ],
+    "functions": [
+      [
+        "pauli_site",
+        "x, i, L"
+      ],
+      [
+        "pauli_int",
+        "spin, site, L"
+      ],
+      [
+        "xxz_hamiltonian",
+        "L, delta=1"
+      ],
+      [
+        "next_nearest_neighbor_interaction",
+        "L"
+      ],
+      [
+        "build_full_hamiltonian",
+        "L, delta=1, lambda_val=0.3"
+      ],
+      [
+        "local_ops",
+        "dtype=torch.complex64, device=\"cpu\""
+      ],
+      [
+        "precompute_perms",
+        "L: int"
+      ],
+      [
+        "apply_one_site",
+        "op2, site, vec, L, perms, inv_perms"
+      ],
+      [
+        "B_action",
+        "u, psi, L, I2, Sz, Sp, Sm, perms, inv_perms"
+      ],
+      [
+        "vacuum_state",
+        "L, dtype=torch.complex64, device=\"cpu\""
+      ],
+      [
+        "bethe_state_multilayer",
+        "params_list, L, I2, Sz, Sp, Sm, perms, inv_perms, normalize=True"
+      ],
+      [
+        "exact_diagonalization",
+        "H, num_states=3"
+      ],
+      [
+        "pytorch_loss_func",
+        "params, H_tensor, L, I2, Sz, Sp, Sm, perms, inv_perms, num_layers=3"
+      ],
+      [
+        "torch_wrapper_loss",
+        "params_numpy, H_tensor, L, I2, Sz, Sp, Sm, perms, inv_perms, num_layers"
+      ]
+    ],
+    "assignments": [
+      "L11V11 = u * V11 + ii * SzV11",
+      "L11V12 = u * V12 + ii * SzV12",
+      "L22V21 = u * V21 - ii * SzV21",
+      "L22V22 = u * V22 - ii * SzV22",
+      "L12V21 = ii * SmV21",
+      "L12V22 = ii * SmV22",
+      "L21V11 = ii * SpV11",
+      "L21V12 = ii * SpV12",
+      "N11 = L11V11 + L12V21",
+      "N12 = L11V12 + L12V22",
+      "N21 = L21V11 + L22V21",
+      "N22 = L21V12 + L22V22",
+      "params_per_layer = 2",
+      "params_list = []",
+      "params_list.append([re_part, im_part])",
+      "params = torch.tensor(params_numpy, dtype=torch.float64, requires_grad=True)",
+      "num_attempts=5, maxiter=6000, device=\"cpu\"):",
+      "params_per_layer = 2",
+      "lambda p: loss_func_wrapper(p)[0],",
+      "method='L-BFGS-B',",
+      "params_list = []",
+      "params_list.append([re_part, im_part])",
+      "L = 6",
+      "delta = 1.0",
+      "lambda_val = 0.5",
+      "num_layers = L//2-1",
+      "num_attempts = 250",
+      "L=L,",
+      "delta=delta,",
+      "lambda_val=lambda_val,",
+      "num_layers=num_layers,",
+      "num_attempts=num_attempts,",
+      "params_per_layer = 2"
+    ],
+    "errors": [],
+    "project_path": "notebooks/original/weak_breaking/结合代码激发态λ0.5.ipynb",
+    "main_settings": [
+      "L = 6",
+      "delta = 1.0",
+      "lambda_val = 0.5",
+      "num_layers = L // 2 - 1",
+      "num_attempts = 250",
+      "device = 'cuda' if torch.cuda.is_available() else 'cpu'",
+      "start_time = time.time()",
+      "best_energy, best_params, best_psi, exact_states, best_fidelity = optimize_ground_state(L=L, delta=delta, lambda_val=lambda_val, num_layers=num_layers, num_attempts=num_attempts, maxiter=20000, device=device)",
+      "end_time = time.time()",
+      "elapsed_time = end_time - start_time"
+    ]
+  },
+  {
+    "id": "nb28",
+    "group": "weakly broken paramaters",
+    "name": "加参数excited1_state.ipynb",
+    "sha256": "5e88029695e9935b7bfc9fc053c9bb00265b9d32d1bfeb0a170625919b9561c4",
+    "code_sha256": "1a196a0bdb1acf7eea7936674ffbf8a8cc8049ac17daa451802c62c16529ef62",
+    "cells": 2,
+    "lines": 403,
+    "imports": [
+      "numpy",
+      "scipy",
+      "scipy.linalg",
+      "scipy.optimize",
+      "time",
+      "torch",
+      "warnings"
+    ],
+    "functions": [
+      [
+        "pauli_site",
+        "x, i, L"
+      ],
+      [
+        "pauli_int",
+        "spin, site, L"
+      ],
+      [
+        "xxz_hamiltonian",
+        "L, delta=1"
+      ],
+      [
+        "next_nearest_neighbor_interaction",
+        "L"
+      ],
+      [
+        "build_full_hamiltonian",
+        "L, delta=1, lambda_val=0.3"
+      ],
+      [
+        "local_ops",
+        "dtype=torch.complex64, device=\"cpu\""
+      ],
+      [
+        "precompute_perms",
+        "L: int"
+      ],
+      [
+        "apply_one_site",
+        "op2, site, vec, L, perms, inv_perms"
+      ],
+      [
+        "B_action",
+        "u, psi, L, I2, Sx, Sy, Sz, perms, inv_perms, alpha, beta, gamma"
+      ],
+      [
+        "vacuum_state",
+        "L, dtype=torch.complex128, device=\"cpu\""
+      ],
+      [
+        "exact_diagonalization",
+        "H, num_states=3"
+      ]
+    ],
+    "assignments": [
+      "L11V11 = u * V11 + (ii / 2) * gamma * ZV11",
+      "L11V12 = u * V12 + (ii / 2) * gamma * ZV12",
+      "L22V21 = u * V21 - (ii / 2) * gamma * ZV21",
+      "L22V22 = u * V22 - (ii / 2) * gamma * ZV22",
+      "L12V21 = (ii / 2) * (alpha * XV21 - ii * beta * YV21)",
+      "L12V22 = (ii / 2) * (alpha * XV22 - ii * beta * YV22)",
+      "L21V11 = (ii / 2) * (alpha * XV11 + ii * beta * YV11)",
+      "L21V12 = (ii / 2) * (alpha * XV12 + ii * beta * YV12)",
+      "N11 = L11V11 + L12V21",
+      "N12 = L11V12 + L12V22",
+      "N21 = L21V11 + L22V21",
+      "N22 = L21V12 + L22V22",
+      "params_per_layer = 2",
+      "gamma = torch.complex(params[total_u_params + 4], params[total_u_params + 5])",
+      "params = torch.tensor(params_numpy, dtype=torch.float64, requires_grad=True)",
+      "num_attempts=5, maxiter=6000, device=\"cpu\"):",
+      "params_per_layer = 2",
+      "num_layers, beta_penalty)",
+      "lambda p: loss_func_wrapper(p)[0],",
+      "method='L-BFGS-B',",
+      "gamma_tensor = torch.complex(",
+      "L = 6",
+      "delta = 1.0",
+      "lambda_val = 0.9",
+      "num_layers = 3",
+      "num_attempts = 30",
+      "L=L,",
+      "delta=delta,",
+      "lambda_val=lambda_val,",
+      "num_layers=num_layers,",
+      "num_attempts=num_attempts,",
+      "gamma = best_params[total_u_params+4] + 1j * best_params[total_u_params+5]",
+      "params_per_layer = 2"
+    ],
+    "errors": [],
+    "project_path": "notebooks/original/weak_breaking_extended/加参数excited1_state.ipynb",
+    "main_settings": [
+      "L = 6",
+      "delta = 1.0",
+      "lambda_val = 0.9",
+      "num_layers = 3",
+      "num_attempts = 30",
+      "device = 'cuda' if torch.cuda.is_available() else 'cpu'",
+      "start_time = time.time()",
+      "best_energy, best_params, best_psi, exact_states, best_fidelity = optimize_excited_state(L=L, delta=delta, lambda_val=lambda_val, num_layers=num_layers, num_attempts=num_attempts, maxiter=5000, device=device)",
+      "end_time = time.time()",
+      "elapsed_time = end_time - start_time"
+    ]
+  },
+  {
+    "id": "nb29",
+    "group": "weakly broken paramaters",
+    "name": "加参数excited显示参数.ipynb",
+    "sha256": "349fc973b6ebd79079d3b56f8a5f44081d30c88c8aaef70003b71d013df561ea",
+    "code_sha256": "893275fffb1996ecdf3db45f695b0dd3d1f127d4b6326abc14a9d0530f567aae",
+    "cells": 2,
+    "lines": 417,
+    "imports": [
+      "numpy",
+      "scipy",
+      "scipy.linalg",
+      "scipy.optimize",
+      "time",
+      "torch",
+      "warnings"
+    ],
+    "functions": [
+      [
+        "pauli_site",
+        "x, i, L"
+      ],
+      [
+        "pauli_int",
+        "spin, site, L"
+      ],
+      [
+        "xxz_hamiltonian",
+        "L, delta=1"
+      ],
+      [
+        "next_nearest_neighbor_interaction",
+        "L"
+      ],
+      [
+        "build_full_hamiltonian",
+        "L, delta=1, lambda_val=0.3"
+      ],
+      [
+        "local_ops",
+        "dtype=torch.complex64, device=\"cpu\""
+      ],
+      [
+        "precompute_perms",
+        "L: int"
+      ],
+      [
+        "apply_one_site",
+        "op2, site, vec, L, perms, inv_perms"
+      ],
+      [
+        "B_action",
+        "u, psi, L, I2, Sx, Sy, Sz, perms, inv_perms, alpha, beta, gamma"
+      ],
+      [
+        "vacuum_state",
+        "L, dtype=torch.complex128, device=\"cpu\""
+      ],
+      [
+        "exact_diagonalization",
+        "H, num_states=3"
+      ]
+    ],
+    "assignments": [
+      "L11V11 = u * V11 + (ii / 2) * gamma * ZV11",
+      "L11V12 = u * V12 + (ii / 2) * gamma * ZV12",
+      "L22V21 = u * V21 - (ii / 2) * gamma * ZV21",
+      "L22V22 = u * V22 - (ii / 2) * gamma * ZV22",
+      "L12V21 = (ii / 2) * (alpha * XV21 - ii * beta * YV21)",
+      "L12V22 = (ii / 2) * (alpha * XV22 - ii * beta * YV22)",
+      "L21V11 = (ii / 2) * (alpha * XV11 + ii * beta * YV11)",
+      "L21V12 = (ii / 2) * (alpha * XV12 + ii * beta * YV12)",
+      "N11 = L11V11 + L12V21",
+      "N12 = L11V12 + L12V22",
+      "N21 = L21V11 + L22V21",
+      "N22 = L21V12 + L22V22",
+      "params_per_layer = 2",
+      "gamma = torch.complex(params[total_u_params + 4], params[total_u_params + 5])",
+      "params = torch.tensor(params_numpy, dtype=torch.float64, requires_grad=True)",
+      "num_attempts=5, maxiter=6000, device=\"cpu\"):",
+      "params_per_layer = 2",
+      "num_layers, beta_penalty)",
+      "lambda p: loss_func_wrapper(p)[0],",
+      "method='L-BFGS-B',",
+      "gamma_tensor = torch.complex(",
+      "gamma = final_params[total_u_params+4] + 1j * final_params[total_u_params+5]",
+      "L = 8",
+      "delta = 1.0",
+      "lambda_val = 0.6",
+      "num_layers = 4",
+      "num_attempts = 20",
+      "L=L,",
+      "delta=delta,",
+      "lambda_val=lambda_val,",
+      "num_layers=num_layers,",
+      "num_attempts=num_attempts,",
+      "gamma = best_params[total_u_params+4] + 1j * best_params[total_u_params+5]",
+      "params_per_layer = 2"
+    ],
+    "errors": [],
+    "project_path": "notebooks/original/weak_breaking_extended/加参数excited显示参数.ipynb",
+    "main_settings": [
+      "L = 8",
+      "delta = 1.0",
+      "lambda_val = 0.6",
+      "num_layers = 4",
+      "num_attempts = 20",
+      "device = 'cuda' if torch.cuda.is_available() else 'cpu'",
+      "start_time = time.time()",
+      "best_energy, best_params, best_psi, exact_states, best_fidelity = optimize_excited_state(L=L, delta=delta, lambda_val=lambda_val, num_layers=num_layers, num_attempts=num_attempts, maxiter=8000, device=device)",
+      "end_time = time.time()",
+      "elapsed_time = end_time - start_time"
+    ]
+  },
+  {
+    "id": "nb30",
+    "group": "weakly broken paramaters",
+    "name": "加参数ground_state.ipynb",
+    "sha256": "3c38478391f33b6f4991f0477b8019cbb653400e5aa1d1c67139055691b8cf57",
+    "code_sha256": "d5f3a1de4325f9daca25c4024d42bd6f56d2201f1b55e9fcd8367535d16ecd9a",
+    "cells": 2,
+    "lines": 393,
+    "imports": [
+      "numpy",
+      "scipy",
+      "scipy.linalg",
+      "scipy.optimize",
+      "time",
+      "torch",
+      "warnings"
+    ],
+    "functions": [
+      [
+        "pauli_site",
+        "x, i, L"
+      ],
+      [
+        "pauli_int",
+        "spin, site, L"
+      ],
+      [
+        "xxz_hamiltonian",
+        "L, delta=1"
+      ],
+      [
+        "next_nearest_neighbor_interaction",
+        "L"
+      ],
+      [
+        "build_full_hamiltonian",
+        "L, delta=1, lambda_val=0.3"
+      ],
+      [
+        "local_ops",
+        "dtype=torch.complex64, device=\"cpu\""
+      ],
+      [
+        "precompute_perms",
+        "L: int"
+      ],
+      [
+        "apply_one_site",
+        "op2, site, vec, L, perms, inv_perms"
+      ],
+      [
+        "B_action",
+        "u, psi, L, I2, Sx, Sy, Sz, perms, inv_perms, alpha, beta, gamma"
+      ],
+      [
+        "vacuum_state",
+        "L, dtype=torch.complex128, device=\"cpu\""
+      ],
+      [
+        "exact_diagonalization",
+        "H, num_states=3"
+      ],
+      [
+        "pytorch_loss_func",
+        "params, H_tensor, L, I2, Sx, Sy, Sz, perms, inv_perms, num_layers=3"
+      ]
+    ],
+    "assignments": [
+      "L11V11 = u * V11 + (ii / 2) * gamma * ZV11",
+      "L11V12 = u * V12 + (ii / 2) * gamma * ZV12",
+      "L22V21 = u * V21 - (ii / 2) * gamma * ZV21",
+      "L22V22 = u * V22 - (ii / 2) * gamma * ZV22",
+      "L12V21 = (ii / 2) * (alpha * XV21 - ii * beta * YV21)",
+      "L12V22 = (ii / 2) * (alpha * XV22 - ii * beta * YV22)",
+      "L21V11 = (ii / 2) * (alpha * XV11 + ii * beta * YV11)",
+      "L21V12 = (ii / 2) * (alpha * XV12 + ii * beta * YV12)",
+      "N11 = L11V11 + L12V21",
+      "N12 = L11V12 + L12V22",
+      "N21 = L21V11 + L22V21",
+      "N22 = L21V12 + L22V22",
+      "params_per_layer = 2",
+      "gamma = torch.complex(params[total_u_params + 4], params[total_u_params + 5])",
+      "params = torch.tensor(params_numpy, dtype=torch.float64, requires_grad=True)",
+      "num_attempts=5, maxiter=6000, device=\"cpu\"):",
+      "params_per_layer = 2",
+      "lambda p: loss_func_wrapper(p)[0],",
+      "method='L-BFGS-B',",
+      "gamma_tensor = torch.complex(",
+      "L = 6",
+      "delta = 1.0",
+      "lambda_val = 0.6",
+      "num_layers = 3",
+      "num_attempts = 20",
+      "L=L,",
+      "delta=delta,",
+      "lambda_val=lambda_val,",
+      "num_layers=num_layers,",
+      "num_attempts=num_attempts,",
+      "gamma = best_params[total_u_params+4] + 1j * best_params[total_u_params+5]",
+      "params_per_layer = 2"
+    ],
+    "errors": [],
+    "project_path": "notebooks/original/weak_breaking_extended/加参数ground_state.ipynb",
+    "main_settings": [
+      "L = 6",
+      "delta = 1.0",
+      "lambda_val = 0.6",
+      "num_layers = 3",
+      "num_attempts = 20",
+      "device = 'cuda' if torch.cuda.is_available() else 'cpu'",
+      "start_time = time.time()",
+      "best_energy, best_params, best_psi, exact_states, best_fidelity = optimize_ground_state(L=L, delta=delta, lambda_val=lambda_val, num_layers=num_layers, num_attempts=num_attempts, maxiter=10000, device=device)",
+      "end_time = time.time()",
+      "elapsed_time = end_time - start_time"
+    ]
+  },
+  {
+    "id": "nb31",
+    "group": "weakly broken paramaters",
+    "name": "基态.ipynb",
+    "sha256": "d1c85bfa5d0ff7781a89d7e390f9a861c7bacb462a90bfd495051fbe181c20ce",
+    "code_sha256": "a54d575994ff732c0b4b684c2273ac5724c9ecc18d40186f7df4a4b293ec4cf3",
+    "cells": 2,
+    "lines": 401,
+    "imports": [
+      "numpy",
+      "scipy",
+      "scipy.linalg",
+      "scipy.optimize",
+      "time",
+      "torch",
+      "warnings"
+    ],
+    "functions": [
+      [
+        "pauli_site",
+        "x, i, L"
+      ],
+      [
+        "pauli_int",
+        "spin, site, L"
+      ],
+      [
+        "xxz_hamiltonian",
+        "L, delta=1"
+      ],
+      [
+        "next_nearest_neighbor_interaction",
+        "L"
+      ],
+      [
+        "build_full_hamiltonian",
+        "L, delta=1, lambda_val=0.3"
+      ],
+      [
+        "local_ops",
+        "dtype=torch.complex64, device=\"cpu\""
+      ],
+      [
+        "precompute_perms",
+        "L: int"
+      ],
+      [
+        "apply_one_site",
+        "op2, site, vec, L, perms, inv_perms"
+      ],
+      [
+        "B_action",
+        "u, psi, L, I2, Sx, Sy, Sz, perms, inv_perms, alpha, beta, gamma"
+      ],
+      [
+        "vacuum_state",
+        "L, dtype=torch.complex128, device=\"cpu\""
+      ],
+      [
+        "exact_diagonalization",
+        "H, num_states=3"
+      ],
+      [
+        "pytorch_loss_func",
+        "params, H_tensor, L, I2, Sx, Sy, Sz, perms, inv_perms, num_layers=3"
+      ]
+    ],
+    "assignments": [
+      "L11V11 = u * V11 + (ii / 2) * gamma * ZV11",
+      "L11V12 = u * V12 + (ii / 2) * gamma * ZV12",
+      "L22V21 = u * V21 - (ii / 2) * gamma * ZV21",
+      "L22V22 = u * V22 - (ii / 2) * gamma * ZV22",
+      "L12V21 = (ii / 2) * (alpha * XV21 - ii * beta * YV21)",
+      "L12V22 = (ii / 2) * (alpha * XV22 - ii * beta * YV22)",
+      "L21V11 = (ii / 2) * (alpha * XV11 + ii * beta * YV11)",
+      "L21V12 = (ii / 2) * (alpha * XV12 + ii * beta * YV12)",
+      "N11 = L11V11 + L12V21",
+      "N12 = L11V12 + L12V22",
+      "N21 = L21V11 + L22V21",
+      "N22 = L21V12 + L22V22",
+      "params_per_layer = 2",
+      "gamma = torch.complex(params[total_u_params + 4], params[total_u_params + 5])",
+      "params = torch.tensor(params_numpy, dtype=torch.float64, requires_grad=True)",
+      "num_attempts=5, maxiter=6000, device=\"cpu\"):",
+      "params_per_layer = 2",
+      "lambda p: loss_func_wrapper(p)[0],",
+      "method='L-BFGS-B',",
+      "gamma_py = final_params[total_u_params + 4] + 1j * final_params[total_u_params + 5]",
+      "gamma_tensor = torch.complex(torch.tensor(final_params[total_u_params+4], dtype=torch.float64),",
+      "L = 6",
+      "delta = 1.0",
+      "lambda_val = 0.6",
+      "num_layers = 3",
+      "num_attempts = 20",
+      "L=L,",
+      "delta=delta,",
+      "lambda_val=lambda_val,",
+      "num_layers=num_layers,",
+      "num_attempts=num_attempts,",
+      "gamma = best_params[total_u_params+4] + 1j * best_params[total_u_params+5]",
+      "params_per_layer = 2"
+    ],
+    "errors": [],
+    "project_path": "notebooks/original/weak_breaking_extended/基态.ipynb",
+    "main_settings": [
+      "L = 6",
+      "delta = 1.0",
+      "lambda_val = 0.6",
+      "num_layers = 3",
+      "num_attempts = 20",
+      "device = 'cuda' if torch.cuda.is_available() else 'cpu'",
+      "start_time = time.time()",
+      "best_energy, best_params, best_psi, exact_states, best_fidelity = optimize_ground_state(L=L, delta=delta, lambda_val=lambda_val, num_layers=num_layers, num_attempts=num_attempts, maxiter=5000, device=device)",
+      "end_time = time.time()",
+      "elapsed_time = end_time - start_time"
+    ]
+  },
+  {
+    "id": "nb32",
+    "group": "weakly broken paramaters",
+    "name": "激发0.5.ipynb",
+    "sha256": "459676c0146e900d4f7a27680d24e3cfe026c9c505a46c5076fd9aa2c0cf3d37",
+    "code_sha256": "f0cec8bd88b02f2d56001ecdbe251e8b11d90da4b57868812e5aaeab7993bf2a",
+    "cells": 2,
+    "lines": 446,
+    "imports": [
+      "numpy",
+      "scipy",
+      "scipy.linalg",
+      "scipy.optimize",
+      "time",
+      "torch",
+      "warnings"
+    ],
+    "functions": [
+      [
+        "pauli_site",
+        "x, i, L"
+      ],
+      [
+        "pauli_int",
+        "spin, site, L"
+      ],
+      [
+        "xxz_hamiltonian",
+        "L, delta=1"
+      ],
+      [
+        "next_nearest_neighbor_interaction",
+        "L"
+      ],
+      [
+        "build_full_hamiltonian",
+        "L, delta=1, lambda_val=0.3"
+      ],
+      [
+        "local_ops",
+        "dtype=torch.complex64, device=\"cpu\""
+      ],
+      [
+        "precompute_perms",
+        "L: int"
+      ],
+      [
+        "apply_one_site",
+        "op2, site, vec, L, perms, inv_perms"
+      ],
+      [
+        "B_action",
+        "u, psi, L, I2, Sx, Sy, Sz, perms, inv_perms, alpha, beta, gamma"
+      ],
+      [
+        "vacuum_state",
+        "L, dtype=torch.complex128, device=\"cpu\""
+      ],
+      [
+        "exact_diagonalization",
+        "H, num_states=3"
+      ],
+      [
+        "pytorch_loss_func",
+        "params, H_tensor, L, I2, Sx, Sy, Sz, perms, inv_perms, num_layers=3"
+      ]
+    ],
+    "assignments": [
+      "L11V11 = u * V11 + (ii / 2) * gamma * ZV11",
+      "L11V12 = u * V12 + (ii / 2) * gamma * ZV12",
+      "L22V21 = u * V21 - (ii / 2) * gamma * ZV21",
+      "L22V22 = u * V22 - (ii / 2) * gamma * ZV22",
+      "L12V21 = (ii / 2) * (alpha * XV21 - ii * beta * YV21)",
+      "L12V22 = (ii / 2) * (alpha * XV22 - ii * beta * YV22)",
+      "L21V11 = (ii / 2) * (alpha * XV11 + ii * beta * YV11)",
+      "L21V12 = (ii / 2) * (alpha * XV12 + ii * beta * YV12)",
+      "N11 = L11V11 + L12V21",
+      "N12 = L11V12 + L12V22",
+      "N21 = L21V11 + L22V21",
+      "N22 = L21V12 + L22V22",
+      "params : 一维实数张量 (torch.float64, requires_grad=True)",
+      "params_per_layer = 2",
+      "gamma = torch.complex(params[total_u_params + 4], params[total_u_params + 5])",
+      "params = torch.tensor(params_numpy, dtype=torch.float64, requires_grad=True)",
+      "num_attempts=5, maxiter=6000, device=\"cpu\"):",
+      "params_per_layer = 2",
+      "lambda p: loss_func_wrapper(p)[0],",
+      "method='L-BFGS-B',",
+      "gamma_tensor = torch.complex(",
+      "L = 10",
+      "delta = 1.0",
+      "lambda_val = 0.5",
+      "num_layers = 5",
+      "num_attempts = 30",
+      "L=L,",
+      "delta=delta,",
+      "lambda_val=lambda_val,",
+      "num_layers=num_layers,",
+      "num_attempts=num_attempts,",
+      "gamma = best_params[total_u_params+4] + 1j * best_params[total_u_params+5]",
+      "params_per_layer = 2"
+    ],
+    "errors": [],
+    "project_path": "notebooks/original/weak_breaking_extended/激发0.5.ipynb",
+    "main_settings": [
+      "L = 10",
+      "delta = 1.0",
+      "lambda_val = 0.5",
+      "num_layers = 5",
+      "num_attempts = 30",
+      "device = 'cuda' if torch.cuda.is_available() else 'cpu'",
+      "start_time = time.time()",
+      "best_energy, best_params, best_psi, exact_states, best_fidelity = optimize_ground_state(L=L, delta=delta, lambda_val=lambda_val, num_layers=num_layers, num_attempts=num_attempts, maxiter=70000, device=device)",
+      "end_time = time.time()",
+      "elapsed_time = end_time - start_time"
+    ]
+  },
+  {
+    "id": "nb33",
+    "group": "weakly broken paramaters",
+    "name": "激发态.ipynb",
+    "sha256": "f47348f4ef2a0320d4aebb895131b9276d2e110219bd3bcc162ce9cae6d8856f",
+    "code_sha256": "f14569ca35000d101dfed414d99509054e215541543b5de6d39d922e134a382f",
+    "cells": 2,
+    "lines": 420,
+    "imports": [
+      "numpy",
+      "scipy",
+      "scipy.linalg",
+      "scipy.optimize",
+      "time",
+      "torch",
+      "warnings"
+    ],
+    "functions": [
+      [
+        "pauli_site",
+        "x, i, L"
+      ],
+      [
+        "pauli_int",
+        "spin, site, L"
+      ],
+      [
+        "xxz_hamiltonian",
+        "L, delta=1"
+      ],
+      [
+        "next_nearest_neighbor_interaction",
+        "L"
+      ],
+      [
+        "build_full_hamiltonian",
+        "L, delta=1, lambda_val=0.3"
+      ],
+      [
+        "local_ops",
+        "dtype=torch.complex64, device=\"cpu\""
+      ],
+      [
+        "precompute_perms",
+        "L: int"
+      ],
+      [
+        "apply_one_site",
+        "op2, site, vec, L, perms, inv_perms"
+      ],
+      [
+        "B_action",
+        "u, psi, L, I2, Sx, Sy, Sz, perms, inv_perms, alpha, beta, gamma"
+      ],
+      [
+        "vacuum_state",
+        "L, dtype=torch.complex128, device=\"cpu\""
+      ],
+      [
+        "exact_diagonalization",
+        "H, num_states=3"
+      ]
+    ],
+    "assignments": [
+      "L11V11 = u * V11 + (ii / 2) * gamma * ZV11",
+      "L11V12 = u * V12 + (ii / 2) * gamma * ZV12",
+      "L22V21 = u * V21 - (ii / 2) * gamma * ZV21",
+      "L22V22 = u * V22 - (ii / 2) * gamma * ZV22",
+      "L12V21 = (ii / 2) * (alpha * XV21 - ii * beta * YV21)",
+      "L12V22 = (ii / 2) * (alpha * XV22 - ii * beta * YV22)",
+      "L21V11 = (ii / 2) * (alpha * XV11 + ii * beta * YV11)",
+      "L21V12 = (ii / 2) * (alpha * XV12 + ii * beta * YV12)",
+      "N11 = L11V11 + L12V21",
+      "N12 = L11V12 + L12V22",
+      "N21 = L21V11 + L22V21",
+      "N22 = L21V12 + L22V22",
+      "params_per_layer = 2",
+      "gamma = torch.complex(params[total_u_params + 4], params[total_u_params + 5])",
+      "params = torch.tensor(params_numpy, dtype=torch.float64, requires_grad=True)",
+      "num_attempts=5, maxiter=6000, device=\"cpu\", beta_penalty=10.0):",
+      "params_per_layer = 2",
+      "num_layers, beta_penalty)",
+      "lambda p: loss_func_wrapper(p)[0],",
+      "method='L-BFGS-B',",
+      "gamma_tensor = torch.complex(",
+      "L = 6",
+      "delta = 1.0",
+      "lambda_val = 0.3",
+      "num_layers = 3",
+      "num_attempts = 20",
+      "L=L,",
+      "delta=delta,",
+      "lambda_val=lambda_val,",
+      "num_layers=num_layers,",
+      "num_attempts=num_attempts,",
+      "gamma = best_params[total_u_params+4] + 1j * best_params[total_u_params+5]",
+      "params_per_layer = 2"
+    ],
+    "errors": [],
+    "project_path": "notebooks/original/weak_breaking_extended/激发态.ipynb",
+    "main_settings": [
+      "L = 6",
+      "delta = 1.0",
+      "lambda_val = 0.3",
+      "num_layers = 3",
+      "num_attempts = 20",
+      "device = 'cuda' if torch.cuda.is_available() else 'cpu'",
+      "start_time = time.time()",
+      "best_energy, best_params, best_psi, exact_states, best_fidelity = optimize_excited_state(L=L, delta=delta, lambda_val=lambda_val, num_layers=num_layers, num_attempts=num_attempts, maxiter=5000, device=device, beta_penalty=3.0)",
+      "end_time = time.time()",
+      "elapsed_time = end_time - start_time"
+    ]
+  },
+  {
+    "id": "nb34",
+    "group": "weakly broken paramaters",
+    "name": "激发态0.1.ipynb",
+    "sha256": "d694c4c492ace1880570a11bb7e6258cc47f0cb1a5e5f7dd371596fa1bba5217",
+    "code_sha256": "61e0ac6d4a74d3911a4309eb6d867f253b6cc2d208e2485c16401dc53919749d",
+    "cells": 2,
+    "lines": 456,
+    "imports": [
+      "numpy",
+      "scipy",
+      "scipy.linalg",
+      "scipy.optimize",
+      "time",
+      "torch",
+      "warnings"
+    ],
+    "functions": [
+      [
+        "pauli_site",
+        "x, i, L"
+      ],
+      [
+        "pauli_int",
+        "spin, site, L"
+      ],
+      [
+        "xxz_hamiltonian",
+        "L, delta=1"
+      ],
+      [
+        "next_nearest_neighbor_interaction",
+        "L"
+      ],
+      [
+        "build_full_hamiltonian",
+        "L, delta=1, lambda_val=0.3"
+      ],
+      [
+        "local_ops",
+        "dtype=torch.complex64, device=\"cpu\""
+      ],
+      [
+        "precompute_perms",
+        "L: int"
+      ],
+      [
+        "apply_one_site",
+        "op2, site, vec, L, perms, inv_perms"
+      ],
+      [
+        "B_action",
+        "u, psi, L, I2, Sx, Sy, Sz, perms, inv_perms, alpha, beta, gamma"
+      ],
+      [
+        "vacuum_state",
+        "L, dtype=torch.complex128, device=\"cpu\""
+      ],
+      [
+        "exact_diagonalization",
+        "H, num_states=4"
+      ],
+      [
+        "pytorch_loss_func",
+        "params, H_tensor, L, I2, Sx, Sy, Sz, perms, inv_perms, num_layers=3"
+      ]
+    ],
+    "assignments": [
+      "L11V11 = u * V11 + (ii / 2) * gamma * ZV11",
+      "L11V12 = u * V12 + (ii / 2) * gamma * ZV12",
+      "L22V21 = u * V21 - (ii / 2) * gamma * ZV21",
+      "L22V22 = u * V22 - (ii / 2) * gamma * ZV22",
+      "L12V21 = (ii / 2) * (alpha * XV21 - ii * beta * YV21)",
+      "L12V22 = (ii / 2) * (alpha * XV22 - ii * beta * YV22)",
+      "L21V11 = (ii / 2) * (alpha * XV11 + ii * beta * YV11)",
+      "L21V12 = (ii / 2) * (alpha * XV12 + ii * beta * YV12)",
+      "N11 = L11V11 + L12V21",
+      "N12 = L11V12 + L12V22",
+      "N21 = L21V11 + L22V21",
+      "N22 = L21V12 + L22V22",
+      "params : 一维实数张量 (torch.float64, requires_grad=True)",
+      "params_per_layer = 2",
+      "gamma = torch.complex(params[total_u_params + 4], params[total_u_params + 5])",
+      "params = torch.tensor(params_numpy, dtype=torch.float64, requires_grad=True)",
+      "num_attempts=5, maxiter=6000, device=\"cpu\"):",
+      "params_per_layer = 2",
+      "gamma_tensor = torch.complex(torch.tensor(final_params[total_u_params+4], dtype=torch.float64),",
+      "L = 10",
+      "delta = 1.0",
+      "lambda_val = 0.2",
+      "num_layers = 4",
+      "num_attempts = 15         # basinhopping 全局搜索次数",
+      "L=L,",
+      "delta=delta,",
+      "lambda_val=lambda_val,",
+      "num_layers=num_layers,",
+      "num_attempts=num_attempts,   # 此处作为 basinhopping 的 niter",
+      "gamma = best_params[total_u_params+4] + 1j * best_params[total_u_params+5]",
+      "params_per_layer = 2"
+    ],
+    "errors": [],
+    "project_path": "notebooks/original/weak_breaking_extended/激发态0.1.ipynb",
+    "main_settings": [
+      "L = 10",
+      "delta = 1.0",
+      "lambda_val = 0.2",
+      "num_layers = 4",
+      "num_attempts = 15",
+      "device = 'cuda' if torch.cuda.is_available() else 'cpu'",
+      "start_time = time.time()",
+      "best_energy, best_params, best_psi, exact_states, best_fidelity = optimize_ground_state(L=L, delta=delta, lambda_val=lambda_val, num_layers=num_layers, num_attempts=num_attempts, maxiter=5000, device=device)",
+      "end_time = time.time()",
+      "elapsed_time = end_time - start_time"
+    ]
+  },
+  {
+    "id": "nb35",
+    "group": "weakly broken paramaters",
+    "name": "激发态0.1奇数.ipynb",
+    "sha256": "ee387da1e2b4ca43a3136a632d6b44e5c55b2f65474f8a832da5b8c89d4fa10f",
+    "code_sha256": "c1b500e6e7f7f4f8305151ebc7c1e26f69f4a9b047a77f235961611311a2749c",
+    "cells": 2,
+    "lines": 482,
+    "imports": [
+      "numpy",
+      "scipy",
+      "scipy.linalg",
+      "scipy.optimize",
+      "time",
+      "torch",
+      "warnings"
+    ],
+    "functions": [
+      [
+        "pauli_site",
+        "x, i, L"
+      ],
+      [
+        "pauli_int",
+        "spin, site, L"
+      ],
+      [
+        "xxz_hamiltonian",
+        "L, delta=1"
+      ],
+      [
+        "next_nearest_neighbor_interaction",
+        "L"
+      ],
+      [
+        "build_full_hamiltonian",
+        "L, delta=1, lambda_val=0.3"
+      ],
+      [
+        "local_ops",
+        "dtype=torch.complex64, device=\"cpu\""
+      ],
+      [
+        "precompute_perms",
+        "L: int"
+      ],
+      [
+        "apply_one_site",
+        "op2, site, vec, L, perms, inv_perms"
+      ],
+      [
+        "B_action",
+        "u, psi, L, I2, Sx, Sy, Sz, perms, inv_perms, alpha, beta, gamma"
+      ],
+      [
+        "vacuum_state",
+        "L, dtype=torch.complex128, device=\"cpu\""
+      ],
+      [
+        "exact_diagonalization",
+        "H, num_states=3"
+      ]
+    ],
+    "assignments": [
+      "L11V11 = u * V11 + (ii / 2) * gamma * ZV11",
+      "L11V12 = u * V12 + (ii / 2) * gamma * ZV12",
+      "L22V21 = u * V21 - (ii / 2) * gamma * ZV21",
+      "L22V22 = u * V22 - (ii / 2) * gamma * ZV22",
+      "L12V21 = (ii / 2) * (alpha * XV21 - ii * beta * YV21)",
+      "L12V22 = (ii / 2) * (alpha * XV22 - ii * beta * YV22)",
+      "L21V11 = (ii / 2) * (alpha * XV11 + ii * beta * YV11)",
+      "L21V12 = (ii / 2) * (alpha * XV12 + ii * beta * YV12)",
+      "N11 = L11V11 + L12V21",
+      "N12 = L11V12 + L12V22",
+      "N21 = L21V11 + L22V21",
+      "N22 = L21V12 + L22V22",
+      "params : 一维实数张量 (torch.float64, requires_grad=True)",
+      "params_per_layer = 2",
+      "gamma = torch.complex(params[total_u_params + 4], params[total_u_params + 5])",
+      "params = torch.tensor(params_numpy, dtype=torch.float64, requires_grad=True)",
+      "num_attempts=5, maxiter=6000, device=\"cpu\"):",
+      "params_per_layer = 2",
+      "num_layers, beta_penalty)",
+      "lambda p: loss_func_wrapper(p)[0],",
+      "method='L-BFGS-B',",
+      "gamma_tensor = torch.complex(",
+      "L = 10",
+      "delta = 1.0",
+      "lambda_val = 0.1",
+      "num_layers = 5",
+      "num_attempts = 10",
+      "L=L,",
+      "delta=delta,",
+      "lambda_val=lambda_val,",
+      "num_layers=num_layers,",
+      "num_attempts=num_attempts,",
+      "gamma = best_params[total_u_params+4] + 1j * best_params[total_u_params+5]",
+      "params_per_layer = 2"
+    ],
+    "errors": [],
+    "project_path": "notebooks/original/weak_breaking_extended/激发态0.1奇数.ipynb",
+    "main_settings": [
+      "L = 10",
+      "delta = 1.0",
+      "lambda_val = 0.1",
+      "num_layers = 5",
+      "num_attempts = 10",
+      "device = 'cuda' if torch.cuda.is_available() else 'cpu'",
+      "start_time = time.time()",
+      "best_energy, best_params, best_psi, exact_states, best_fidelity = optimize_excited_state(L=L, delta=delta, lambda_val=lambda_val, num_layers=num_layers, num_attempts=num_attempts, maxiter=10000, device=device)",
+      "end_time = time.time()",
+      "elapsed_time = end_time - start_time"
+    ]
+  },
+  {
+    "id": "nb36",
+    "group": "weakly broken paramaters",
+    "name": "激发态0.2.ipynb",
+    "sha256": "f06e7e3519a54b72361562eb0378c79a61cfee0d6e95d2bca752b952970d4e8e",
+    "code_sha256": "09fe859bab8b7a56743f977b448642c1ee83f06d09864e99bd3a8d1e11988bb9",
+    "cells": 2,
+    "lines": 400,
+    "imports": [
+      "numpy",
+      "scipy",
+      "scipy.linalg",
+      "scipy.optimize",
+      "time",
+      "torch",
+      "warnings"
+    ],
+    "functions": [
+      [
+        "pauli_site",
+        "x, i, L"
+      ],
+      [
+        "pauli_int",
+        "spin, site, L"
+      ],
+      [
+        "xxz_hamiltonian",
+        "L, delta=1"
+      ],
+      [
+        "next_nearest_neighbor_interaction",
+        "L"
+      ],
+      [
+        "build_full_hamiltonian",
+        "L, delta=1, lambda_val=0.3"
+      ],
+      [
+        "local_ops",
+        "dtype=torch.complex64, device=\"cpu\""
+      ],
+      [
+        "precompute_perms",
+        "L: int"
+      ],
+      [
+        "apply_one_site",
+        "op2, site, vec, L, perms, inv_perms"
+      ],
+      [
+        "B_action",
+        "u, psi, L, I2, Sx, Sy, Sz, perms, inv_perms, alpha, beta, gamma"
+      ],
+      [
+        "vacuum_state",
+        "L, dtype=torch.complex128, device=\"cpu\""
+      ],
+      [
+        "exact_diagonalization",
+        "H, num_states=3"
+      ],
+      [
+        "pytorch_loss_func",
+        "params, H_tensor, L, I2, Sx, Sy, Sz, perms, inv_perms, num_layers=3"
+      ]
+    ],
+    "assignments": [
+      "L11V11 = u * V11 + (ii / 2) * gamma * ZV11",
+      "L11V12 = u * V12 + (ii / 2) * gamma * ZV12",
+      "L22V21 = u * V21 - (ii / 2) * gamma * ZV21",
+      "L22V22 = u * V22 - (ii / 2) * gamma * ZV22",
+      "L12V21 = (ii / 2) * (alpha * XV21 - ii * beta * YV21)",
+      "L12V22 = (ii / 2) * (alpha * XV22 - ii * beta * YV22)",
+      "L21V11 = (ii / 2) * (alpha * XV11 + ii * beta * YV11)",
+      "L21V12 = (ii / 2) * (alpha * XV12 + ii * beta * YV12)",
+      "N11 = L11V11 + L12V21",
+      "N12 = L11V12 + L12V22",
+      "N21 = L21V11 + L22V21",
+      "N22 = L21V12 + L22V22",
+      "params_per_layer = 2",
+      "gamma = torch.complex(params[total_u_params + 4], params[total_u_params + 5])",
+      "params = torch.tensor(params_numpy, dtype=torch.float64, requires_grad=True)",
+      "num_attempts=5, maxiter=6000, device=\"cpu\"):",
+      "params_per_layer = 2",
+      "lambda p: loss_func_wrapper(p)[0],",
+      "method='L-BFGS-B',",
+      "gamma_tensor = torch.complex(",
+      "L = 10",
+      "delta = 1.0",
+      "lambda_val = 0.2",
+      "num_layers = 4",
+      "num_attempts = 20",
+      "L=L,",
+      "delta=delta,",
+      "lambda_val=lambda_val,",
+      "num_layers=num_layers,",
+      "num_attempts=num_attempts,",
+      "gamma = best_params[total_u_params+4] + 1j * best_params[total_u_params+5]",
+      "params_per_layer = 2"
+    ],
+    "errors": [],
+    "project_path": "notebooks/original/weak_breaking_extended/激发态0.2.ipynb",
+    "main_settings": [
+      "L = 10",
+      "delta = 1.0",
+      "lambda_val = 0.2",
+      "num_layers = 4",
+      "num_attempts = 20",
+      "device = 'cuda' if torch.cuda.is_available() else 'cpu'",
+      "start_time = time.time()",
+      "best_energy, best_params, best_psi, exact_states, best_fidelity = optimize_ground_state(L=L, delta=delta, lambda_val=lambda_val, num_layers=num_layers, num_attempts=num_attempts, maxiter=5000, device=device)",
+      "end_time = time.time()",
+      "elapsed_time = end_time - start_time"
+    ]
+  },
+  {
+    "id": "nb37",
+    "group": "weakly broken paramaters",
+    "name": "激发态0.5.ipynb",
+    "sha256": "2d7ffbe24f8429df4e5231e8557e47c95b1cbdca9318e829e722d0bee4b0a2b5",
+    "code_sha256": "5e357890b9005e3ee4e76f8613aabad2a952bcd2f67518e4abd6bd78788d1be2",
+    "cells": 2,
+    "lines": 445,
+    "imports": [
+      "numpy",
+      "scipy",
+      "scipy.linalg",
+      "scipy.optimize",
+      "time",
+      "torch",
+      "warnings"
+    ],
+    "functions": [
+      [
+        "pauli_site",
+        "x, i, L"
+      ],
+      [
+        "pauli_int",
+        "spin, site, L"
+      ],
+      [
+        "xxz_hamiltonian",
+        "L, delta=1"
+      ],
+      [
+        "next_nearest_neighbor_interaction",
+        "L"
+      ],
+      [
+        "build_full_hamiltonian",
+        "L, delta=1, lambda_val=0.3"
+      ],
+      [
+        "local_ops",
+        "dtype=torch.complex64, device=\"cpu\""
+      ],
+      [
+        "precompute_perms",
+        "L: int"
+      ],
+      [
+        "apply_one_site",
+        "op2, site, vec, L, perms, inv_perms"
+      ],
+      [
+        "B_action",
+        "u, psi, L, I2, Sx, Sy, Sz, perms, inv_perms, alpha, beta, gamma"
+      ],
+      [
+        "vacuum_state",
+        "L, dtype=torch.complex128, device=\"cpu\""
+      ],
+      [
+        "exact_diagonalization",
+        "H, num_states=3"
+      ],
+      [
+        "pytorch_loss_func",
+        "params, H_tensor, L, I2, Sx, Sy, Sz, perms, inv_perms, num_layers=3"
+      ]
+    ],
+    "assignments": [
+      "L11V11 = u * V11 + (ii / 2) * gamma * ZV11",
+      "L11V12 = u * V12 + (ii / 2) * gamma * ZV12",
+      "L22V21 = u * V21 - (ii / 2) * gamma * ZV21",
+      "L22V22 = u * V22 - (ii / 2) * gamma * ZV22",
+      "L12V21 = (ii / 2) * (alpha * XV21 - ii * beta * YV21)",
+      "L12V22 = (ii / 2) * (alpha * XV22 - ii * beta * YV22)",
+      "L21V11 = (ii / 2) * (alpha * XV11 + ii * beta * YV11)",
+      "L21V12 = (ii / 2) * (alpha * XV12 + ii * beta * YV12)",
+      "N11 = L11V11 + L12V21",
+      "N12 = L11V12 + L12V22",
+      "N21 = L21V11 + L22V21",
+      "N22 = L21V12 + L22V22",
+      "params : 一维实数张量 (torch.float64, requires_grad=True)",
+      "params_per_layer = 2",
+      "gamma = torch.complex(params[total_u_params + 4], params[total_u_params + 5])",
+      "params = torch.tensor(params_numpy, dtype=torch.float64, requires_grad=True)",
+      "num_attempts=5, maxiter=6000, device=\"cpu\"):",
+      "params_per_layer = 2",
+      "gamma_tensor = torch.complex(torch.tensor(final_params[total_u_params+4], dtype=torch.float64),",
+      "L = 8",
+      "delta = 1.0",
+      "lambda_val = 0.5",
+      "num_layers = 3",
+      "num_attempts = 30          # basinhopping 全局搜索次数",
+      "L=L,",
+      "delta=delta,",
+      "lambda_val=lambda_val,",
+      "num_layers=num_layers,",
+      "num_attempts=num_attempts,   # 此处作为 basinhopping 的 niter",
+      "gamma = best_params[total_u_params+4] + 1j * best_params[total_u_params+5]",
+      "params_per_layer = 2"
+    ],
+    "errors": [],
+    "project_path": "notebooks/original/weak_breaking_extended/激发态0.5.ipynb",
+    "main_settings": [
+      "L = 8",
+      "delta = 1.0",
+      "lambda_val = 0.5",
+      "num_layers = 3",
+      "num_attempts = 30",
+      "device = 'cuda' if torch.cuda.is_available() else 'cpu'",
+      "start_time = time.time()",
+      "best_energy, best_params, best_psi, exact_states, best_fidelity = optimize_ground_state(L=L, delta=delta, lambda_val=lambda_val, num_layers=num_layers, num_attempts=num_attempts, maxiter=70000, device=device)",
+      "end_time = time.time()",
+      "elapsed_time = end_time - start_time"
+    ]
+  },
+  {
+    "id": "nb38",
+    "group": "weakly broken paramaters",
+    "name": "激发态0.5奇数.ipynb",
+    "sha256": "e8aa23cab9b34a7303af755c1c9705c831cfbb04541986858218db5e8e2798cc",
+    "code_sha256": "1183d5e893e8f266ebf3b39e8cd78ea930775f899d9aadab6570c3f79acdad69",
+    "cells": 2,
+    "lines": 486,
+    "imports": [
+      "numpy",
+      "scipy",
+      "scipy.linalg",
+      "scipy.optimize",
+      "time",
+      "torch",
+      "warnings"
+    ],
+    "functions": [
+      [
+        "pauli_site",
+        "x, i, L"
+      ],
+      [
+        "pauli_int",
+        "spin, site, L"
+      ],
+      [
+        "xxz_hamiltonian",
+        "L, delta=1"
+      ],
+      [
+        "next_nearest_neighbor_interaction",
+        "L"
+      ],
+      [
+        "build_full_hamiltonian",
+        "L, delta=1, lambda_val=0.3"
+      ],
+      [
+        "local_ops",
+        "dtype=torch.complex64, device=\"cpu\""
+      ],
+      [
+        "precompute_perms",
+        "L: int"
+      ],
+      [
+        "apply_one_site",
+        "op2, site, vec, L, perms, inv_perms"
+      ],
+      [
+        "B_action",
+        "u, psi, L, I2, Sx, Sy, Sz, perms, inv_perms, alpha, beta, gamma"
+      ],
+      [
+        "vacuum_state",
+        "L, dtype=torch.complex128, device=\"cpu\""
+      ],
+      [
+        "exact_diagonalization",
+        "H, num_states=3"
+      ]
+    ],
+    "assignments": [
+      "L11V11 = u * V11 + (ii / 2) * gamma * ZV11",
+      "L11V12 = u * V12 + (ii / 2) * gamma * ZV12",
+      "L22V21 = u * V21 - (ii / 2) * gamma * ZV21",
+      "L22V22 = u * V22 - (ii / 2) * gamma * ZV22",
+      "L12V21 = (ii / 2) * (alpha * XV21 - ii * beta * YV21)",
+      "L12V22 = (ii / 2) * (alpha * XV22 - ii * beta * YV22)",
+      "L21V11 = (ii / 2) * (alpha * XV11 + ii * beta * YV11)",
+      "L21V12 = (ii / 2) * (alpha * XV12 + ii * beta * YV12)",
+      "N11 = L11V11 + L12V21",
+      "N12 = L11V12 + L12V22",
+      "N21 = L21V11 + L22V21",
+      "N22 = L21V12 + L22V22",
+      "params : 一维实数张量 (torch.float64, requires_grad=True)",
+      "params_per_layer = 2",
+      "gamma = torch.complex(params[total_u_params + 4], params[total_u_params + 5])",
+      "params = torch.tensor(params_numpy, dtype=torch.float64, requires_grad=True)",
+      "num_attempts=5, maxiter=6000, device=\"cpu\"):",
+      "params_per_layer = 2",
+      "num_layers, beta_penalty)",
+      "lambda p: loss_func_wrapper(p)[0],",
+      "method='L-BFGS-B',",
+      "gamma_tensor = torch.complex(",
+      "L = 8",
+      "delta = 1.0",
+      "lambda_val = 0.5",
+      "num_layers = 4",
+      "num_attempts = 30",
+      "L=L,",
+      "delta=delta,",
+      "lambda_val=lambda_val,",
+      "num_layers=num_layers,",
+      "num_attempts=num_attempts,",
+      "gamma = best_params[total_u_params+4] + 1j * best_params[total_u_params+5]",
+      "params_per_layer = 2"
+    ],
+    "errors": [],
+    "project_path": "notebooks/original/weak_breaking_extended/激发态0.5奇数.ipynb",
+    "main_settings": [
+      "L = 8",
+      "delta = 1.0",
+      "lambda_val = 0.5",
+      "num_layers = 4",
+      "num_attempts = 30",
+      "device = 'cuda' if torch.cuda.is_available() else 'cpu'",
+      "start_time = time.time()",
+      "best_energy, best_params, best_psi, exact_states, best_fidelity = optimize_excited_state(L=L, delta=delta, lambda_val=lambda_val, num_layers=num_layers, num_attempts=num_attempts, maxiter=70000, device=device)",
+      "end_time = time.time()",
+      "elapsed_time = end_time - start_time"
+    ]
+  },
+  {
+    "id": "nb39",
+    "group": "xxz",
+    "name": "Untitled.ipynb",
+    "sha256": "5f8dd92d230008d593557cd301c7e6c96a725cb6f2921427fa5742d3a7eef0ae",
+    "code_sha256": "3c0a60b30045485abf8634b02d1334b486f39ebcd922bb8ac57222b70619a496",
+    "cells": 2,
+    "lines": 454,
+    "imports": [
+      "numpy",
+      "scipy",
+      "scipy.linalg",
+      "scipy.optimize",
+      "time",
+      "torch",
+      "warnings"
+    ],
+    "functions": [
+      [
+        "pauli_site",
+        "x, i, L"
+      ],
+      [
+        "pauli_int",
+        "spin, site, L"
+      ],
+      [
+        "xxz_hamiltonian",
+        "L, delta=1"
+      ],
+      [
+        "local_ops",
+        "dtype=torch.complex64, device=\"cpu\""
+      ],
+      [
+        "precompute_perms",
+        "L: int"
+      ],
+      [
+        "apply_one_site",
+        "op2, site, vec, L, perms, inv_perms"
+      ],
+      [
+        "B_action",
+        "u, psi, L, I2, Sz, Sp, Sm, perms, inv_perms"
+      ],
+      [
+        "vacuum_state",
+        "L, dtype=torch.complex64, device=\"cpu\""
+      ],
+      [
+        "bethe_state_multilayer",
+        "params_list, L, I2, Sz, Sp, Sm, perms, inv_perms, normalize=True"
+      ],
+      [
+        "exact_diagonalization",
+        "H, num_states=3"
+      ],
+      [
+        "ground_loss_func",
+        "params, H_tensor, L, I2, Sz, Sp, Sm, perms, inv_perms, num_layers"
+      ],
+      [
+        "torch_wrapper_loss_ground",
+        "params_numpy, H_tensor, L, I2, Sz, Sp, Sm, perms, inv_perms, num_layers"
+      ],
+      [
+        "optimize_ground_state",
+        "L, delta, num_layers, num_attempts, maxiter, device=\"cpu\""
+      ]
+    ],
+    "assignments": [
+      "L11V11 = u * V11 + ii * SzV11",
+      "L11V12 = u * V12 + ii * SzV12",
+      "L22V21 = u * V21 - ii * SzV21",
+      "L22V22 = u * V22 - ii * SzV22",
+      "L12V21 = ii * SmV21",
+      "L12V22 = ii * SmV22",
+      "L21V11 = ii * SpV11",
+      "L21V12 = ii * SpV12",
+      "N11 = L11V11 + L12V21",
+      "N12 = L11V12 + L12V22",
+      "N21 = L21V11 + L22V21",
+      "N22 = L21V12 + L22V22",
+      "params_per_layer = 2",
+      "params_list = []",
+      "params_list.append([re_part, im_part])",
+      "params = torch.tensor(params_numpy, dtype=torch.float64, requires_grad=True)",
+      "params_per_layer = 2",
+      "lambda p: loss_func_wrapper(p)[0],",
+      "method='L-BFGS-B',",
+      "params_list = []",
+      "params_list.append([re_part, im_part])",
+      "num_layers, beta_penalty):",
+      "params_per_layer = 2",
+      "params_list = []",
+      "params_list.append([re_part, im_part])",
+      "params = torch.tensor(params_numpy, dtype=torch.float64, requires_grad=True)",
+      "num_attempts_ground=10, num_attempts_excited=20,",
+      "L, delta, num_layers, num_attempts_ground, maxiter, device",
+      "params_per_layer = 2",
+      "num_layers, beta_penalty",
+      "lambda p: loss_func_wrapper(p)[0],",
+      "method='BFGS',",
+      "params_list = []",
+      "params_list.append([re_part, im_part])",
+      "L = 4",
+      "delta = 1.1",
+      "num_layers = L // 2",
+      "num_attempts_ground = 10",
+      "num_attempts_excited = 20",
+      "L=L,",
+      "delta=delta,",
+      "num_layers=num_layers,",
+      "num_attempts_ground=num_attempts_ground,",
+      "num_attempts_excited=num_attempts_excited,",
+      "params_per_layer = 2"
+    ],
+    "errors": [],
+    "project_path": "notebooks/original/xxz/Untitled.ipynb",
+    "main_settings": [
+      "L = 4",
+      "delta = 1.1",
+      "num_layers = L // 2",
+      "num_attempts_ground = 10",
+      "num_attempts_excited = 20",
+      "device = 'cuda' if torch.cuda.is_available() else 'cpu'",
+      "start_time = time.time()",
+      "best_energy, best_params, best_psi, exact_states, best_fidelity = optimize_excited_state_fast(L=L, delta=delta, num_layers=num_layers, num_attempts_ground=num_attempts_ground, num_attempts_excited=num_attempts_excited, maxiter=20000, device=device)",
+      "end_time = time.time()",
+      "elapsed_time = end_time - start_time"
+    ]
+  },
+  {
+    "id": "nb40",
+    "group": "xxz",
+    "name": "Untitled1.ipynb",
+    "sha256": "441d13a40b2f974c142ff3bc52a85bdbca2d79793f4e2db3d4cb2d302f01a81d",
+    "code_sha256": "740d81620f7d3d56f26cc9a17e25b5977d5bc123c7935cf663ef5dd065ab5266",
+    "cells": 2,
+    "lines": 430,
+    "imports": [
+      "numpy",
+      "scipy",
+      "scipy.linalg",
+      "scipy.optimize",
+      "time",
+      "torch",
+      "warnings"
+    ],
+    "functions": [
+      [
+        "pauli_site",
+        "x, i, L"
+      ],
+      [
+        "pauli_int",
+        "spin, site, L"
+      ],
+      [
+        "xxz_hamiltonian",
+        "L, delta=1"
+      ],
+      [
+        "local_ops",
+        "dtype=torch.complex64, device=\"cpu\""
+      ],
+      [
+        "precompute_perms",
+        "L: int"
+      ],
+      [
+        "apply_one_site",
+        "op2, site, vec, L, perms, inv_perms"
+      ],
+      [
+        "B_action",
+        "u, psi, L, I2, Sz, Sp, Sm, perms, inv_perms"
+      ],
+      [
+        "vacuum_state",
+        "L, dtype=torch.complex64, device=\"cpu\""
+      ],
+      [
+        "bethe_state_multilayer",
+        "params_list, L, I2, Sz, Sp, Sm, perms, inv_perms, normalize=True"
+      ],
+      [
+        "exact_diagonalization",
+        "H, num_states=3"
+      ],
+      [
+        "ground_loss_func",
+        "params, H_tensor, L, I2, Sz, Sp, Sm, perms, inv_perms, num_layers"
+      ],
+      [
+        "torch_wrapper_loss_ground",
+        "params_numpy, H_tensor, L, I2, Sz, Sp, Sm, perms, inv_perms, num_layers"
+      ],
+      [
+        "optimize_ground_state",
+        "L, delta, num_layers, num_attempts, maxiter, device=\"cpu\""
+      ]
+    ],
+    "assignments": [
+      "L11V11 = u * V11 + ii * SzV11",
+      "L11V12 = u * V12 + ii * SzV12",
+      "L22V21 = u * V21 - ii * SzV21",
+      "L22V22 = u * V22 - ii * SzV22",
+      "L12V21 = ii * SmV21",
+      "L12V22 = ii * SmV22",
+      "L21V11 = ii * SpV11",
+      "L21V12 = ii * SpV12",
+      "N11 = L11V11 + L12V21",
+      "N12 = L11V12 + L12V22",
+      "N21 = L21V11 + L22V21",
+      "N22 = L21V12 + L22V22",
+      "params_per_layer = 2",
+      "params_list = []",
+      "params_list.append([re_part, im_part])",
+      "params = torch.tensor(params_numpy, dtype=torch.float64, requires_grad=True)",
+      "params_per_layer = 2",
+      "lambda p: loss_func_wrapper(p)[0],",
+      "method='BFGS',",
+      "params_list = []",
+      "params_list.append([re_part, im_part])",
+      "num_layers, beta_penalty):",
+      "params_per_layer = 2",
+      "params_list = []",
+      "params_list.append([re_part, im_part])",
+      "params = torch.tensor(params_numpy, dtype=torch.float64, requires_grad=True)",
+      "num_attempts_ground=10, num_attempts_excited=20,",
+      "L, delta, num_layers, num_attempts_ground, maxiter, device",
+      "params_per_layer = 2",
+      "num_layers, beta_penalty",
+      "lambda p: loss_func_wrapper(p)[0],",
+      "method='BFGS',",
+      "params_list = []",
+      "params_list.append([re_part, im_part])",
+      "L = 4",
+      "delta = 1.1",
+      "num_layers = L//2",
+      "num_attempts_ground = 10",
+      "num_attempts_excited = 20",
+      "L=L,",
+      "delta=delta,",
+      "num_layers=num_layers,",
+      "num_attempts_ground=num_attempts_ground,",
+      "num_attempts_excited=num_attempts_excited,",
+      "params_per_layer = 2"
+    ],
+    "errors": [],
+    "project_path": "notebooks/original/xxz/Untitled1.ipynb",
+    "main_settings": [
+      "L = 4",
+      "delta = 1.1",
+      "num_layers = L // 2",
+      "num_attempts_ground = 10",
+      "num_attempts_excited = 20",
+      "device = 'cuda' if torch.cuda.is_available() else 'cpu'",
+      "start_time = time.time()",
+      "best_energy, best_params, best_psi, exact_states, best_fidelity = optimize_excited_state_fast(L=L, delta=delta, num_layers=num_layers, num_attempts_ground=num_attempts_ground, num_attempts_excited=num_attempts_excited, maxiter=20000, device=device)",
+      "end_time = time.time()",
+      "elapsed_time = end_time - start_time"
+    ]
+  },
+  {
+    "id": "nb41",
+    "group": "xxz",
+    "name": "基态+纠缠熵.ipynb",
+    "sha256": "00e0b3d4741564124a59a4a9ee3ba3a9d54af22bdbfc4b0c82cdc0c66a44d693",
+    "code_sha256": "13b824c2e9253b5806234a0d339330cae24736e99a56f2dce3436f375e276a1d",
+    "cells": 2,
+    "lines": 366,
+    "imports": [
+      "matplotlib.pyplot",
+      "numpy",
+      "scipy",
+      "scipy.linalg",
+      "scipy.optimize",
+      "time",
+      "torch",
+      "warnings"
+    ],
+    "functions": [
+      [
+        "pauli_site",
+        "x, i, L"
+      ],
+      [
+        "pauli_int",
+        "spin, site, L"
+      ],
+      [
+        "xxz_hamiltonian",
+        "L, delta=1"
+      ],
+      [
+        "local_ops",
+        "dtype=torch.complex64, device=\"cpu\""
+      ],
+      [
+        "precompute_perms",
+        "L: int"
+      ],
+      [
+        "apply_one_site",
+        "op2, site, vec, L, perms, inv_perms"
+      ],
+      [
+        "B_action",
+        "u, psi, L, I2, Sz, Sp, Sm, perms, inv_perms"
+      ],
+      [
+        "vacuum_state",
+        "L, dtype=torch.complex64, device=\"cpu\""
+      ],
+      [
+        "bethe_state_multilayer",
+        "params_list, L, I2, Sz, Sp, Sm, perms, inv_perms, normalize=True"
+      ],
+      [
+        "exact_diagonalization",
+        "H, num_states=3"
+      ],
+      [
+        "pytorch_loss_func",
+        "params, H_tensor, L, I2, Sz, Sp, Sm, perms, inv_perms, num_layers=3"
+      ],
+      [
+        "torch_wrapper_loss",
+        "params_numpy, H_tensor, L, I2, Sz, Sp, Sm, perms, inv_perms, num_layers"
+      ],
+      [
+        "compute_entanglement_entropy_for_l",
+        "state, L, l"
+      ]
+    ],
+    "assignments": [
+      "L11V11 = u * V11 + ii * SzV11",
+      "L11V12 = u * V12 + ii * SzV12",
+      "L22V21 = u * V21 - ii * SzV21",
+      "L22V22 = u * V22 - ii * SzV22",
+      "L12V21 = ii * SmV21",
+      "L12V22 = ii * SmV22",
+      "L21V11 = ii * SpV11",
+      "L21V12 = ii * SpV12",
+      "N11 = L11V11 + L12V21",
+      "N12 = L11V12 + L12V22",
+      "N21 = L21V11 + L22V21",
+      "N22 = L21V12 + L22V22",
+      "params_per_layer = 2",
+      "params_list = []",
+      "params_list.append([re_part, im_part])",
+      "params = torch.tensor(params_numpy, dtype=torch.float64, requires_grad=True)",
+      "L: 总格点数。",
+      "num_attempts=5, maxiter=6000, device=\"cpu\"):",
+      "params_per_layer = 2",
+      "lambda p: loss_func_wrapper(p)[0],",
+      "method='L-BFGS-B',",
+      "params_list = []",
+      "params_list.append([re_part, im_part])",
+      "L = 8",
+      "delta = 1.1",
+      "num_layers = L//2",
+      "num_attempts = 10",
+      "L=L,",
+      "delta=delta,",
+      "num_layers=num_layers,",
+      "num_attempts=num_attempts,",
+      "params_per_layer = 2"
+    ],
+    "errors": [],
+    "project_path": "notebooks/original/xxz/基态+纠缠熵.ipynb",
+    "main_settings": [
+      "L = 8",
+      "delta = 1.1",
+      "num_layers = L // 2",
+      "num_attempts = 10",
+      "device = 'cuda' if torch.cuda.is_available() else 'cpu'",
+      "start_time = time.time()",
+      "best_energy, best_params, best_psi, exact_states, best_fidelity = optimize_ground_state(L=L, delta=delta, num_layers=num_layers, num_attempts=num_attempts, maxiter=20000, device=device)",
+      "end_time = time.time()",
+      "elapsed_time = end_time - start_time"
+    ]
+  },
+  {
+    "id": "nb42",
+    "group": "xxz",
+    "name": "基态.ipynb",
+    "sha256": "bfc1e27fa838289e714d5755edfc1f240ace45fb1582f9cd0cd4d873d6e2a598",
+    "code_sha256": "47054bf6493aec21d7df52370c740a4136bffbe4a1c3a6f51b558c59632c965e",
+    "cells": 2,
+    "lines": 346,
+    "imports": [
+      "numpy",
+      "scipy",
+      "scipy.linalg",
+      "scipy.optimize",
+      "time",
+      "torch",
+      "warnings"
+    ],
+    "functions": [
+      [
+        "pauli_site",
+        "x, i, L"
+      ],
+      [
+        "pauli_int",
+        "spin, site, L"
+      ],
+      [
+        "xxz_hamiltonian",
+        "L, delta=1"
+      ],
+      [
+        "local_ops",
+        "dtype=torch.complex64, device=\"cpu\""
+      ],
+      [
+        "precompute_perms",
+        "L: int"
+      ],
+      [
+        "apply_one_site",
+        "op2, site, vec, L, perms, inv_perms"
+      ],
+      [
+        "B_action",
+        "u, psi, L, I2, Sz, Sp, Sm, perms, inv_perms"
+      ],
+      [
+        "vacuum_state",
+        "L, dtype=torch.complex64, device=\"cpu\""
+      ],
+      [
+        "bethe_state_multilayer",
+        "params_list, L, I2, Sz, Sp, Sm, perms, inv_perms, normalize=True"
+      ],
+      [
+        "exact_diagonalization",
+        "H, num_states=3"
+      ],
+      [
+        "pytorch_loss_func",
+        "params, H_tensor, L, I2, Sz, Sp, Sm, perms, inv_perms, num_layers=3"
+      ],
+      [
+        "torch_wrapper_loss",
+        "params_numpy, H_tensor, L, I2, Sz, Sp, Sm, perms, inv_perms, num_layers"
+      ]
+    ],
+    "assignments": [
+      "L11V11 = u * V11 + ii * SzV11",
+      "L11V12 = u * V12 + ii * SzV12",
+      "L22V21 = u * V21 - ii * SzV21",
+      "L22V22 = u * V22 - ii * SzV22",
+      "L12V21 = ii * SmV21",
+      "L12V22 = ii * SmV22",
+      "L21V11 = ii * SpV11",
+      "L21V12 = ii * SpV12",
+      "N11 = L11V11 + L12V21",
+      "N12 = L11V12 + L12V22",
+      "N21 = L21V11 + L22V21",
+      "N22 = L21V12 + L22V22",
+      "params_per_layer = 2",
+      "params_list = []",
+      "params_list.append([re_part, im_part])",
+      "params = torch.tensor(params_numpy, dtype=torch.float64, requires_grad=True)",
+      "num_attempts=5, maxiter=6000, device=\"cpu\"):",
+      "params_per_layer = 2",
+      "lambda p: loss_func_wrapper(p)[0],",
+      "method='L-BFGS-B',",
+      "params_list = []",
+      "params_list.append([re_part, im_part])",
+      "L = 10",
+      "delta = 1.65",
+      "num_layers = L//2",
+      "num_attempts = 10",
+      "L=L,",
+      "delta=delta,",
+      "num_layers=num_layers,",
+      "num_attempts=num_attempts,",
+      "params_per_layer = 2"
+    ],
+    "errors": [],
+    "project_path": "notebooks/original/xxz/基态.ipynb",
+    "main_settings": [
+      "L = 10",
+      "delta = 1.65",
+      "num_layers = L // 2",
+      "num_attempts = 10",
+      "device = 'cuda' if torch.cuda.is_available() else 'cpu'",
+      "start_time = time.time()",
+      "best_energy, best_params, best_psi, exact_states, best_fidelity = optimize_ground_state(L=L, delta=delta, num_layers=num_layers, num_attempts=num_attempts, maxiter=20000, device=device)",
+      "end_time = time.time()",
+      "elapsed_time = end_time - start_time"
+    ]
+  },
+  {
+    "id": "nb43",
+    "group": "xxz",
+    "name": "基态bfgs.ipynb",
+    "sha256": "f683303b212263115ebb70ba729676cc2a67c818d3f22250047b69231b714591",
+    "code_sha256": "8120ef2f72f5e72991004df204519c3d7c31a47906e035112621ee264a8a0e17",
+    "cells": 2,
+    "lines": 347,
+    "imports": [
+      "numpy",
+      "scipy",
+      "scipy.linalg",
+      "scipy.optimize",
+      "time",
+      "torch",
+      "warnings"
+    ],
+    "functions": [
+      [
+        "pauli_site",
+        "x, i, L"
+      ],
+      [
+        "pauli_int",
+        "spin, site, L"
+      ],
+      [
+        "xxz_hamiltonian",
+        "L, delta=1"
+      ],
+      [
+        "local_ops",
+        "dtype=torch.complex64, device=\"cpu\""
+      ],
+      [
+        "precompute_perms",
+        "L: int"
+      ],
+      [
+        "apply_one_site",
+        "op2, site, vec, L, perms, inv_perms"
+      ],
+      [
+        "B_action",
+        "u, psi, L, I2, Sz, Sp, Sm, perms, inv_perms"
+      ],
+      [
+        "vacuum_state",
+        "L, dtype=torch.complex64, device=\"cpu\""
+      ],
+      [
+        "bethe_state_multilayer",
+        "params_list, L, I2, Sz, Sp, Sm, perms, inv_perms, normalize=True"
+      ],
+      [
+        "exact_diagonalization",
+        "H, num_states=3"
+      ],
+      [
+        "pytorch_loss_func",
+        "params, H_tensor, L, I2, Sz, Sp, Sm, perms, inv_perms, num_layers=3"
+      ],
+      [
+        "torch_wrapper_loss",
+        "params_numpy, H_tensor, L, I2, Sz, Sp, Sm, perms, inv_perms, num_layers"
+      ]
+    ],
+    "assignments": [
+      "L11V11 = u * V11 + ii * SzV11",
+      "L11V12 = u * V12 + ii * SzV12",
+      "L22V21 = u * V21 - ii * SzV21",
+      "L22V22 = u * V22 - ii * SzV22",
+      "L12V21 = ii * SmV21",
+      "L12V22 = ii * SmV22",
+      "L21V11 = ii * SpV11",
+      "L21V12 = ii * SpV12",
+      "N11 = L11V11 + L12V21",
+      "N12 = L11V12 + L12V22",
+      "N21 = L21V11 + L22V21",
+      "N22 = L21V12 + L22V22",
+      "params_per_layer = 2",
+      "params_list = []",
+      "params_list.append([re_part, im_part])",
+      "params = torch.tensor(params_numpy, dtype=torch.float64, requires_grad=True)",
+      "num_attempts=5, maxiter=6000, device=\"cpu\"):",
+      "params_per_layer = 2",
+      "lambda p: loss_func_wrapper(p)[0],",
+      "method='BFGS',                     # 从 L-BFGS-B 改为 BFGS",
+      "params_list = []",
+      "params_list.append([re_part, im_part])",
+      "L = 8",
+      "delta = 1.9",
+      "num_layers = L//2",
+      "num_attempts = 20",
+      "L=L,",
+      "delta=delta,",
+      "num_layers=num_layers,",
+      "num_attempts=num_attempts,",
+      "params_per_layer = 2"
+    ],
+    "errors": [],
+    "project_path": "notebooks/original/xxz/基态bfgs.ipynb",
+    "main_settings": [
+      "L = 8",
+      "delta = 1.9",
+      "num_layers = L // 2",
+      "num_attempts = 20",
+      "device = 'cuda' if torch.cuda.is_available() else 'cpu'",
+      "start_time = time.time()",
+      "best_energy, best_params, best_psi, exact_states, best_fidelity = optimize_ground_state(L=L, delta=delta, num_layers=num_layers, num_attempts=num_attempts, maxiter=20000, device=device)",
+      "end_time = time.time()",
+      "elapsed_time = end_time - start_time"
+    ]
+  },
+  {
+    "id": "nb44",
+    "group": "xxz",
+    "name": "小值激发态.ipynb",
+    "sha256": "1dab1c1fe76fefe991efd78196f5f06a406fba8ef8e968dd9c84a0a015fb4dcf",
+    "code_sha256": "1454f0fa57602a08f8dad9979b1fd5c701c319ebc78910c71fa3b6d963fc452b",
+    "cells": 2,
+    "lines": 359,
+    "imports": [
+      "numpy",
+      "scipy",
+      "scipy.linalg",
+      "scipy.optimize",
+      "time",
+      "torch",
+      "warnings"
+    ],
+    "functions": [
+      [
+        "pauli_site",
+        "x, i, L"
+      ],
+      [
+        "pauli_int",
+        "spin, site, L"
+      ],
+      [
+        "xxz_hamiltonian",
+        "L, delta=1"
+      ],
+      [
+        "local_ops",
+        "dtype=torch.complex64, device=\"cpu\""
+      ],
+      [
+        "precompute_perms",
+        "L: int"
+      ],
+      [
+        "apply_one_site",
+        "op2, site, vec, L, perms, inv_perms"
+      ],
+      [
+        "B_action",
+        "u, psi, L, I2, Sz, Sp, Sm, perms, inv_perms"
+      ],
+      [
+        "vacuum_state",
+        "L, dtype=torch.complex64, device=\"cpu\""
+      ],
+      [
+        "bethe_state_multilayer",
+        "params_list, L, I2, Sz, Sp, Sm, perms, inv_perms, normalize=True"
+      ],
+      [
+        "exact_diagonalization",
+        "H, num_states=3"
+      ],
+      [
+        "pytorch_loss_func",
+        "params, H_tensor, L, I2, Sz, Sp, Sm, perms, inv_perms, num_layers=3"
+      ],
+      [
+        "torch_wrapper_loss",
+        "params_numpy, H_tensor, L, I2, Sz, Sp, Sm, perms, inv_perms, num_layers"
+      ]
+    ],
+    "assignments": [
+      "L11V11 = u * V11 + ii * SzV11",
+      "L11V12 = u * V12 + ii * SzV12",
+      "L22V21 = u * V21 - ii * SzV21",
+      "L22V22 = u * V22 - ii * SzV22",
+      "L12V21 = ii * SmV21",
+      "L12V22 = ii * SmV22",
+      "L21V11 = ii * SpV11",
+      "L21V12 = ii * SpV12",
+      "N11 = L11V11 + L12V21",
+      "N12 = L11V12 + L12V22",
+      "N21 = L21V11 + L22V21",
+      "N22 = L21V12 + L22V22",
+      "params_per_layer = 2",
+      "params_list = []",
+      "params_list.append([re_part, im_part])",
+      "params = torch.tensor(params_numpy, dtype=torch.float64, requires_grad=True)",
+      "num_attempts=5, maxiter=6000, device=\"cpu\"):",
+      "params_per_layer = 2",
+      "lambda p: loss_func_wrapper(p)[0],",
+      "method='L-BFGS-B',",
+      "params_list = []",
+      "params_list.append([re_part, im_part])",
+      "L = 10",
+      "delta = 1.0",
+      "num_layers = 4",
+      "num_attempts = 20",
+      "L=L,",
+      "delta=delta,",
+      "num_layers=num_layers,",
+      "num_attempts=num_attempts,",
+      "params_per_layer = 2"
+    ],
+    "errors": [],
+    "project_path": "notebooks/original/xxz/小值激发态.ipynb",
+    "main_settings": [
+      "L = 10",
+      "delta = 1.0",
+      "num_layers = 4",
+      "num_attempts = 20",
+      "device = 'cuda' if torch.cuda.is_available() else 'cpu'",
+      "start_time = time.time()",
+      "best_energy, best_params, best_psi, exact_states, best_fidelity = optimize_ground_state(L=L, delta=delta, num_layers=num_layers, num_attempts=num_attempts, maxiter=5000, device=device)",
+      "end_time = time.time()",
+      "elapsed_time = end_time - start_time"
+    ]
+  },
+  {
+    "id": "nb45",
+    "group": "xxz",
+    "name": "激发态+纠缠熵.ipynb",
+    "sha256": "6996cf4f5a2a5cf32a1eab354bff2bdb19f032b689e3de560908039ea590f05b",
+    "code_sha256": "93a555a625a4992f869bfb391c951c0e6027c99fad08e97a9c6bd94e490627bd",
+    "cells": 2,
+    "lines": 417,
+    "imports": [
+      "matplotlib.pyplot",
+      "numpy",
+      "scipy",
+      "scipy.linalg",
+      "scipy.optimize",
+      "time",
+      "torch",
+      "warnings"
+    ],
+    "functions": [
+      [
+        "pauli_site",
+        "x, i, L"
+      ],
+      [
+        "pauli_int",
+        "spin, site, L"
+      ],
+      [
+        "xxz_hamiltonian",
+        "L, delta=1"
+      ],
+      [
+        "local_ops",
+        "dtype=torch.complex64, device=\"cpu\""
+      ],
+      [
+        "precompute_perms",
+        "L: int"
+      ],
+      [
+        "apply_one_site",
+        "op2, site, vec, L, perms, inv_perms"
+      ],
+      [
+        "B_action",
+        "u, psi, L, I2, Sz, Sp, Sm, perms, inv_perms"
+      ],
+      [
+        "vacuum_state",
+        "L, dtype=torch.complex64, device=\"cpu\""
+      ],
+      [
+        "bethe_state_multilayer",
+        "params_list, L, I2, Sz, Sp, Sm, perms, inv_perms, normalize=True"
+      ],
+      [
+        "exact_diagonalization",
+        "H, num_states=3"
+      ],
+      [
+        "compute_entanglement_entropy",
+        "state, L"
+      ],
+      [
+        "compute_entanglement_entropy_for_l",
+        "state, L, l"
+      ]
+    ],
+    "assignments": [
+      "L11V11 = u * V11 + ii * SzV11",
+      "L11V12 = u * V12 + ii * SzV12",
+      "L22V21 = u * V21 - ii * SzV21",
+      "L22V22 = u * V22 - ii * SzV22",
+      "L12V21 = ii * SmV21",
+      "L12V22 = ii * SmV22",
+      "L21V11 = ii * SpV11",
+      "L21V12 = ii * SpV12",
+      "N11 = L11V11 + L12V21",
+      "N12 = L11V12 + L12V22",
+      "N21 = L21V11 + L22V21",
+      "N22 = L21V12 + L22V22",
+      "L: 总格点数。",
+      "num_layers=3, beta_penalty=100.0):",
+      "params_per_layer = 2",
+      "params_list = []",
+      "params_list.append([re_part, im_part])",
+      "num_layers, beta_penalty):",
+      "params = torch.tensor(params_numpy, dtype=torch.float64, requires_grad=True)",
+      "num_layers, beta_penalty)",
+      "num_attempts=5, maxiter=6000, device=\"cpu\"):",
+      "params_per_layer = 2",
+      "num_layers, beta_penalty)",
+      "lambda p: loss_func_wrapper(p)[0],",
+      "method='BFGS',",
+      "params_list = []",
+      "params_list.append([re_part, im_part])",
+      "L = 8",
+      "delta = 1.9",
+      "num_layers = L//2",
+      "num_attempts = 10",
+      "L=L,",
+      "delta=delta,",
+      "num_layers=num_layers,",
+      "num_attempts=num_attempts,",
+      "params_per_layer = 2"
+    ],
+    "errors": [],
+    "project_path": "notebooks/original/xxz/激发态+纠缠熵.ipynb",
+    "main_settings": [
+      "L = 8",
+      "delta = 1.9",
+      "num_layers = L // 2",
+      "num_attempts = 10",
+      "device = 'cuda' if torch.cuda.is_available() else 'cpu'",
+      "start_time = time.time()",
+      "best_energy, best_params, best_psi, exact_states, best_fidelity = optimize_excited_state_fast(L=L, delta=delta, num_layers=num_layers, num_attempts=num_attempts, maxiter=20000, device=device)",
+      "end_time = time.time()",
+      "elapsed_time = end_time - start_time"
+    ]
+  },
+  {
+    "id": "nb46",
+    "group": "xxz",
+    "name": "激发态.ipynb",
+    "sha256": "0bcf9d376388409348a6db3250b994ce715790b537a11c6648bf2647459f8af2",
+    "code_sha256": "21659f8910eeaa401e7c1bd41f22c9bad33702f665f418ca0986cf7182ab1f59",
+    "cells": 2,
+    "lines": 400,
+    "imports": [
+      "numpy",
+      "scipy",
+      "scipy.linalg",
+      "scipy.optimize",
+      "time",
+      "torch",
+      "warnings"
+    ],
+    "functions": [
+      [
+        "pauli_site",
+        "x, i, L"
+      ],
+      [
+        "pauli_int",
+        "spin, site, L"
+      ],
+      [
+        "xxz_hamiltonian",
+        "L, delta=1"
+      ],
+      [
+        "local_ops",
+        "dtype=torch.complex64, device=\"cpu\""
+      ],
+      [
+        "precompute_perms",
+        "L: int"
+      ],
+      [
+        "apply_one_site",
+        "op2, site, vec, L, perms, inv_perms"
+      ],
+      [
+        "B_action",
+        "u, psi, L, I2, Sz, Sp, Sm, perms, inv_perms"
+      ],
+      [
+        "vacuum_state",
+        "L, dtype=torch.complex64, device=\"cpu\""
+      ],
+      [
+        "bethe_state_multilayer",
+        "params_list, L, I2, Sz, Sp, Sm, perms, inv_perms, normalize=True"
+      ],
+      [
+        "exact_diagonalization",
+        "H, num_states=3"
+      ]
+    ],
+    "assignments": [
+      "L11V11 = u * V11 + ii * SzV11",
+      "L11V12 = u * V12 + ii * SzV12",
+      "L22V21 = u * V21 - ii * SzV21",
+      "L22V22 = u * V22 - ii * SzV22",
+      "L12V21 = ii * SmV21",
+      "L12V22 = ii * SmV22",
+      "L21V11 = ii * SpV11",
+      "L21V12 = ii * SpV12",
+      "N11 = L11V11 + L12V21",
+      "N12 = L11V12 + L12V22",
+      "N21 = L21V11 + L22V21",
+      "N22 = L21V12 + L22V22",
+      "params_per_layer = 2",
+      "params_list = []",
+      "params_list.append([re_part, im_part])",
+      "params = torch.tensor(params_numpy, dtype=torch.float64, requires_grad=True)",
+      "num_attempts=5, maxiter=6000, device=\"cpu\"):",
+      "params_per_layer = 2",
+      "lambda p: loss_func_wrapper(p)[0],",
+      "method='L-BFGS-B',",
+      "params_list = []",
+      "params_list.append([re_part, im_part])",
+      "L = 4",
+      "delta = 1.85",
+      "num_layers = L//2",
+      "num_attempts = 10",
+      "L=L,",
+      "delta=delta,",
+      "num_layers=num_layers,",
+      "num_attempts=num_attempts,",
+      "params_per_layer = 2"
+    ],
+    "errors": [],
+    "project_path": "notebooks/original/xxz/激发态.ipynb",
+    "main_settings": [
+      "L = 4",
+      "delta = 1.85",
+      "num_layers = L // 2",
+      "num_attempts = 10",
+      "target = 'excited'",
+      "device = 'cuda' if torch.cuda.is_available() else 'cpu'",
+      "start_time = time.time()",
+      "best_energy, best_params, best_psi, exact_states, best_overlap = optimize_state(L=L, delta=delta, num_layers=num_layers, target=target, num_attempts=num_attempts, maxiter=20000, device=device)",
+      "end_time = time.time()",
+      "elapsed_time = end_time - start_time"
+    ]
+  },
+  {
+    "id": "nb47",
+    "group": "xxz",
+    "name": "激发态bfgs.ipynb",
+    "sha256": "30adf601676b5fe7ad6ea623052af7d7fa8f99aa051e5ef2819985ec4dcd8ee3",
+    "code_sha256": "fcb23acb00de284edfcbf5ed123a67b7c77ad494c775d2600fab2e6f076549b4",
+    "cells": 3,
+    "lines": 377,
+    "imports": [
+      "numpy",
+      "scipy",
+      "scipy.linalg",
+      "scipy.optimize",
+      "time",
+      "torch",
+      "warnings"
+    ],
+    "functions": [
+      [
+        "pauli_site",
+        "x, i, L"
+      ],
+      [
+        "pauli_int",
+        "spin, site, L"
+      ],
+      [
+        "xxz_hamiltonian",
+        "L, delta=1"
+      ],
+      [
+        "local_ops",
+        "dtype=torch.complex64, device=\"cpu\""
+      ],
+      [
+        "precompute_perms",
+        "L: int"
+      ],
+      [
+        "apply_one_site",
+        "op2, site, vec, L, perms, inv_perms"
+      ],
+      [
+        "B_action",
+        "u, psi, L, I2, Sz, Sp, Sm, perms, inv_perms"
+      ],
+      [
+        "vacuum_state",
+        "L, dtype=torch.complex64, device=\"cpu\""
+      ],
+      [
+        "bethe_state_multilayer",
+        "params_list, L, I2, Sz, Sp, Sm, perms, inv_perms, normalize=True"
+      ],
+      [
+        "exact_diagonalization",
+        "H, num_states=3"
+      ],
+      [
+        "compute_entanglement_entropy",
+        "state, L"
+      ]
+    ],
+    "assignments": [
+      "L11V11 = u * V11 + ii * SzV11",
+      "L11V12 = u * V12 + ii * SzV12",
+      "L22V21 = u * V21 - ii * SzV21",
+      "L22V22 = u * V22 - ii * SzV22",
+      "L12V21 = ii * SmV21",
+      "L12V22 = ii * SmV22",
+      "L21V11 = ii * SpV11",
+      "L21V12 = ii * SpV12",
+      "N11 = L11V11 + L12V21",
+      "N12 = L11V12 + L12V22",
+      "N21 = L21V11 + L22V21",
+      "N22 = L21V12 + L22V22",
+      "num_layers=3, beta_penalty=100.0):",
+      "params_per_layer = 2",
+      "params_list = []",
+      "params_list.append([re_part, im_part])",
+      "num_layers, beta_penalty):",
+      "params = torch.tensor(params_numpy, dtype=torch.float64, requires_grad=True)",
+      "num_layers, beta_penalty)",
+      "num_attempts=5, maxiter=6000, device=\"cpu\"):",
+      "params_per_layer = 2",
+      "num_layers, beta_penalty)",
+      "lambda p: loss_func_wrapper(p)[0],",
+      "method='BFGS',",
+      "params_list = []",
+      "params_list.append([re_part, im_part])",
+      "L = 10",
+      "delta = 1.9",
+      "num_layers = L//2",
+      "num_attempts = 20",
+      "L=L,",
+      "delta=delta,",
+      "num_layers=num_layers,",
+      "num_attempts=num_attempts,",
+      "params_per_layer = 2"
+    ],
+    "errors": [],
+    "project_path": "notebooks/original/xxz/激发态bfgs.ipynb",
+    "main_settings": [
+      "L = 10",
+      "delta = 1.9",
+      "num_layers = L // 2",
+      "num_attempts = 20",
+      "device = 'cuda' if torch.cuda.is_available() else 'cpu'",
+      "start_time = time.time()",
+      "best_energy, best_params, best_psi, exact_states, best_fidelity = optimize_excited_state_fast(L=L, delta=delta, num_layers=num_layers, num_attempts=num_attempts, maxiter=20000, device=device)",
+      "end_time = time.time()",
+      "elapsed_time = end_time - start_time"
+    ]
+  },
+  {
+    "id": "nb48",
+    "group": "θparamater",
+    "name": "(𝑢+𝜃_𝑖 )excited1 stateλ=0.1，0.2.ipynb",
+    "sha256": "5ecfd6e39b2b50862751d599f478a7712091c6ad7bcb36fd4537d633aa5ca4a5",
+    "code_sha256": "343d3428f98450817a081306f355288ff64a7165e2a9c24ecf065f98f4c71f8e",
+    "cells": 2,
+    "lines": 449,
+    "imports": [
+      "numpy",
+      "scipy",
+      "scipy.linalg",
+      "scipy.optimize",
+      "time",
+      "torch",
+      "warnings"
+    ],
+    "functions": [
+      [
+        "pauli_site",
+        "x, i, L"
+      ],
+      [
+        "pauli_int",
+        "spin, site, L"
+      ],
+      [
+        "xxz_hamiltonian",
+        "L, delta=1"
+      ],
+      [
+        "next_nearest_neighbor_interaction",
+        "L"
+      ],
+      [
+        "build_full_hamiltonian",
+        "L, delta=1, lambda_val=0.3"
+      ],
+      [
+        "local_ops",
+        "dtype=torch.complex64, device=\"cpu\""
+      ],
+      [
+        "precompute_perms",
+        "L: int"
+      ],
+      [
+        "apply_one_site",
+        "op2, site, vec, L, perms, inv_perms"
+      ],
+      [
+        "B_action",
+        "u, psi, L, I2, Sx, Sy, Sz, perms, inv_perms, alpha, beta, gamma, theta=None"
+      ],
+      [
+        "vacuum_state",
+        "L, dtype=torch.complex128, device=\"cpu\""
+      ],
+      [
+        "exact_diagonalization",
+        "H, num_states=4"
+      ],
+      [
+        "pytorch_loss_func",
+        "params, H_tensor, L, I2, Sx, Sy, Sz, perms, inv_perms, num_layers=3"
+      ]
+    ],
+    "assignments": [
+      "L11V11 = u_eff * V11 + (ii / 2) * gamma * ZV11",
+      "L11V12 = u_eff * V12 + (ii / 2) * gamma * ZV12",
+      "L22V21 = u_eff * V21 - (ii / 2) * gamma * ZV21",
+      "L22V22 = u_eff * V22 - (ii / 2) * gamma * ZV22",
+      "L12V21 = (ii / 2) * (alpha * XV21 - ii * beta * YV21)",
+      "L12V22 = (ii / 2) * (alpha * XV22 - ii * beta * YV22)",
+      "L21V11 = (ii / 2) * (alpha * XV11 + ii * beta * YV11)",
+      "L21V12 = (ii / 2) * (alpha * XV12 + ii * beta * YV12)",
+      "N11 = L11V11 + L12V21",
+      "N12 = L11V12 + L12V22",
+      "N21 = L21V11 + L22V21",
+      "N22 = L21V12 + L22V22",
+      "params_per_layer = 2",
+      "theta = torch.zeros(L, dtype=torch.complex128, device=params.device)",
+      "theta[site] = torch.complex(re, im)",
+      "params[total_u_params + total_theta_params + 1])",
+      "params[total_u_params + total_theta_params + 3])",
+      "gamma = torch.complex(params[total_u_params + total_theta_params + 4],",
+      "params[total_u_params + total_theta_params + 5])",
+      "params = torch.tensor(params_numpy, dtype=torch.float64, requires_grad=True)",
+      "num_attempts=5, maxiter=6000, device=\"cpu\"):",
+      "params_per_layer = 2",
+      "lambda p: loss_func_wrapper(p)[0],",
+      "method='L-BFGS-B',",
+      "theta_tensor = torch.zeros(L, dtype=torch.complex128, device=device)",
+      "theta_tensor[site] = torch.complex(torch.tensor(re, dtype=torch.float64),",
+      "gamma_tensor = torch.complex(",
+      "theta_tensor, normalize=True)",
+      "theta_val = re + 1j * im",
+      "gamma = final_params[total_u_params + total_theta_params+4] + 1j * final_params[total_u_params + total_theta_params+5]",
+      "L = 10",
+      "delta = 1.0",
+      "lambda_val = 0.2",
+      "num_layers = 4",
+      "num_attempts = 15",
+      "L=L,",
+      "delta=delta,",
+      "lambda_val=lambda_val,",
+      "num_layers=num_layers,",
+      "num_attempts=num_attempts,",
+      "theta = re + 1j * im",
+      "gamma = best_params[total_u_params + total_theta_params+4] + 1j * best_params[total_u_params + total_theta_params+5]",
+      "params_per_layer = 2"
+    ],
+    "errors": [],
+    "project_path": "notebooks/original/weak_breaking_inhomogeneous/(𝑢+𝜃_𝑖 )excited1 stateλ=0.1，0.2.ipynb",
+    "main_settings": [
+      "L = 10",
+      "delta = 1.0",
+      "lambda_val = 0.2",
+      "num_layers = 4",
+      "num_attempts = 15",
+      "device = 'cuda' if torch.cuda.is_available() else 'cpu'",
+      "start_time = time.time()",
+      "best_energy, best_params, best_psi, exact_states, best_fidelity = optimize_ground_state(L=L, delta=delta, lambda_val=lambda_val, num_layers=num_layers, num_attempts=num_attempts, maxiter=5000, device=device)",
+      "end_time = time.time()",
+      "elapsed_time = end_time - start_time"
+    ]
+  },
+  {
+    "id": "nb49",
+    "group": "θparamater",
+    "name": "(𝑢+𝜃_𝑖 )excited1 stateλ=0.3，0.4.ipynb",
+    "sha256": "31a51622446688349106221490f60ea9b48013595f6a51dc9462b8420ca5ddcc",
+    "code_sha256": "c11e9be98c33f0c94db441055a8f8b817ad2388ef6304af5d68331bdee1b89d7",
+    "cells": 2,
+    "lines": 469,
+    "imports": [
+      "numpy",
+      "scipy",
+      "scipy.linalg",
+      "scipy.optimize",
+      "time",
+      "torch",
+      "warnings"
+    ],
+    "functions": [
+      [
+        "pauli_site",
+        "x, i, L"
+      ],
+      [
+        "pauli_int",
+        "spin, site, L"
+      ],
+      [
+        "xxz_hamiltonian",
+        "L, delta=1"
+      ],
+      [
+        "next_nearest_neighbor_interaction",
+        "L"
+      ],
+      [
+        "build_full_hamiltonian",
+        "L, delta=1, lambda_val=0.3"
+      ],
+      [
+        "local_ops",
+        "dtype=torch.complex64, device=\"cpu\""
+      ],
+      [
+        "precompute_perms",
+        "L: int"
+      ],
+      [
+        "apply_one_site",
+        "op2, site, vec, L, perms, inv_perms"
+      ],
+      [
+        "B_action",
+        "u, psi, L, I2, Sx, Sy, Sz, perms, inv_perms, alpha, beta, gamma, theta=None"
+      ],
+      [
+        "vacuum_state",
+        "L, dtype=torch.complex128, device=\"cpu\""
+      ],
+      [
+        "exact_diagonalization",
+        "H, num_states=3"
+      ]
+    ],
+    "assignments": [
+      "L11V11 = u_eff * V11 + (ii / 2) * gamma * ZV11",
+      "L11V12 = u_eff * V12 + (ii / 2) * gamma * ZV12",
+      "L22V21 = u_eff * V21 - (ii / 2) * gamma * ZV21",
+      "L22V22 = u_eff * V22 - (ii / 2) * gamma * ZV22",
+      "L12V21 = (ii / 2) * (alpha * XV21 - ii * beta * YV21)",
+      "L12V22 = (ii / 2) * (alpha * XV22 - ii * beta * YV22)",
+      "L21V11 = (ii / 2) * (alpha * XV11 + ii * beta * YV11)",
+      "L21V12 = (ii / 2) * (alpha * XV12 + ii * beta * YV12)",
+      "N11 = L11V11 + L12V21",
+      "N12 = L11V12 + L12V22",
+      "N21 = L21V11 + L22V21",
+      "N22 = L21V12 + L22V22",
+      "params_per_layer = 2",
+      "theta = torch.zeros(L, dtype=torch.complex128, device=params.device)",
+      "theta[site] = torch.complex(re, im)",
+      "params[total_u_params + total_theta_params + 1])",
+      "params[total_u_params + total_theta_params + 3])",
+      "gamma = torch.complex(params[total_u_params + total_theta_params + 4],",
+      "params[total_u_params + total_theta_params + 5])",
+      "params = torch.tensor(params_numpy, dtype=torch.float64, requires_grad=True)",
+      "num_attempts=5, maxiter=6000, device=\"cpu\"):",
+      "params_per_layer = 2",
+      "num_layers, beta_penalty)",
+      "lambda p: loss_func_wrapper(p)[0],",
+      "method='L-BFGS-B',",
+      "theta_tensor = torch.zeros(L, dtype=torch.complex128, device=device)",
+      "theta_tensor[site] = torch.complex(torch.tensor(re, dtype=torch.float64),",
+      "gamma_tensor = torch.complex(",
+      "theta_tensor, normalize=True)",
+      "theta_val = re + 1j * im",
+      "gamma = final_params[total_u_params + total_theta_params+4] + 1j * final_params[total_u_params + total_theta_params+5]",
+      "L = 8",
+      "delta = 1.0",
+      "lambda_val = 0.4",
+      "num_layers = 4",
+      "num_attempts = 20",
+      "L=L,",
+      "delta=delta,",
+      "lambda_val=lambda_val,",
+      "num_layers=num_layers,",
+      "num_attempts=num_attempts,",
+      "theta_val = re + 1j * im",
+      "gamma = best_params[total_u_params + total_theta_params+4] + 1j * best_params[total_u_params + total_theta_params+5]",
+      "params_per_layer = 2"
+    ],
+    "errors": [],
+    "project_path": "notebooks/original/weak_breaking_inhomogeneous/(𝑢+𝜃_𝑖 )excited1 stateλ=0.3，0.4.ipynb",
+    "main_settings": [
+      "L = 8",
+      "delta = 1.0",
+      "lambda_val = 0.4",
+      "num_layers = 4",
+      "num_attempts = 20",
+      "device = 'cuda' if torch.cuda.is_available() else 'cpu'",
+      "start_time = time.time()",
+      "best_energy, best_params, best_psi, exact_states, best_fidelity = optimize_excited_state(L=L, delta=delta, lambda_val=lambda_val, num_layers=num_layers, num_attempts=num_attempts, maxiter=5000, device=device)",
+      "end_time = time.time()",
+      "elapsed_time = end_time - start_time"
+    ]
+  },
+  {
+    "id": "nb50",
+    "group": "θparamater",
+    "name": "(𝑢+𝜃_𝑖 )excited1 stateλ=0.5.ipynb",
+    "sha256": "1764cb6eac919376f27835df5c41762e1fdbd17d919c79f0781ddf8b845ba45f",
+    "code_sha256": "5f30eb17275090e7e29c26a41481be842491e1f903841b5cac35cc9881b294bb",
+    "cells": 2,
+    "lines": 463,
+    "imports": [
+      "numpy",
+      "scipy",
+      "scipy.linalg",
+      "scipy.optimize",
+      "time",
+      "torch",
+      "warnings"
+    ],
+    "functions": [
+      [
+        "pauli_site",
+        "x, i, L"
+      ],
+      [
+        "pauli_int",
+        "spin, site, L"
+      ],
+      [
+        "xxz_hamiltonian",
+        "L, delta=1"
+      ],
+      [
+        "next_nearest_neighbor_interaction",
+        "L"
+      ],
+      [
+        "build_full_hamiltonian",
+        "L, delta=1, lambda_val=0.3"
+      ],
+      [
+        "local_ops",
+        "dtype=torch.complex64, device=\"cpu\""
+      ],
+      [
+        "precompute_perms",
+        "L: int"
+      ],
+      [
+        "apply_one_site",
+        "op2, site, vec, L, perms, inv_perms"
+      ],
+      [
+        "B_action",
+        "u, psi, L, I2, Sx, Sy, Sz, perms, inv_perms, alpha, beta, gamma, theta=None"
+      ],
+      [
+        "vacuum_state",
+        "L, dtype=torch.complex128, device=\"cpu\""
+      ],
+      [
+        "exact_diagonalization",
+        "H, num_states=3"
+      ],
+      [
+        "pytorch_loss_func",
+        "params, H_tensor, L, I2, Sx, Sy, Sz, perms, inv_perms, num_layers=3"
+      ]
+    ],
+    "assignments": [
+      "L11V11 = u_eff * V11 + (ii / 2) * gamma * ZV11",
+      "L11V12 = u_eff * V12 + (ii / 2) * gamma * ZV12",
+      "L22V21 = u_eff * V21 - (ii / 2) * gamma * ZV21",
+      "L22V22 = u_eff * V22 - (ii / 2) * gamma * ZV22",
+      "L12V21 = (ii / 2) * (alpha * XV21 - ii * beta * YV21)",
+      "L12V22 = (ii / 2) * (alpha * XV22 - ii * beta * YV22)",
+      "L21V11 = (ii / 2) * (alpha * XV11 + ii * beta * YV11)",
+      "L21V12 = (ii / 2) * (alpha * XV12 + ii * beta * YV12)",
+      "N11 = L11V11 + L12V21",
+      "N12 = L11V12 + L12V22",
+      "N21 = L21V11 + L22V21",
+      "N22 = L21V12 + L22V22",
+      "params_per_layer = 2",
+      "theta = torch.zeros(L, dtype=torch.complex128, device=params.device)",
+      "theta[site] = torch.complex(re, im)",
+      "params[total_u_params + total_theta_params + 1])",
+      "params[total_u_params + total_theta_params + 3])",
+      "gamma = torch.complex(params[total_u_params + total_theta_params + 4],",
+      "params[total_u_params + total_theta_params + 5])",
+      "params = torch.tensor(params_numpy, dtype=torch.float64, requires_grad=True)",
+      "num_attempts=5, maxiter=6000, device=\"cpu\"):",
+      "num_exact_states = 5",
+      "params_per_layer = 2",
+      "lambda p: loss_func_wrapper(p)[0],",
+      "method='L-BFGS-B',",
+      "theta_tensor = torch.zeros(L, dtype=torch.complex128, device=device)",
+      "theta_tensor[site] = torch.complex(torch.tensor(re, dtype=torch.float64),",
+      "gamma_tensor = torch.complex(",
+      "theta_tensor, normalize=True)",
+      "theta_val = re + 1j * im",
+      "gamma = final_params[total_u_params + total_theta_params+4] + 1j * final_params[total_u_params + total_theta_params+5]",
+      "L = 8",
+      "delta = 1.0",
+      "lambda_val = 0.5",
+      "num_layers = 3",
+      "num_attempts = 30",
+      "L=L,",
+      "delta=delta,",
+      "lambda_val=lambda_val,",
+      "num_layers=num_layers,",
+      "num_attempts=num_attempts,",
+      "theta = re + 1j * im",
+      "gamma = best_params[total_u_params + total_theta_params+4] + 1j * best_params[total_u_params + total_theta_params+5]",
+      "params_per_layer = 2"
+    ],
+    "errors": [],
+    "project_path": "notebooks/original/weak_breaking_inhomogeneous/(𝑢+𝜃_𝑖 )excited1 stateλ=0.5.ipynb",
+    "main_settings": [
+      "L = 8",
+      "delta = 1.0",
+      "lambda_val = 0.5",
+      "num_layers = 3",
+      "num_attempts = 30",
+      "device = 'cuda' if torch.cuda.is_available() else 'cpu'",
+      "start_time = time.time()",
+      "best_energy, best_params, best_psi, exact_states, best_fidelity = optimize_ground_state(L=L, delta=delta, lambda_val=lambda_val, num_layers=num_layers, num_attempts=num_attempts, maxiter=10000, device=device)",
+      "end_time = time.time()",
+      "elapsed_time = end_time - start_time"
+    ]
+  },
+  {
+    "id": "nb51",
+    "group": "θparamater",
+    "name": "(𝑢+𝜃_𝑖 )ground stateλ=0.1，0.2，0.3，0.4.ipynb",
+    "sha256": "90abc1d55d5eb57b2e3e4399ee379a95244267bcfe0df02cc952133dd58f4291",
+    "code_sha256": "6e8c7816ec14cced872b71fa7aa001a80b38eb2e28025d7aacd50cff0399e341",
+    "cells": 2,
+    "lines": 446,
+    "imports": [
+      "numpy",
+      "scipy",
+      "scipy.linalg",
+      "scipy.optimize",
+      "time",
+      "torch",
+      "warnings"
+    ],
+    "functions": [
+      [
+        "pauli_site",
+        "x, i, L"
+      ],
+      [
+        "pauli_int",
+        "spin, site, L"
+      ],
+      [
+        "xxz_hamiltonian",
+        "L, delta=1"
+      ],
+      [
+        "next_nearest_neighbor_interaction",
+        "L"
+      ],
+      [
+        "build_full_hamiltonian",
+        "L, delta=1, lambda_val=0.3"
+      ],
+      [
+        "local_ops",
+        "dtype=torch.complex64, device=\"cpu\""
+      ],
+      [
+        "precompute_perms",
+        "L: int"
+      ],
+      [
+        "apply_one_site",
+        "op2, site, vec, L, perms, inv_perms"
+      ],
+      [
+        "B_action",
+        "u, psi, L, I2, Sx, Sy, Sz, perms, inv_perms, alpha, beta, gamma, theta=None"
+      ],
+      [
+        "vacuum_state",
+        "L, dtype=torch.complex128, device=\"cpu\""
+      ],
+      [
+        "exact_diagonalization",
+        "H, num_states=3"
+      ],
+      [
+        "pytorch_loss_func",
+        "params, H_tensor, L, I2, Sx, Sy, Sz, perms, inv_perms, num_layers=3"
+      ]
+    ],
+    "assignments": [
+      "L11V11 = u_eff * V11 + (ii / 2) * gamma * ZV11",
+      "L11V12 = u_eff * V12 + (ii / 2) * gamma * ZV12",
+      "L22V21 = u_eff * V21 - (ii / 2) * gamma * ZV21",
+      "L22V22 = u_eff * V22 - (ii / 2) * gamma * ZV22",
+      "L12V21 = (ii / 2) * (alpha * XV21 - ii * beta * YV21)",
+      "L12V22 = (ii / 2) * (alpha * XV22 - ii * beta * YV22)",
+      "L21V11 = (ii / 2) * (alpha * XV11 + ii * beta * YV11)",
+      "L21V12 = (ii / 2) * (alpha * XV12 + ii * beta * YV12)",
+      "N11 = L11V11 + L12V21",
+      "N12 = L11V12 + L12V22",
+      "N21 = L21V11 + L22V21",
+      "N22 = L21V12 + L22V22",
+      "params_per_layer = 2",
+      "theta = torch.zeros(L, dtype=torch.complex128, device=params.device)",
+      "theta[site] = torch.complex(re, im)",
+      "params[total_u_params + total_theta_params + 1])",
+      "params[total_u_params + total_theta_params + 3])",
+      "gamma = torch.complex(params[total_u_params + total_theta_params + 4],",
+      "params[total_u_params + total_theta_params + 5])",
+      "params = torch.tensor(params_numpy, dtype=torch.float64, requires_grad=True)",
+      "num_attempts=5, maxiter=6000, device=\"cpu\"):",
+      "params_per_layer = 2",
+      "lambda p: loss_func_wrapper(p)[0],",
+      "method='L-BFGS-B',",
+      "theta_tensor = torch.zeros(L, dtype=torch.complex128, device=device)",
+      "theta_tensor[site] = torch.complex(torch.tensor(re, dtype=torch.float64),",
+      "gamma_tensor = torch.complex(",
+      "theta_tensor, normalize=True)",
+      "theta_val = re + 1j * im",
+      "gamma = final_params[total_u_params + total_theta_params+4] + 1j * final_params[total_u_params + total_theta_params+5]",
+      "L = 8",
+      "delta = 1.0",
+      "lambda_val = 0.3",
+      "num_layers = 4",
+      "num_attempts = 30",
+      "L=L,",
+      "delta=delta,",
+      "lambda_val=lambda_val,",
+      "num_layers=num_layers,",
+      "num_attempts=num_attempts,",
+      "theta = re + 1j * im",
+      "gamma = best_params[total_u_params + total_theta_params+4] + 1j * best_params[total_u_params + total_theta_params+5]",
+      "params_per_layer = 2"
+    ],
+    "errors": [],
+    "project_path": "notebooks/original/weak_breaking_inhomogeneous/(𝑢+𝜃_𝑖 )ground stateλ=0.1，0.2，0.3，0.4.ipynb",
+    "main_settings": [
+      "L = 8",
+      "delta = 1.0",
+      "lambda_val = 0.3",
+      "num_layers = 4",
+      "num_attempts = 30",
+      "device = 'cuda' if torch.cuda.is_available() else 'cpu'",
+      "start_time = time.time()",
+      "best_energy, best_params, best_psi, exact_states, best_fidelity = optimize_ground_state(L=L, delta=delta, lambda_val=lambda_val, num_layers=num_layers, num_attempts=num_attempts, maxiter=5000, device=device)",
+      "end_time = time.time()",
+      "elapsed_time = end_time - start_time"
+    ]
+  },
+  {
+    "id": "nb52",
+    "group": "θparamater",
+    "name": "(𝑢+𝜃_𝑖 )ground stateλ=0.5.ipynb",
+    "sha256": "ec1fb228adadc8990d93bdba7db4199dcdb2931adc55f32a97e0143a30dafce8",
+    "code_sha256": "9ed3a94df53ee21706980c2fa18791c80ce7626a9cc9598bd496cf0e360a564d",
+    "cells": 2,
+    "lines": 445,
+    "imports": [
+      "numpy",
+      "scipy",
+      "scipy.linalg",
+      "scipy.optimize",
+      "time",
+      "torch",
+      "warnings"
+    ],
+    "functions": [
+      [
+        "pauli_site",
+        "x, i, L"
+      ],
+      [
+        "pauli_int",
+        "spin, site, L"
+      ],
+      [
+        "xxz_hamiltonian",
+        "L, delta=1"
+      ],
+      [
+        "next_nearest_neighbor_interaction",
+        "L"
+      ],
+      [
+        "build_full_hamiltonian",
+        "L, delta=1, lambda_val=0.3"
+      ],
+      [
+        "local_ops",
+        "dtype=torch.complex64, device=\"cpu\""
+      ],
+      [
+        "precompute_perms",
+        "L: int"
+      ],
+      [
+        "apply_one_site",
+        "op2, site, vec, L, perms, inv_perms"
+      ],
+      [
+        "B_action",
+        "u, psi, L, I2, Sx, Sy, Sz, perms, inv_perms, alpha, beta, gamma, theta=None"
+      ],
+      [
+        "vacuum_state",
+        "L, dtype=torch.complex128, device=\"cpu\""
+      ],
+      [
+        "exact_diagonalization",
+        "H, num_states=3"
+      ],
+      [
+        "pytorch_loss_func",
+        "params, H_tensor, L, I2, Sx, Sy, Sz, perms, inv_perms, num_layers=3"
+      ]
+    ],
+    "assignments": [
+      "L11V11 = u_eff * V11 + (ii / 2) * gamma * ZV11",
+      "L11V12 = u_eff * V12 + (ii / 2) * gamma * ZV12",
+      "L22V21 = u_eff * V21 - (ii / 2) * gamma * ZV21",
+      "L22V22 = u_eff * V22 - (ii / 2) * gamma * ZV22",
+      "L12V21 = (ii / 2) * (alpha * XV21 - ii * beta * YV21)",
+      "L12V22 = (ii / 2) * (alpha * XV22 - ii * beta * YV22)",
+      "L21V11 = (ii / 2) * (alpha * XV11 + ii * beta * YV11)",
+      "L21V12 = (ii / 2) * (alpha * XV12 + ii * beta * YV12)",
+      "N11 = L11V11 + L12V21",
+      "N12 = L11V12 + L12V22",
+      "N21 = L21V11 + L22V21",
+      "N22 = L21V12 + L22V22",
+      "params_per_layer = 2",
+      "theta = torch.zeros(L, dtype=torch.complex128, device=params.device)",
+      "theta[site] = torch.complex(re, im)",
+      "params[total_u_params + total_theta_params + 1])",
+      "params[total_u_params + total_theta_params + 3])",
+      "gamma = torch.complex(params[total_u_params + total_theta_params + 4],",
+      "params[total_u_params + total_theta_params + 5])",
+      "params = torch.tensor(params_numpy, dtype=torch.float64, requires_grad=True)",
+      "num_attempts=5, maxiter=6000, device=\"cpu\"):",
+      "params_per_layer = 2",
+      "lambda p: loss_func_wrapper(p)[0],",
+      "method='L-BFGS-B',",
+      "theta_tensor = torch.zeros(L, dtype=torch.complex128, device=device)",
+      "theta_tensor[site] = torch.complex(torch.tensor(re, dtype=torch.float64),",
+      "gamma_tensor = torch.complex(",
+      "theta_tensor, normalize=True)",
+      "theta_val = re + 1j * im",
+      "gamma = final_params[total_u_params + total_theta_params+4] + 1j * final_params[total_u_params + total_theta_params+5]",
+      "L = 8",
+      "delta = 1.0",
+      "lambda_val = 0.5",
+      "num_layers = 4",
+      "num_attempts = 10",
+      "L=L,",
+      "delta=delta,",
+      "lambda_val=lambda_val,",
+      "num_layers=num_layers,",
+      "num_attempts=num_attempts,",
+      "theta = re + 1j * im",
+      "gamma = best_params[total_u_params + total_theta_params+4] + 1j * best_params[total_u_params + total_theta_params+5]",
+      "params_per_layer = 2"
+    ],
+    "errors": [],
+    "project_path": "notebooks/original/weak_breaking_inhomogeneous/(𝑢+𝜃_𝑖 )ground stateλ=0.5.ipynb",
+    "main_settings": [
+      "L = 8",
+      "delta = 1.0",
+      "lambda_val = 0.5",
+      "num_layers = 4",
+      "num_attempts = 10",
+      "device = 'cuda' if torch.cuda.is_available() else 'cpu'",
+      "start_time = time.time()",
+      "best_energy, best_params, best_psi, exact_states, best_fidelity = optimize_ground_state(L=L, delta=delta, lambda_val=lambda_val, num_layers=num_layers, num_attempts=num_attempts, maxiter=5000, device=device)",
+      "end_time = time.time()",
+      "elapsed_time = end_time - start_time"
+    ]
+  },
+  {
+    "id": "nb53",
+    "group": "θparamater",
+    "name": "Untitled.ipynb",
+    "sha256": "2bb65528b245a4f26837374fda5569e901aced334c8d92a809e40b1eb7ef042f",
+    "code_sha256": "f2d8efe17f9191d224a2bc5bc0263571a3ce92e0bf1224831522d39c91eb9e83",
+    "cells": 2,
+    "lines": 489,
+    "imports": [
+      "numpy",
+      "scipy",
+      "scipy.linalg",
+      "scipy.optimize",
+      "time",
+      "torch",
+      "warnings"
+    ],
+    "functions": [
+      [
+        "pauli_site",
+        "x, i, L"
+      ],
+      [
+        "pauli_int",
+        "spin, site, L"
+      ],
+      [
+        "xxz_hamiltonian",
+        "L, delta=1"
+      ],
+      [
+        "next_nearest_neighbor_interaction",
+        "L"
+      ],
+      [
+        "build_full_hamiltonian",
+        "L, delta=1, lambda_val=0.3"
+      ],
+      [
+        "local_ops",
+        "dtype=torch.complex64, device=\"cpu\""
+      ],
+      [
+        "precompute_perms",
+        "L: int"
+      ],
+      [
+        "apply_one_site",
+        "op2, site, vec, L, perms, inv_perms"
+      ],
+      [
+        "B_action",
+        "u, psi, L, I2, Sx, Sy, Sz, perms, inv_perms, alpha, beta, gamma, theta=None"
+      ],
+      [
+        "vacuum_state",
+        "L, dtype=torch.complex128, device=\"cpu\""
+      ],
+      [
+        "exact_diagonalization",
+        "H, num_states=3"
+      ]
+    ],
+    "assignments": [
+      "L11V11 = u_eff * V11 + (ii / 2) * gamma * ZV11",
+      "L11V12 = u_eff * V12 + (ii / 2) * gamma * ZV12",
+      "L22V21 = u_eff * V21 - (ii / 2) * gamma * ZV21",
+      "L22V22 = u_eff * V22 - (ii / 2) * gamma * ZV22",
+      "L12V21 = (ii / 2) * (alpha * XV21 - ii * beta * YV21)",
+      "L12V22 = (ii / 2) * (alpha * XV22 - ii * beta * YV22)",
+      "L21V11 = (ii / 2) * (alpha * XV11 + ii * beta * YV11)",
+      "L21V12 = (ii / 2) * (alpha * XV12 + ii * beta * YV12)",
+      "N11 = L11V11 + L12V21",
+      "N12 = L11V12 + L12V22",
+      "N21 = L21V11 + L22V21",
+      "N22 = L21V12 + L22V22",
+      "params_per_layer = 2",
+      "theta = torch.zeros(L, dtype=torch.complex128, device=params.device)",
+      "theta[site] = torch.complex(re, im)",
+      "params[total_u_params + total_theta_params + 1])",
+      "params[total_u_params + total_theta_params + 3])",
+      "gamma = torch.complex(params[total_u_params + total_theta_params + 4],",
+      "params[total_u_params + total_theta_params + 5])",
+      "params = torch.tensor(params_numpy, dtype=torch.float64, requires_grad=True)",
+      "num_attempts=5, maxiter=6000, device=\"cpu\"):",
+      "params_per_layer = 2",
+      "params = torch.tensor(x0, dtype=torch.float64, requires_grad=True, device='cpu')",
+      "optimizer = torch.optim.Adam([params], lr=lr)",
+      "num_layers, beta_penalty)",
+      "optimizer.zero_grad()",
+      "optimizer.step()",
+      "num_layers, beta_penalty)",
+      "lambda p: loss_func_wrapper(p)[0],",
+      "method='L-BFGS-B',                       # 保持边界支持",
+      "theta_tensor = torch.zeros(L, dtype=torch.complex128, device='cpu')",
+      "theta_tensor[site] = torch.complex(torch.tensor(re, dtype=torch.float64),",
+      "gamma_tensor = torch.complex(",
+      "theta_tensor, normalize=True)",
+      "theta_val = re + 1j * im",
+      "gamma = final_params[total_u_params + total_theta_params+4] + 1j * final_params[total_u_params + total_theta_params+5]",
+      "L = 8",
+      "delta = 1.0",
+      "lambda_val = 0.4",
+      "num_layers = 4",
+      "num_attempts = 20",
+      "L=L,",
+      "delta=delta,",
+      "lambda_val=lambda_val,",
+      "num_layers=num_layers,",
+      "num_attempts=num_attempts,",
+      "theta_val = re + 1j * im",
+      "gamma = best_params[total_u_params + total_theta_params+4] + 1j * best_params[total_u_params + total_theta_params+5]",
+      "params_per_layer = 2"
+    ],
+    "errors": [],
+    "project_path": "notebooks/original/weak_breaking_inhomogeneous/Untitled.ipynb",
+    "main_settings": [
+      "L = 8",
+      "delta = 1.0",
+      "lambda_val = 0.4",
+      "num_layers = 4",
+      "num_attempts = 20",
+      "device = 'cuda' if torch.cuda.is_available() else 'cpu'",
+      "start_time = time.time()",
+      "best_energy, best_params, best_psi, exact_states, best_fidelity = optimize_excited_state(L=L, delta=delta, lambda_val=lambda_val, num_layers=num_layers, num_attempts=num_attempts, maxiter=5000, device=device)",
+      "end_time = time.time()",
+      "elapsed_time = end_time - start_time"
+    ]
+  },
+  {
+    "id": "nb54",
+    "group": "θparamater",
+    "name": "Untitled1.ipynb",
+    "sha256": "a78959aa3e19ca92ebcf79ba5cd72496507949502c62fd1fdbc7399470309052",
+    "code_sha256": "afd6411235fea492098bf68285798a1878b74bc3039086a21b835d1a7dd11fc4",
+    "cells": 2,
+    "lines": 476,
+    "imports": [
+      "numpy",
+      "scipy",
+      "scipy.linalg",
+      "scipy.optimize",
+      "time",
+      "torch",
+      "warnings"
+    ],
+    "functions": [
+      [
+        "pauli_site",
+        "x, i, L"
+      ],
+      [
+        "pauli_int",
+        "spin, site, L"
+      ],
+      [
+        "xxz_hamiltonian",
+        "L, delta=1"
+      ],
+      [
+        "next_nearest_neighbor_interaction",
+        "L"
+      ],
+      [
+        "build_full_hamiltonian",
+        "L, delta=1, lambda_val=0.3"
+      ],
+      [
+        "local_ops",
+        "dtype=torch.complex64, device=\"cpu\""
+      ],
+      [
+        "precompute_perms",
+        "L: int"
+      ],
+      [
+        "apply_one_site",
+        "op2, site, vec, L, perms, inv_perms"
+      ],
+      [
+        "B_action",
+        "u, psi, L, I2, Sx, Sy, Sz, perms, inv_perms, alpha, beta, gamma, theta=None"
+      ],
+      [
+        "vacuum_state",
+        "L, dtype=torch.complex128, device=\"cpu\""
+      ],
+      [
+        "exact_diagonalization",
+        "H, num_states=3"
+      ]
+    ],
+    "assignments": [
+      "L11V11 = u_eff * V11 + (ii / 2) * gamma * ZV11",
+      "L11V12 = u_eff * V12 + (ii / 2) * gamma * ZV12",
+      "L22V21 = u_eff * V21 - (ii / 2) * gamma * ZV21",
+      "L22V22 = u_eff * V22 - (ii / 2) * gamma * ZV22",
+      "L12V21 = (ii / 2) * (alpha * XV21 - ii * beta * YV21)",
+      "L12V22 = (ii / 2) * (alpha * XV22 - ii * beta * YV22)",
+      "L21V11 = (ii / 2) * (alpha * XV11 + ii * beta * YV11)",
+      "L21V12 = (ii / 2) * (alpha * XV12 + ii * beta * YV12)",
+      "N11 = L11V11 + L12V21",
+      "N12 = L11V12 + L12V22",
+      "N21 = L21V11 + L22V21",
+      "N22 = L21V12 + L22V22",
+      "params_per_layer = 2",
+      "theta = torch.zeros(L, dtype=torch.complex128, device=params.device)",
+      "theta[site] = torch.complex(re, im)",
+      "params[total_u_params + total_theta_params + 1])",
+      "params[total_u_params + total_theta_params + 3])",
+      "gamma = torch.complex(params[total_u_params + total_theta_params + 4],",
+      "params[total_u_params + total_theta_params + 5])",
+      "params = torch.tensor(params_numpy, dtype=torch.float64, requires_grad=True)",
+      "num_attempts=5, maxiter=6000, device=\"cpu\"):",
+      "params_per_layer = 2",
+      "num_layers, beta_penalty)",
+      "lambda p: loss_func_wrapper(p)[0],",
+      "method='L-BFGS-B',",
+      "theta_tensor = torch.zeros(L, dtype=torch.complex128, device=device)",
+      "theta_tensor[site] = torch.complex(torch.tensor(re, dtype=torch.float64),",
+      "gamma_tensor = torch.complex(",
+      "theta_tensor, normalize=True)",
+      "theta_val = re + 1j * im",
+      "gamma = final_params[total_u_params + total_theta_params+4] + 1j * final_params[total_u_params + total_theta_params+5]",
+      "L = 8",
+      "delta = 1.0",
+      "lambda_val = 0.4",
+      "num_layers = 4",
+      "num_attempts = 20",
+      "L=L,",
+      "delta=delta,",
+      "lambda_val=lambda_val,",
+      "num_layers=num_layers,",
+      "num_attempts=num_attempts,",
+      "theta_val = re + 1j * im",
+      "gamma = best_params[total_u_params + total_theta_params+4] + 1j * best_params[total_u_params + total_theta_params+5]",
+      "params_per_layer = 2"
+    ],
+    "errors": [],
+    "project_path": "notebooks/original/weak_breaking_inhomogeneous/Untitled1.ipynb",
+    "main_settings": [
+      "L = 8",
+      "delta = 1.0",
+      "lambda_val = 0.4",
+      "num_layers = 4",
+      "num_attempts = 20",
+      "device = 'cuda' if torch.cuda.is_available() else 'cpu'",
+      "start_time = time.time()",
+      "best_energy, best_params, best_psi, exact_states, best_fidelity = optimize_excited_state(L=L, delta=delta, lambda_val=lambda_val, num_layers=num_layers, num_attempts=num_attempts, maxiter=5000, device=device)",
+      "end_time = time.time()",
+      "elapsed_time = end_time - start_time"
+    ]
+  }
+]

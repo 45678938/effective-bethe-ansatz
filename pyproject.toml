@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "effective-bethe-ansatz"
+version = "0.1.0"
+description = "Research notebooks and a reproducible small-system Effective Bethe Ansatz benchmark"
+readme = "README.md"
+requires-python = ">=3.11"
+authors = [{name = "Wenlong Zhao"}]
+dependencies = ["numpy>=1.26", "scipy>=1.11", "torch>=2.2", "matplotlib>=3.8"]
+
+[project.optional-dependencies]
+notebooks = ["jupyterlab>=4", "nbformat>=5.9"]
+dev = ["pytest>=8", "nbformat>=5.9"]
+
+[project.scripts]
+eba = "eba.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+

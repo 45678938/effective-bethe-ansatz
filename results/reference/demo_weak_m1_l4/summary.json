@@ -1,0 +1,87 @@
+{
+  "config": {
+    "model": "weak",
+    "length": 4,
+    "strength": 0.1,
+    "delta": 1.0,
+    "ansatz": "xxx",
+    "magnons": 1,
+    "level": 0,
+    "attempts": 3,
+    "maxiter": 300,
+    "seed": 42,
+    "ftol": 1e-12,
+    "gtol": 1e-08
+  },
+  "package_version": "0.1.0",
+  "environment": {
+    "python": "3.13.9",
+    "platform": "Windows",
+    "numpy": "2.3.5",
+    "scipy": "1.16.3",
+    "torch": "2.13.0+cpu",
+    "device": "cpu",
+    "dtype": "complex128"
+  },
+  "sector": {
+    "type": "fixed_magnon_number",
+    "value": 1,
+    "dimension": 4
+  },
+  "reference": "ED eigenspace at requested index within the accessible symmetry sector",
+  "target_energy": -3.599999999999996,
+  "target_degeneracy": 1,
+  "energy": -3.6000000000000005,
+  "energy_error": -4.440892098500626e-15,
+  "energy_variance": 0.0,
+  "eigenspace_fidelity": 0.9999999999999998,
+  "lower_eigenspace_weight": 0.0,
+  "deflation": "none",
+  "penalty": 0.0,
+  "best_attempt": 1,
+  "optimizer_success": true,
+  "elapsed_seconds": 0.24512549999781186,
+  "entropy_nats": [
+    0.5623351446098046,
+    0.6931471805599452,
+    0.5623351446278118
+  ],
+  "ed_reference_entropy_nats": [
+    0.5623351446188083,
+    0.6931471805599453,
+    0.5623351446188091
+  ],
+  "entropy_note": "ED curve uses one eigenvector; it is not basis-invariant at degeneracy.",
+  "attempts": [
+    {
+      "attempt": 0,
+      "optimizer_success": true,
+      "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+      "iterations": 10,
+      "evaluations": 21,
+      "energy": -3.6,
+      "objective": -3.6,
+      "lower_eigenspace_weight": 0.0
+    },
+    {
+      "attempt": 1,
+      "optimizer_success": true,
+      "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+      "iterations": 9,
+      "evaluations": 18,
+      "energy": -3.6000000000000005,
+      "objective": -3.6000000000000005,
+      "lower_eigenspace_weight": 0.0
+    },
+    {
+      "attempt": 2,
+      "optimizer_success": true,
+      "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+      "iterations": 13,
+      "evaluations": 23,
+      "energy": -3.6,
+      "objective": -3.6,
+      "lower_eigenspace_weight": 0.0
+    }
+  ]
+}

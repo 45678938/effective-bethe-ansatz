@@ -1,0 +1,92 @@
+{
+  "date": "2026-11-30",
+  "unit_tests": 24,
+  "unit_test_result": "passed",
+  "notebooks_schema_and_syntax_checked": 55,
+  "original_assets_checksum_verified": 76,
+  "reference_runs_verified_from_saved_state": [
+    {
+      "path": "results/reference/demo_strong_extended_l4/summary.json",
+      "energy": -8.081938001767156,
+      "target_energy": -8.229123872974961,
+      "eigenspace_fidelity": 0.9727976036698004,
+      "optimizer_success": true
+    },
+    {
+      "path": "results/reference/demo_weak_inhomogeneous_l4/summary.json",
+      "energy": -6.7999999999999385,
+      "target_energy": -6.799999999999976,
+      "eigenspace_fidelity": 0.9999999999999873,
+      "optimizer_success": true
+    },
+    {
+      "path": "results/reference/demo_weak_l4/summary.json",
+      "energy": -7.6,
+      "target_energy": -7.599999999999971,
+      "eigenspace_fidelity": 0.9999999999999998,
+      "optimizer_success": true
+    },
+    {
+      "path": "results/reference/demo_weak_m1_l4/summary.json",
+      "energy": -3.6000000000000005,
+      "target_energy": -3.599999999999996,
+      "eigenspace_fidelity": 0.9999999999999998,
+      "optimizer_success": true
+    },
+    {
+      "path": "results/reference/demo_xxz_l4/summary.json",
+      "energy": -8.800853262179428,
+      "target_energy": -8.825752966509338,
+      "eigenspace_fidelity": 0.997973422044051,
+      "optimizer_success": true
+    },
+    {
+      "path": "results/reference/sweep_weak_l6/point_000/summary.json",
+      "energy": -11.21110255092798,
+      "target_energy": -11.211102550927965,
+      "eigenspace_fidelity": 1.0,
+      "optimizer_success": true
+    },
+    {
+      "path": "results/reference/sweep_weak_l6/point_001/summary.json",
+      "energy": -10.711898384422103,
+      "target_energy": -10.720119046564573,
+      "eigenspace_fidelity": 0.9993857737142786,
+      "optimizer_success": true
+    },
+    {
+      "path": "results/reference/sweep_weak_l6/point_002/summary.json",
+      "energy": -9.71371815447196,
+      "target_energy": -9.800000000000002,
+      "eigenspace_fidelity": 0.9925182713954908,
+      "optimizer_success": true
+    },
+    {
+      "path": "results/reference/sweep_strong_l6/point_000/summary.json",
+      "energy": -11.21110255092798,
+      "target_energy": -11.211102550927965,
+      "eigenspace_fidelity": 1.0,
+      "optimizer_success": true
+    },
+    {
+      "path": "results/reference/sweep_strong_l6/point_001/summary.json",
+      "energy": -11.222646926263446,
+      "target_energy": -11.275308077280604,
+      "eigenspace_fidelity": 0.983392092574726,
+      "optimizer_success": true
+    },
+    {
+      "path": "results/reference/sweep_strong_l6/point_002/summary.json",
+      "energy": -11.310956428215924,
+      "target_energy": -11.7249381071669,
+      "eigenspace_fidelity": 0.8961132113074174,
+      "optimizer_success": true
+    }
+  ],
+  "markdown_local_links": "all resolved",
+  "editable_install": "passed in workspace virtual environment using existing scientific packages",
+  "quickstart": "All code cells executed sequentially with Python; stdout and Matplotlib plots captured.",
+  "hosted_ci": "not run",
+  "full_historical_notebook_reruns": "not performed",
+  "full_paper_figure_regeneration": "not established"
+}

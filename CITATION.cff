@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "Please cite the accompanying paper when using this research code."
+title: "Effective Bethe Ansatz: research code and reproducible small-system benchmarks"
+type: software
+version: 0.1.0
+authors:
+  - family-names: Zhao
+    given-names: Wenlong
+preferred-citation:
+  type: article
+  authors:
+    - family-names: Zhao
+      given-names: Wenlong
+    - family-names: Jiang
+      given-names: Yunfeng
+    - family-names: Zhu
+      given-names: Rui-Dong
+  title: "The Roaming Bethe Roots: An Effective Bethe Ansatz Beyond Integrability"
+  journal: "Chinese Physics Letters"
+  year: 2026
+  volume: "43"
+  issue: "10"
+  start: "100001"
+  doi: "10.1088/0256-307X/43/10/100001"
+

@@ -1,0 +1,5 @@
+{
+  "model": "strong", "length": 4, "strength": 0.3,
+  "ansatz": "extended", "magnons": 2, "level": 0,
+  "attempts": 3, "maxiter": 300, "seed": 42
+}

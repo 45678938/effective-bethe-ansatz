@@ -1,0 +1,10 @@
+# Validated on Windows, Python 3.13.9, CPU.
+# Installed PyTorch build reports 2.13.0+cpu.
+# This is a top-level version snapshot, not a transitive dependency lock.
+numpy==2.3.5
+scipy==1.16.3
+torch==2.13.0
+matplotlib==3.10.6
+nbformat==5.10.4
+pytest==8.4.2
+

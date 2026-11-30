@@ -1,0 +1,23 @@
+{
+  "base_config": {
+    "model": "weak",
+    "length": 6,
+    "strength": 0.1,
+    "delta": 1.0,
+    "ansatz": "xxx",
+    "magnons": 3,
+    "level": 0,
+    "attempts": 3,
+    "maxiter": 300,
+    "seed": 42,
+    "ftol": 1e-12,
+    "gtol": 1e-08
+  },
+  "parameter": "strength",
+  "values": [
+    0.0,
+    0.1,
+    0.3
+  ],
+  "seed_rule": "base seed + point index; independent starts, no continuation"
+}
