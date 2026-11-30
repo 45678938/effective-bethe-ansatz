@@ -144,7 +144,6 @@ tests/                 Numerical and source-integrity checks
 - [Reproduction guide](docs/REPRODUCIBILITY.md): what can be rerun and what remains unverified.
 - [Numerical notes](docs/NUMERICAL_NOTES.md): conventions and legacy caveats.
 - [Validation record](docs/VALIDATION.md): executed checks and benchmark values.
-- [GitHub upload guide / 上传指南](docs/GITHUB_UPLOAD.zh-CN.md).
 
 ## Tests and citation
 
